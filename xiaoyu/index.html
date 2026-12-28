@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>無聲的已讀：小宇的暑假最後五天 — 六年二班互動敘事體驗</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="../css/rashomon-echo.css" />
+  <link rel="stylesheet" href="../css/sel-styles.css" />
+  <link rel="stylesheet" href="../css/student-login.css" />
+</head>
+<body>
+  <!-- 主 3D 電影感舞台 -->
+  <div id="cinema-viewport">
+    <div id="stage-3d">
+      <div id="scene-layer-a" class="scene-layer"></div>
+      <div id="scene-layer-b" class="scene-layer"></div>
+    </div>
+
+    <canvas id="atmosphere-canvas"></canvas>
+    <div id="color-grade-overlay"></div>
+    <div id="vignette-overlay"></div>
+    <div id="film-grain"></div>
+    <div id="fx-flash"></div>
+  </div>
+
+  <!-- 電影頂部寬銀幕黑邊與極簡 HUD -->
+  <header id="top-letterbox" class="hidden">
+    <div class="hud-brand">
+      <span class="hud-diamond"></span>
+      <div class="hud-node-meta">
+        <span id="hud-node-code" class="hud-node-code">Node 01</span>
+        <span id="hud-time-loc" class="hud-time-loc">週五 14:20｜暑假開放國小操場・水泥看台</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="metrics-strip" aria-label="心理指標與證據狀態">
+        <div class="metric-item" title="內心徬徨無助值：反映小宇在五天裡承受的心理壓力與無助累積程度">
+          <span class="metric-label">無助</span>
+          <div class="metric-bar-track">
+            <div id="bar-helpless" class="metric-bar-fill helpless" style="width: 10%"></div>
+          </div>
+          <span id="val-helpless" class="metric-val">10%</span>
+        </div>
+
+        <div class="metric-item" title="失望透頂指數：反映對同儕、平台、家長與師長的累積心寒程度">
+          <span class="metric-label">失望</span>
+          <div class="metric-bar-track">
+            <div id="bar-disappoint" class="metric-bar-fill disappoint" style="width: 8%"></div>
+          </div>
+          <span id="val-disappoint" class="metric-val">8%</span>
+        </div>
+
+        <div class="metric-item" title="殘存截圖證據：冷靜保留的原始截圖件數；若中途退群刪紀錄將歸零">
+          <span class="metric-label">證據</span>
+          <span id="val-evidence" class="metric-val evidence">0 件</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-toggle-phone" class="hud-btn active" type="button" title="顯示或隱藏手機訊息面板">手機</button>
+        <button id="btn-immersion" class="hud-btn" type="button" title="切換純電影沉浸模式（隱藏數值條）">沉浸</button>
+        <button id="btn-voice" class="hud-btn active" type="button" title="開啟或關閉中文語音旁白（快捷鍵 V）">旁白開</button>
+        <button id="btn-mute" class="hud-btn" type="button" title="開啟或靜音環境音效">音效開</button>
+        <button id="btn-fullscreen" class="hud-btn" type="button" title="切換全螢幕體驗（快捷鍵 F）">⛶ 全螢幕</button>
+        <button id="btn-popout" class="hud-btn hidden" type="button" title="於新分頁全螢幕開啟（適合協作平台內嵌環境）">↗ 獨立視窗</button>
+        <button id="btn-teacher-drawer" class="hud-btn" type="button" title="教師導覽、語音設定與節點跳轉">教師面板</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 左上角 AAA 結果提示 -->
+  <div id="consequence-toast" role="status" aria-live="polite">
+    <span class="toast-icon"></span>
+    <span id="toast-text">群組記住了這個決定</span>
+  </div>
+
+  <!-- 右側 3D 懸浮玻璃手機畫面 -->
+  <aside id="phone-stage-panel" class="phone-hidden" aria-label="小宇手機畫面">
+    <div class="phone-status-bar">
+      <span id="phone-clock">14:20</span>
+      <span class="phone-notch"></span>
+      <span>5G · 64%</span>
+    </div>
+    <div class="phone-header">
+      <div>
+        <div id="phone-title" class="phone-header-title">六年二班暑假群</div>
+        <div id="phone-sub" class="phone-header-sub">28 位成員</div>
+      </div>
+      <button id="btn-close-phone" class="phone-close-btn" type="button" title="暫時收合手機">✕</button>
+    </div>
+    <div id="phone-body" class="phone-body"></div>
+    <div class="phone-footer">
+      <span id="phone-read-count" class="read-counter-pill"></span>
+      <span id="phone-sys-note" class="phone-sys-note"></span>
+    </div>
+  </aside>
+
+  <!-- 底部電影字幕獨白與半透明浮動抉擇區 -->
+  <main id="narrative-overlay" class="hidden">
+    <div class="narrative-inner">
+      <div id="inner-whisper" class="inner-whisper"></div>
+
+      <div class="beat-header-line">
+        <div class="beat-title-group">
+          <span class="beat-speaker-tag">小宇・內心獨白</span>
+          <span id="voice-wave" class="voice-wave" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span id="beat-emotion-pill" class="emotion-pill">震驚僵硬</span>
+          <span id="beat-scene-title" class="beat-scene-title">烈日看台上的第一聲震動</span>
+          <span id="beat-branch-badge" class="beat-branch-badge hidden"></span>
+        </div>
+        <div class="beat-header-tools">
+          <button id="btn-replay-voice" class="mini-voice-btn" type="button" title="重新朗讀此段獨白（快捷鍵 R）">🔊 重播旁白</button>
+          <span class="shortcut-hint">A/B/C/D 抉擇 · R 重播 · Space 繼續</span>
+        </div>
+      </div>
+
+      <div id="monologue-box"></div>
+
+      <div id="choice-section">
+        <div class="choice-tension-bar" style="margin-bottom: 11px;">
+          <div class="choice-tension-fill"></div>
+        </div>
+        <div id="choices-grid" role="group" aria-label="劇情抉擇選項"></div>
+      </div>
+
+      <div id="feedback-panel" class="hidden">
+        <div id="feedback-text" class="feedback-text"></div>
+        <div class="feedback-bottom">
+          <div id="delta-pills" class="delta-pills"></div>
+          <button id="btn-next-node" class="btn-continue" type="button">
+            繼續下個時刻 ▸
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="bottom-letterbox-bar"></div>
+
+  <!-- 電影開場標題畫面（無角色屬性暴雷） -->
+  <section id="title-screen">
+    <div class="title-card">
+      <div class="title-kicker">六年二班・開學前倒數五天</div>
+      <h1 class="title-main">無聲的已讀</h1>
+      <p class="title-sub">小宇的暑假最後五天</p>
+      <p class="title-desc">
+        八月下旬、開學前最後一個星期五。同學們穿著便服相約回學校操場打球，一張跌倒照片在班級暑假群組跳出「已讀 19」的那一刻起，安親班、家中書桌與返校日全變了調。走進小宇的視角，在五天裡的每一個瞬間做出自己的抉擇。
+      </p>
+      <div class="title-specs">
+        <span class="spec-chip">22 個暑假生活實景</span>
+        <span class="spec-chip">24 個關鍵抉擇時刻</span>
+        <span class="spec-chip">6 種寫實走向與結局</span>
+      </div>
+      <div class="title-cta-group">
+        <button id="btn-start-new" class="btn-primary-cinema" type="button">以小宇身分開始體驗</button>
+        <button id="btn-resume-save" class="btn-secondary-cinema hidden" type="button">繼續上次進度</button>
+        <button id="btn-open-debrief-from-title" class="btn-secondary-cinema" type="button">教師導覽與討論題綱</button>
+        <button id="btn-title-popout" class="btn-secondary-cinema hidden" type="button">↗ 全螢幕新分頁開啟</button>
+      </div>
+      <div id="title-unlocked-hint" style="font-size: 12px; color: var(--text-muted); margin-top: 4px;"></div>
+    </div>
+  </section>
+
+  <!-- 電影章節過場卡 -->
+  <section id="chapter-card" aria-live="polite">
+    <div id="chapter-tag" class="chapter-tag">ACT I · DAY 01</div>
+    <div id="chapter-title" class="chapter-title">第一日：週五・烈日球場與裂縫的開端</div>
+    <div id="chapter-sub" class="chapter-sub"></div>
+    <div class="chapter-skip-hint">點擊畫面或按 Space 繼續</div>
+  </section>
+
+  <!-- 終幕結算、五日心理軌跡、教師討論題綱與結局圖鑑 -->
+  <section id="ending-screen" class="hidden">
+    <div class="ending-container">
+      <div id="ending-hero" class="ending-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div id="ending-kicker" class="ending-kicker">結局一・誤判與污名結局</div>
+          <button id="btn-ending-voice-replay" class="hud-btn" type="button">🔊 重播結局旁白</button>
+        </div>
+        <h2 id="ending-title" class="ending-title">《被反咬的加害者》</h2>
+        <p id="ending-body" class="ending-body"></p>
+        <blockquote id="ending-epilogue" class="ending-epilogue hidden"></blockquote>
+      </div>
+
+      <div class="ending-tabs" role="tablist">
+        <button class="ending-tab active" data-tab="trajectory" type="button">五日心理軌跡與回顧</button>
+        <button class="ending-tab" data-tab="sel" type="button">🧭 SEL 策略雷達圖</button>
+        <button class="ending-tab" data-tab="flowchart" type="button">互動劇情分支圖</button>
+        <button class="ending-tab" data-tab="pledge" type="button">寫給小宇的一句話</button>
+        <button class="ending-tab" data-tab="debrief" type="button">課後教學引導討論題綱</button>
+        <button class="ending-tab" data-tab="gallery" type="button">六大結局圖鑑</button>
+      </div>
+
+      <div id="tab-trajectory" class="ending-panel"></div>
+      <div id="tab-sel" class="ending-panel hidden"></div>
+      <div id="tab-flowchart" class="ending-panel hidden"></div>
+      <div id="tab-pledge" class="ending-panel hidden"></div>
+      <div id="tab-debrief" class="ending-panel hidden"></div>
+      <div id="tab-gallery" class="ending-panel hidden"></div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end;">
+        <button id="btn-ending-replay" class="btn-primary-cinema" type="button">重新體驗不同抉擇</button>
+        <button id="btn-ending-title" class="btn-secondary-cinema" type="button">返回主畫面</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教師導覽與 22 節點快速跳轉抽屜 -->
+  <div id="drawer-backdrop" class="hidden">
+    <aside id="teacher-drawer" aria-label="教師導覽與章節控制面板">
+      <div class="drawer-header">
+        <div>
+          <div style="font-size: 15px; font-weight: 700;">教師課堂導覽與章節控制</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">可於課堂投影快速跳轉任意節點、檢視討論題綱或預覽 6 種結局</div>
+        </div>
+        <button id="btn-close-drawer" class="hud-btn" type="button">關閉</button>
+      </div>
+      <div class="drawer-body">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btn-drawer-restart" class="hud-btn" type="button">重頭開始體驗</button>
+          <button id="btn-drawer-debrief" class="hud-btn" type="button">開啟課後討論題綱</button>
+          <button id="btn-drawer-unlock-all" class="hud-btn" type="button">解鎖全部 6 結局（教學展示）</button>
+        </div>
+
+        <div class="voice-settings-box">
+          <div style="font-size: 12px; font-weight: 700; color: #93c5fd; letter-spacing: 0.06em;">
+            🎙️ 語音旁白設定（Web Speech 中文朗讀）
+          </div>
+          <label class="voice-setting-row">
+            <span>朗讀聲線</span>
+            <select id="voice-select" class="voice-select"></select>
+          </label>
+          <label class="voice-setting-row">
+            <span>語速微調（<span id="voice-rate-label">標準</span>）</span>
+            <input id="voice-rate-slider" type="range" min="-0.15" max="0.20" step="0.05" value="0" />
+          </label>
+          <div style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+            建議使用 Microsoft Edge 或 Chrome 瀏覽器，系統將自動優先選擇台灣繁體中文自然語音，並隨主角情緒自動調整語速與氣口。
+          </div>
+        </div>
+
+        <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; margin-top: 6px;">
+          全部 24 核心節點跳轉（含分支）
+        </div>
+        <div id="drawer-node-list" style="display: flex; flex-direction: column; gap: 7px;"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 依序載入劇本、音效、語音旁白與 3D 電影引擎（相容直接雙擊本機開啟，無 CORS 阻擋） -->
+  <script src="./js/story-data.js"></script>
+  <script src="./js/audio-engine.js"></script>
+  <script src="./js/voice-engine.js"></script>
+  <script src="./js/flowchart-view.js"></script>
+  <script src="./js/empathy-fx.js"></script>
+  <script src="../js/learning-analytics.js"></script>
+  <script src="../js/sel-choice-os.js"></script>
+  <script src="../js/sel-engine.js"></script>
+  <script src="../js/rashomon-data.js"></script>
+  <script src="../js/rashomon-echo.js"></script>
+  <script src="./js/game-engine.js"></script>
+</body>
+</html>

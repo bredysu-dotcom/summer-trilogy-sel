@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六年二班・暑假最後五天（SEL 社會情緒學習版）— 三視角互動敘事體驗</title>
+  <link rel="stylesheet" href="./css/portal.css" />
+  <link rel="stylesheet" href="./css/student-login.css" />
+</head>
+<body>
+  <div class="portal-bg"></div>
+  <div class="portal-grain"></div>
+
+  <header class="portal-topbar">
+    <div class="portal-brand">
+      <span class="brand-dots" aria-hidden="true">
+        <i style="background:#38bdf8;"></i>
+        <i style="background:#fbbf24;"></i>
+        <i style="background:#2dd4bf;"></i>
+      </span>
+      <span>六年二班・暑假最後五天（SEL 融入版）</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-top-rashomon" class="top-btn accent-gold" type="button" title="檢視已解鎖的跨視角交會記憶檔案">🪞 記憶迴響檔案</button>
+      <button id="btn-portal-fs" class="top-btn" type="button" title="切換全螢幕體驗">⛶ 全螢幕</button>
+      <button id="btn-portal-popout" class="top-btn hidden" type="button" title="於新分頁全螢幕開啟（適合協作平台內嵌環境）">↗ 獨立視窗</button>
+      <button id="btn-teacher-overview" class="top-btn" type="button" title="僅供教師課後投影揭曉角色定位與討論題綱">教師總覽</button>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <section class="portal-hero">
+      <div class="portal-kicker">八月下旬開學前・同一場操場約球・三個截然不同的視角</div>
+      <h1 class="portal-title">六年二班・暑假最後五天</h1>
+      <p class="portal-subtitle">
+        開學前最後一個星期五下午 14:20，同學們穿著便服回學校操場打球，一場圍繞班級暑假群組的五日風波就此展開——從烈日球場、安親班、夏夜書桌到返校日，三位同學看見了完全不同的世界。請任選一位同學，走進他的五天並做出你的選擇。
+      </p>
+    </section>
+
+    <!-- 三主角無暴雷入口卡片（刻意不揭示背後角色定位，讓學生憑直覺代入） -->
+    <section class="cast-grid" aria-label="選擇扮演的六年二班同學">
+      <a class="cast-card" href="./xiaoyu/index.html" style="--card-accent: #38bdf8;">
+        <div class="cast-visual">
+          <img src="./xiaoyu/assets/scenes/xy_s01.jpg" alt="小宇穿著夏日便服坐在國小操場看台看著手機" />
+          <div class="cast-visual-scrim"></div>
+          <span class="cast-seat-badge">六年二班・12 號</span>
+          <span id="badge-xiaoyu" class="cast-progress-badge">點擊開始體驗</span>
+        </div>
+        <div class="cast-body">
+          <div class="cast-name-row">
+            <h2 class="cast-name">小宇</h2>
+            <span class="cast-chapter-name">《無聲的已讀》</span>
+          </div>
+          <p class="cast-quote">「八月的太陽明明很刺眼，我握著手機的手心卻一片冰涼……班級暑假群組裡的已讀數字，還在一秒秒往上跳。」</p>
+          <div class="cast-meta-line">
+            <span id="meta-xiaoyu">24 個關鍵抉擇 · 6 種寫實結局</span>
+            <span>🎙️ 真人情緒口語</span>
+          </div>
+          <div class="cast-cta">
+            <span>扮演小宇進入五日故事</span>
+            <span>▸</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="cast-card" href="./akai/index.html" style="--card-accent: #fbbf24;">
+        <div class="cast-visual">
+          <img src="./akai/assets/scenes/ak_s01.jpg" alt="阿凱穿著夏日便服在國小操場跑道邊看著手機大笑" />
+          <div class="cast-visual-scrim"></div>
+          <span class="cast-seat-badge">六年二班・07 號</span>
+          <span id="badge-akai" class="cast-progress-badge">點擊開始體驗</span>
+        </div>
+        <div class="cast-body">
+          <div class="cast-name-row">
+            <h2 class="cast-name">阿凱</h2>
+            <span class="cast-chapter-name">《玩笑的重量》</span>
+          </div>
+          <p class="cast-quote">「那張操場抓拍也太有梗了吧！放暑假前大家在群組笑一下而已，我們平常不也都是這樣開玩笑的嗎？」</p>
+          <div class="cast-meta-line">
+            <span id="meta-akai">24 個關鍵抉擇 · 6 種寫實結局</span>
+            <span>🎙️ 真人情緒口語</span>
+          </div>
+          <div class="cast-cta">
+            <span>扮演阿凱進入五日故事</span>
+            <span>▸</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="cast-card" href="./axiang/index.html" style="--card-accent: #2dd4bf;">
+        <div class="cast-visual">
+          <img src="./axiang/assets/scenes/ax_s01.jpg" alt="阿翔戴著眼鏡穿著夏日便服站在操場看台與跑道之間看著手機" />
+          <div class="cast-visual-scrim"></div>
+          <span class="cast-seat-badge">六年二班・19 號</span>
+          <span id="badge-axiang" class="cast-progress-badge">點擊開始體驗</span>
+        </div>
+        <div class="cast-body">
+          <div class="cast-name-row">
+            <h2 class="cast-name">阿翔</h2>
+            <span class="cast-chapter-name">《已讀的距離》</span>
+          </div>
+          <p class="cast-quote">「我站在看台和球場正中間，一邊是平常一起長大的朋友，一邊是笑成一團的同學……我的手指停在螢幕上方。」</p>
+          <div class="cast-meta-line">
+            <span id="meta-axiang">24 個關鍵抉擇 · 6 種寫實結局</span>
+            <span>🎙️ 真人情緒口語</span>
+          </div>
+          <div class="cast-cta">
+            <span>扮演阿翔進入五日故事</span>
+            <span>▸</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- 羅生門「跨視角記憶迴響」首頁進度列（零暴雷） -->
+    <section class="rashomon-banner" aria-label="羅生門跨視角記憶迴響進度">
+      <div class="rashomon-banner-left">
+        <div class="rashomon-kicker">
+          <span>🪞 RASHOMON ECHO // 跨視角記憶迴響</span>
+          <span id="rashomon-demo-pill" class="hidden" style="padding:2px 8px;border-radius:999px;background:rgba(251,191,36,0.22);color:#fef3c7;font-size:10.5px;">教師展示全顯中</span>
+        </div>
+        <h2 class="rashomon-title">同一秒的三雙眼睛：看見彼此沒說出口的真相</h2>
+        <p id="rashomon-banner-desc" class="rashomon-desc">
+          先任選一位同學體驗五日故事；當你換成第二、第三位同學時，遊戲內與本檔案室將於七大交會瞬間解鎖「另一雙眼睛的記憶碎片」。
+        </p>
+      </div>
+      <div class="rashomon-banner-right">
+        <div class="rashomon-meter">
+          <div class="rashomon-meter-label">
+            <span>已解鎖記憶碎片</span>
+            <strong id="rashomon-meter-count" style="color:#fde68a;">0 / 21 碎片</strong>
+          </div>
+          <div class="rashomon-meter-track">
+            <div id="rashomon-meter-fill" class="rashomon-meter-fill"></div>
+          </div>
+        </div>
+        <button id="btn-open-rashomon" class="btn-rashomon-open" type="button">🪞 開啟七大交會檔案</button>
+      </div>
+    </section>
+
+    <p class="portal-footer-note">
+      建議開啟電腦音效與語音旁白，依序體驗三位同學的暑假五日故事，感受同一事件背後截然不同的心境。<br />
+      全程支援滑鼠點擊與鍵盤快捷鍵（A / B / C / D 抉擇 · R 重播旁白 · V 切換語音 · F 全螢幕）。
+    </p>
+  </main>
+
+  <!-- 羅生門七大交會時刻對照檔案室（學生端僅顯示已解鎖之視角，未體驗角色自動上鎖防暴雷） -->
+  <div id="rashomon-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="羅生門跨視角記憶迴響檔案室">
+    <div class="portal-modal">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:11.5px;color:#fde68a;font-weight:700;letter-spacing:0.14em;">RASHOMON ECHO // 跨視角交會對照</div>
+          <h2 style="margin:4px 0 0;font-size:21px;">同一秒的三雙眼睛（七大交會時刻）</h2>
+        </div>
+        <button id="btn-close-rashomon" class="top-btn" type="button">✕ 關閉</button>
+      </div>
+
+      <div id="rashomon-moment-tabs" class="moment-tabs" role="tablist"></div>
+      <div id="rashomon-moment-head" class="moment-head-bar"></div>
+      <div id="rashomon-pov-grid" class="moment-pov-grid"></div>
+    </div>
+  </div>
+
+  <!-- 教師課後總覽與角色屬性揭曉面板（學生端首頁隱藏角色標籤，課後由教師點開投影揭曉） -->
+  <div id="teacher-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="教師課後三視角總復盤">
+    <div class="portal-modal">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:12px;color:#fcd34d;font-weight:700;letter-spacing:0.1em;">僅供教師課後教學投影揭曉</div>
+          <h2 style="margin:4px 0 0;font-size:21px;">暑假版三視角角色定位揭曉與課堂總復盤</h2>
+        </div>
+        <button id="btn-close-teacher" class="top-btn" type="button">✕ 關閉</button>
+      </div>
+
+      <p style="margin:0;font-size:13.6px;line-height:1.75;color:#cbd5e1;">
+        本入口首頁與遊戲內皆刻意隱藏角色定位標籤，避免學生先入為主。建議先讓學生分組或依序完成 2～3 個視角體驗，觸發遊戲中的「羅生門跨視角記憶迴響」，最後再由教師投影此表揭曉三種角色立場並展開討論：
+      </p>
+
+      <table class="reveal-table">
+        <thead>
+          <tr>
+            <th>同學</th>
+            <th>對應角色定位</th>
+            <th>核心追蹤指標</th>
+            <th>結局架構與教學重點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>小宇</strong><br /><span style="font-size:12px;color:#94a3b8;">《無聲的已讀》</span></td>
+            <td><span class="role-tag" style="background:rgba(56,189,248,0.18);color:#7dd3fc;">被霸凌者視角</span></td>
+            <td>無助值 / 失望指數 / 殘存證據</td>
+            <td><strong>5 悲觀結局＋1 正向修復結局</strong>：全程走完五日歷程，體會冷暴力孤立感，同時看見保留證據並信任返校日師長介入的真實復原契機。</td>
+          </tr>
+          <tr>
+            <td><strong>阿凱</strong><br /><span style="font-size:12px;color:#94a3b8;">《玩笑的重量》</span></td>
+            <td><span class="role-tag" style="background:rgba(251,191,36,0.18);color:#fde68a;">霸凌起頭者視角</span></td>
+            <td>罪惡感 / 面子壓力 / 數位足跡</td>
+            <td><strong>6 種反思結局</strong>：看見「只是開玩笑」如何在同儕起鬨與面子壓力下失控擴散，理解數位足跡難以收回的重量。</td>
+          </tr>
+          <tr>
+            <td><strong>阿翔</strong><br /><span style="font-size:12px;color:#94a3b8;">《已讀的距離》</span></td>
+            <td><span class="role-tag" style="background:rgba(45,212,191,0.18);color:#5eead4;">旁觀者視角</span></td>
+            <td>良心掙扎 / 波及風險 / 聲援行動</td>
+            <td><strong>6 種抉擇結局</strong>：直面挺身幫助、沉默無視、跟風助長與害怕成為下一個目標的真實拉扯，練習安全聲援與作證破局。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div id="la-teacher-analytics-host"></div>
+
+      <div class="teacher-demo-bar">
+        <div style="font-size:12.8px;line-height:1.6;color:#fef3c7;">
+          <strong>課堂投影輔助：</strong>若需在黑板直接展示七大交會時刻的三視角對照與遊戲內「記憶迴響」卡片，可先開啟教學全顯模式（結束後可一鍵關閉回學生盲測模式）。
+        </div>
+        <button id="btn-toggle-teacher-demo" class="top-btn" type="button">🔓 開啟羅生門教學全顯（課堂投影用）</button>
+      </div>
+
+      <div style="font-size:12.5px;font-weight:700;color:#fde68a;margin-top:4px;">CASEL 社會情緒學習（SEL）五大構面 × 三視角訓練總覽（後台隱藏追蹤）</div>
+      <table class="reveal-table">
+        <thead>
+          <tr>
+            <th>SEL 構面</th>
+            <th>小宇（被霸凌者）</th>
+            <th>阿凱（霸凌起頭者）</th>
+            <th>阿翔（旁觀者）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>自我覺察</strong></td>
+            <td>認知濾鏡事實檢核，區分意外與個人價值；Node 16 情緒命名</td>
+            <td>察覺靠嘲弄換取人氣背後的不安全感與從眾壓力</td>
+            <td>誠實辨識「想幫忙卻怕被排擠」的矛盾與恐懼</td>
+          </tr>
+          <tr>
+            <td><strong>自我管理</strong></td>
+            <td>5 秒呼吸煞車、停頓 3 秒刪掉暴怒草稿、放下手機 10 分鐘</td>
+            <td>按下傳送前 5 秒停頓、抗拒阿傑起鬨轉傳私訊</td>
+            <td>克服社交焦慮、控制跟著發笑貼圖合群的反射動作</td>
+          </tr>
+          <tr>
+            <td><strong>社會覺察</strong></td>
+            <td>看懂「部分同學笑≠全班討厭我」，識破假關心套話</td>
+            <td>「螢幕背後的臉」換位透視，看見梗圖造成的真實痛苦</td>
+            <td>同理孤立感，識破小美設局與錄影挑釁陷阱</td>
+          </tr>
+          <tr>
+            <td><strong>人際技巧</strong></td>
+            <td>用「我訊息」清楚向媽媽求助、主動連結正向盟友</td>
+            <td>非暴力溝通「真道歉三步驟」取代敷衍卸責</td>
+            <td>溫和堅定拒絕語音群、運用 4D 策略與弱連結盟友小雯</td>
+          </tr>
+          <tr>
+            <td><strong>負責任決定</strong></td>
+            <td>理性留存時間軸截圖、善用現實求助管道與挫折復原力</td>
+            <td>數位足跡擴散樹狀圖覺察、承擔公開澄清與行為責任</td>
+            <td>破除抓耙子污名、舉手回報與返校日作證、拒絕排擠分群</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="padding:12px 14px;border-radius:12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);font-size:12.6px;line-height:1.72;color:#e2e8f0;">
+        <strong style="color:#7dd3fc;">💬 教師課後三層次 SEL 引導討論問題（建議 10～15 分鐘）：</strong><br>
+        1. <strong>覺察與管理：</strong>在 Node 01 或 Node 15，最容易讓你「手滑傳出去」或「忍不住大吼」的情緒是什麼？當下哪個小動作能幫你先冷靜 5 秒？<br>
+        2. <strong>同理與界線：</strong>用三秒紅綠燈檢核「玩笑 vs. 霸凌」的界線在哪裡？當小美私訊「假關心」時，有哪些線索能提醒自己保持界線？<br>
+        3. <strong>負責任選擇與 4D 守護：</strong>在 Node 04 為什麼很多人不敢告訴大人？除了當面硬碰硬，阿翔還可以用哪四種更安全的方式（Distract / Delay / Delegate / Direct with Allies）幫到同學？
+      </div>
+
+      <div class="teacher-demo-bar" style="background:rgba(45,212,191,0.08);border-color:rgba(45,212,191,0.3);">
+        <div style="font-size:12.4px;line-height:1.55;color:#ccfbf1;flex:1;min-width:240px;">
+          <strong>📊 選配：全班匿名 SEL 熱點統計（Google 表單連結）</strong><br>
+          貼上你的 Google 表單網址後，三章節結局頁將自動顯示「送出至老師的 Google 表單」按鈕，零成本彙整全班抉擇分布。
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="sel-portal-gform-input" type="url" placeholder="https://docs.google.com/forms/..." style="padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,0.22);background:rgba(5,8,17,0.75);color:#f8fafc;font-size:12px;width:240px;" />
+          <button id="btn-save-gform" class="top-btn" type="button">儲存表單網址</button>
+        </div>
+      </div>
+
+      <div style="font-size:12.5px;font-weight:700;color:#94a3b8;">快速直達各章節課後討論題綱（#debrief）</div>
+      <div class="modal-links">
+        <a class="modal-link-btn" href="./xiaoyu/index.html#debrief">📘 小宇篇・課後討論題綱</a>
+        <a class="modal-link-btn" href="./akai/index.html#debrief">📙 阿凱篇・課後討論題綱</a>
+        <a class="modal-link-btn" href="./axiang/index.html#debrief">📗 阿翔篇・課後討論題綱</a>
+        <button id="btn-reset-all-saves" class="top-btn" type="button" style="margin-left:auto;border-color:rgba(248,113,113,0.45);color:#fca5a5;">清除本機全部體驗紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/rashomon-data.js"></script>
+  <script src="./js/learning-analytics.js"></script>
+  <script src="./js/portal.js"></script>
+</body>
+</html>

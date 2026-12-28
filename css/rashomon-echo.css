@@ -1,0 +1,271 @@
+/* ==========================================================================
+   羅生門「跨視角記憶迴響（Rashomon Echo）」遊戲內嵌毛玻璃浮層樣式
+   ========================================================================== */
+
+.rashomon-hub-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-color: rgba(252, 211, 77, 0.36) !important;
+  color: #fde68a !important;
+}
+
+.rashomon-hub-btn:hover {
+  background: rgba(251, 191, 36, 0.18) !important;
+  border-color: rgba(252, 211, 77, 0.72) !important;
+  color: #ffffff !important;
+}
+
+.rashomon-switch-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 左上角（頂部 HUD 下方）浮動記憶迴響膠囊按鈕 */
+.rashomon-echo-dock {
+  position: fixed;
+  top: 76px;
+  left: 22px;
+  z-index: 38;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(410px, calc(100vw - 44px));
+  pointer-events: none;
+}
+
+.rashomon-echo-dock.hidden {
+  display: none !important;
+}
+
+.rashomon-echo-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(11, 17, 32, 0.88);
+  border: 1px solid rgba(252, 211, 77, 0.55);
+  color: #fef3c7;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 18px rgba(251, 191, 36, 0.22);
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+  animation: rashomonPulse 2.6s ease-in-out infinite;
+}
+
+.rashomon-echo-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(24, 32, 54, 0.96);
+  border-color: #fde68a;
+}
+
+.rashomon-echo-pill.open {
+  animation: none;
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fde68a;
+}
+
+@keyframes rashomonPulse {
+  0%, 100% {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 10px rgba(251, 191, 36, 0.18);
+  }
+  50% {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52), 0 0 24px rgba(251, 191, 36, 0.45);
+  }
+}
+
+.rashomon-echo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+}
+
+/* 展開後的跨視角記憶碎片卡 */
+.rashomon-echo-card {
+  pointer-events: auto;
+  width: 100%;
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(9, 14, 26, 0.94);
+  border: 1px solid rgba(252, 211, 77, 0.36);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: rashomonSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rashomon-echo-card.hidden {
+  display: none !important;
+}
+
+@keyframes rashomonSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rashomon-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rashomon-card-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fde68a;
+}
+
+.rashomon-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 2px;
+}
+
+.rashomon-card-close {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rashomon-card-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.rashomon-fragment {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(17, 25, 44, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-left: 3px solid var(--frag-accent, #38bdf8);
+  display: flex;
+  flex-direction: column;
+}
+
+.rashomon-frag-top {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  align-items: flex-start;
+}
+
+.rashomon-frag-thumb {
+  width: 96px;
+  height: 62px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.rashomon-frag-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rashomon-frag-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--frag-accent, #38bdf8);
+}
+
+.rashomon-frag-truth {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.62;
+  color: #e2e8f0;
+}
+
+.rashomon-frag-audio-row {
+  padding: 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rashomon-frag-quote {
+  font-size: 11.6px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rashomon-frag-play {
+  align-self: flex-start;
+  border: 1px solid color-mix(in srgb, var(--frag-accent, #38bdf8) 55%, transparent);
+  background: color-mix(in srgb, var(--frag-accent, #38bdf8) 15%, transparent);
+  color: #f8fafc;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rashomon-frag-play:hover,
+.rashomon-frag-play.playing {
+  background: var(--frag-accent, #38bdf8);
+  color: #050811;
+}
+
+.rashomon-locked-hint {
+  font-size: 11.5px;
+  color: #94a3b8;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(148, 163, 184, 0.26);
+}
+
+/* 當手機在左側顯示時（少數特殊節點），記憶迴響自動移往右上避免重疊 */
+body.rashomon-dock-right .rashomon-echo-dock {
+  left: auto;
+  right: 22px;
+  align-items: flex-end;
+}
+
+@media (max-width: 760px) {
+  .rashomon-echo-dock {
+    top: 66px;
+    left: 12px;
+    max-width: calc(100vw - 24px);
+  }
+}
