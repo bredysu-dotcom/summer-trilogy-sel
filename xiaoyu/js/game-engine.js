@@ -560,7 +560,7 @@
       state.seenChapters[node.chapter] = true;
       setScene(node.scene);
       showChapterCard(node.chapter, function () {
-        renderNodeContent(node);
+        renderNodeContent(node, options);
       });
       return;
     }
@@ -568,10 +568,11 @@
     if (node.chapter) {
       state.seenChapters[node.chapter] = true;
     }
-    renderNodeContent(node);
+    renderNodeContent(node, options);
   }
 
-  function renderNodeContent(node) {
+  function renderNodeContent(node, renderOpts) {
+    const rOpts = renderOpts || {};
     mode = 'playing';
     pendingNext = null;
     pendingFinalChoiceKey = null;
@@ -718,7 +719,7 @@
         node: node,
         audio: AUDIO,
         voice: VOICE,
-        voiceEnabled: VOICE.isEnabled(),
+        voiceEnabled: rOpts.skipInitialSpoken ? false : VOICE.isEnabled(),
         onSpokenComplete: function () {
           if (mode !== 'playing' || state.currentNodeId !== node.id) return;
           if (VOICE.isEnabled()) {
@@ -1309,6 +1310,7 @@
   }
 
   function returnToTitle() {
+    if (window.IntroPrologue) window.IntroPrologue.stop(false);
     VOICE.stop();
     if (window.EmpathyFX) window.EmpathyFX.onExitGameplay(AUDIO);
     if (window.SelEngine) window.SelEngine.clearNodeWidgets();
@@ -1322,14 +1324,35 @@
     startTitleSlideshow();
   }
 
-  function startNewGame() {
-    AUDIO.startAmbient();
+  function startNewGame(opts) {
+    const skipPrologue = !!(opts && opts.skipPrologue);
     stopTitleSlideshow();
-    if (window.LearningAnalytics) window.LearningAnalytics.startPerspectiveSession('xiaoyu');
+    VOICE.stop();
+    if (window.EmpathyFX) window.EmpathyFX.stopSpokenVoice();
     state = createInitialState();
     phoneManualHidden = false;
     el.titleScreen.classList.add('hidden');
     el.endingScreen.classList.add('hidden');
+
+    if (!skipPrologue && window.IntroPrologue && typeof window.IntroPrologue.play === 'function') {
+      mode = 'prologue';
+      preloadScene('S_01');
+      window.IntroPrologue.play('xiaoyu', {
+        muted: AUDIO.isMuted(),
+        onComplete: function (info) {
+          AUDIO.startAmbient();
+          if (window.LearningAnalytics) window.LearningAnalytics.startPerspectiveSession('xiaoyu');
+          enterNode('node_01', {
+            skipChapterCard: true,
+            skipInitialSpoken: !(info && info.skipped)
+          });
+        }
+      });
+      return;
+    }
+
+    AUDIO.startAmbient();
+    if (window.LearningAnalytics) window.LearningAnalytics.startPerspectiveSession('xiaoyu');
     enterNode('node_01');
   }
 
@@ -1363,7 +1386,7 @@
     window.addEventListener('resize', resizeCanvas);
 
     // 主畫面按鈕
-    el.btnStartNew.addEventListener('click', startNewGame);
+    el.btnStartNew.addEventListener('click', function () { startNewGame(); });
     el.btnResumeSave.addEventListener('click', function () {
       const saved = loadSavedProgress();
       if (!saved) {
@@ -1512,7 +1535,7 @@
     });
     el.btnDrawerRestart.addEventListener('click', function () {
       closeDrawer();
-      startNewGame();
+      startNewGame({ skipPrologue: true });
     });
     el.btnDrawerDebrief.addEventListener('click', function () {
       closeDrawer();
@@ -1529,11 +1552,17 @@
         switchEndingTab(tabBtn.getAttribute('data-tab'));
       });
     });
-    el.btnEndingReplay.addEventListener('click', startNewGame);
+    el.btnEndingReplay.addEventListener('click', function () { startNewGame(); });
     el.btnEndingTitle.addEventListener('click', returnToTitle);
 
     // 鍵盤操作支援（A/B/C/D 或 1/2/3/4 選擇；Space/Enter 繼續）
     window.addEventListener('keydown', function (e) {
+      if (mode === 'prologue') {
+        if (e.key === 'Escape' && window.IntroPrologue) {
+          window.IntroPrologue.stop(true);
+        }
+        return;
+      }
       if (document.querySelector('.la-modal-backdrop:not(.hidden)')) {
         return;
       }

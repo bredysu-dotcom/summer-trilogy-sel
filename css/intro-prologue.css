@@ -1,0 +1,297 @@
+/* ==========================================================================
+   《六年二班・暑假最後五天》全螢幕電影動態前導短片樣式（IntroPrologue）
+   ========================================================================== */
+
+.ip-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: #02040a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+  user-select: none;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+.ip-backdrop.hidden {
+  display: none !important;
+}
+
+.ip-backdrop.fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ip-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+}
+
+.ip-letterbox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7vh;
+  max-height: 62px;
+  background: #02040a;
+  z-index: 20;
+  pointer-events: none;
+}
+.ip-letterbox-top { top: 0; }
+.ip-letterbox-bottom { bottom: 0; }
+
+.ip-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.42s ease;
+  will-change: transform, opacity, filter;
+  z-index: 1;
+}
+
+.ip-shot.active {
+  opacity: 1;
+  z-index: 3;
+}
+
+.ip-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform, filter;
+}
+
+@keyframes ipKen1 {
+  0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(1.04) saturate(1.06); }
+  100% { transform: scale(1.12) translate(-2.2%, -1.2%); filter: brightness(1.08) saturate(1.1); }
+}
+@keyframes ipKen2 {
+  0%   { transform: scale(1.14) translate(1.8%, -1.2%) rotate(-1.4deg); filter: contrast(1.05); }
+  12%  { transform: scale(1.17) translate(-1.6%, 1.2%) rotate(1.1deg); }
+  24%  { transform: scale(1.13) translate(0.9%, -0.7%) rotate(-0.6deg); }
+  100% { transform: scale(1.05) translate(-0.8%, 0.4%) rotate(0deg); filter: contrast(1.04) saturate(0.95); }
+}
+@keyframes ipKen3 {
+  0%   { transform: scale(1.03) translate(0%, 0.8%); filter: brightness(1.04) contrast(1.06); }
+  100% { transform: scale(1.16) translate(-1.6%, -1.8%); filter: brightness(1.06) contrast(1.12); }
+}
+@keyframes ipKen4 {
+  0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(0.98) saturate(0.92); }
+  100% { transform: scale(1.16) translate(3.5%, 2.4%); filter: brightness(0.84) saturate(0.76) contrast(1.08); }
+}
+
+.ip-shot.anim-1 img { animation: ipKen1 2.1s linear forwards; transform-origin: 65% 45%; }
+.ip-shot.anim-2 img { animation: ipKen2 2.0s cubic-bezier(0.22, 0.8, 0.36, 1) forwards; transform-origin: 48% 58%; }
+.ip-shot.anim-3 img { animation: ipKen3 2.4s ease-out forwards; transform-origin: 58% 36%; }
+.ip-shot.anim-4 img { animation: ipKen4 6.4s ease-out forwards; transform-origin: 36% 34%; }
+
+.ip-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 46%, rgba(2, 5, 14, 0.62) 100%);
+  transition: background 0.8s ease;
+}
+
+.ip-vignette.heavy {
+  background: radial-gradient(ellipse at 38% 38%, rgba(0, 0, 0, 0) 26%, rgba(2, 6, 18, 0.82) 100%);
+}
+
+.ip-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+@keyframes ipFlashPop {
+  0%   { opacity: 0; }
+  15%  { opacity: 0.96; }
+  45%  { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+.ip-flash.pop {
+  animation: ipFlashPop 0.52s ease-out forwards;
+}
+
+.ip-cam-hud {
+  position: absolute;
+  inset: 11vh 8vw;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ip-cam-hud.show { opacity: 1; }
+
+.ip-corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: rgba(255, 255, 255, 0.85);
+  border-style: solid;
+}
+.ip-tl { top: 0; left: 0; border-width: 3px 0 0 3px; }
+.ip-tr { top: 0; right: 0; border-width: 3px 3px 0 0; }
+.ip-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+.ip-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+
+.ip-rec {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fef08a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.ip-timestamp {
+  position: absolute;
+  top: calc(7vh + 14px);
+  left: 26px;
+  z-index: 22;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(5, 10, 22, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e2e8f0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.ip-timestamp.show { opacity: 1; }
+
+.ip-skip-btn {
+  position: absolute;
+  top: calc(7vh + 12px);
+  right: 26px;
+  z-index: 25;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(5, 10, 22, 0.78);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ip-skip-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38bdf8;
+}
+
+.ip-notif-stack {
+  position: absolute;
+  top: calc(7vh + 62px);
+  right: 26px;
+  width: min(320px, 44vw);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ip-notif-card {
+  padding: 9px 13px;
+  border-radius: 13px;
+  background: rgba(10, 18, 34, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58);
+  opacity: 0;
+  transform: translateX(26px) scale(0.96);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ip-notif-card.show {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.ip-notif-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #7dd3fc;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.ip-notif-msg {
+  font-size: 13px;
+  color: #f8fafc;
+  line-height: 1.4;
+}
+
+.ip-notif-read {
+  color: #fca5a5;
+  font-weight: 800;
+}
+
+.ip-subtitle-bar {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: calc(7vh + 22px);
+  z-index: 22;
+  text-align: center;
+  pointer-events: none;
+}
+
+.ip-subtitle-text {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 11px;
+  background: rgba(4, 8, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.ip-subtitle-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ip-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 26;
+}
+
+.ip-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  transition: width 0.1s linear;
+}
