@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阿凱視角・12 秒電影感前導短片預覽（同一秒掌鏡視角）</title>
+  <style>
+    :root {
+      --bg: #07050a;
+      --accent: #fbbf24;
+      --text: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #26180a 0%, #07050a 72%);
+      color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px 26px;
+    }
+    .preview-header {
+      width: min(1040px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .preview-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #fde68a;
+    }
+    .preview-title {
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(24, 18, 12, 0.85);
+      color: #fef3c7;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .pill-btn:hover {
+      border-color: rgba(251, 191, 36, 0.7);
+      background: rgba(251, 191, 36, 0.2);
+      color: #ffffff;
+    }
+    .cinema-stage {
+      position: relative;
+      width: min(1040px, 100%);
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 40px rgba(251, 191, 36, 0.12);
+      user-select: none;
+    }
+    .letterbox-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 7.5%;
+      background: #040306;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .letterbox-top { top: 0; }
+    .letterbox-bottom { bottom: 0; }
+    .shot-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+    .shot-layer.active {
+      opacity: 1;
+      z-index: 3;
+    }
+    .shot-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform, filter;
+    }
+    @keyframes akKen1 {
+      0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(1.05) saturate(1.08); }
+      100% { transform: scale(1.12) translate(-1.8%, -1%); filter: brightness(1.08) saturate(1.12); }
+    }
+    @keyframes akKen2 {
+      0%   { transform: scale(1.04) translate(0.5%, 0.5%); filter: contrast(1.05); }
+      100% { transform: scale(1.15) translate(2.2%, -0.8%); filter: contrast(1.1) brightness(1.04); }
+    }
+    @keyframes akKen3 {
+      0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(1.02) saturate(1.06); }
+      100% { transform: scale(1.14) translate(-2.6%, -1.6%); filter: brightness(1.05) contrast(1.08); }
+    }
+    @keyframes akKen4 {
+      0%   { transform: scale(1.03) translate(0%, 0%); filter: brightness(1.02); }
+      100% { transform: scale(1.15) translate(-2.8%, -1.4%); filter: brightness(0.92) contrast(1.08); }
+    }
+    .shot-layer.anim-1 img { animation: akKen1 2.2s linear forwards; transform-origin: 55% 42%; }
+    .shot-layer.anim-2 img { animation: akKen2 2.2s ease-out forwards; transform-origin: 52% 48%; }
+    .shot-layer.anim-3 img { animation: akKen3 3.2s ease-out forwards; transform-origin: 64% 46%; }
+    .shot-layer.anim-4 img { animation: akKen4 5.5s ease-out forwards; transform-origin: 66% 42%; }
+
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0) 46%, rgba(8,5,2,0.58) 100%);
+      transition: background 0.8s ease;
+    }
+    .cinema-vignette.heavy {
+      background: radial-gradient(ellipse at 65% 44%, rgba(0,0,0,0) 28%, rgba(8,5,2,0.78) 100%);
+    }
+    .shutter-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      z-index: 16;
+      pointer-events: none;
+    }
+    @keyframes flashPop {
+      0% { opacity: 0; }
+      16% { opacity: 0.94; }
+      45% { opacity: 0.4; }
+      100% { opacity: 0; }
+    }
+    .shutter-flash.pop { animation: flashPop 0.48s ease-out forwards; }
+
+    .camera-hud {
+      position: absolute;
+      inset: 12% 10%;
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .camera-hud.show { opacity: 1; }
+    .cam-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: rgba(253, 230, 138, 0.9);
+      border-style: solid;
+    }
+    .cam-tl { top: 0; left: 0; border-width: 3px 0 0 3px; }
+    .cam-tr { top: 0; right: 0; border-width: 3px 3px 0 0; }
+    .cam-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+    .cam-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+    .cam-rec {
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #fde68a;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+    }
+
+    .notif-stack {
+      position: absolute;
+      top: 18.5%;
+      right: 3.2%;
+      width: min(310px, 44%);
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .notif-card {
+      padding: 9px 13px;
+      border-radius: 13px;
+      background: rgba(24, 16, 8, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.58);
+      opacity: 0;
+      transform: translateX(26px) scale(0.96);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .notif-card.show {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+    .notif-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #fde68a;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .notif-msg {
+      font-size: 13px;
+      color: #f8fafc;
+      line-height: 1.4;
+    }
+    .notif-hot {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+
+    .time-stamp {
+      position: absolute;
+      top: 11%;
+      left: 3.5%;
+      z-index: 15;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(15, 10, 4, 0.74);
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fef3c7;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .time-stamp.show { opacity: 1; }
+
+    .subtitle-bar {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 11.5%;
+      z-index: 18;
+      text-align: center;
+      pointer-events: none;
+    }
+    .subtitle-text {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: rgba(12, 8, 4, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      font-size: clamp(14px, 2vw, 19px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .subtitle-text.show { opacity: 1; transform: translateY(0); }
+
+    .skip-btn {
+      position: absolute;
+      top: 10.5%;
+      right: 3%;
+      z-index: 25;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 10, 4, 0.74);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: none;
+    }
+    .skip-btn.show { display: inline-flex; }
+    .skip-btn:hover { background: rgba(251, 191, 36, 0.28); color: #ffffff; }
+
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: radial-gradient(circle at 50% 45%, rgba(36, 22, 8, 0.78) 0%, rgba(8, 5, 3, 0.94) 100%);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+      transition: opacity 0.45s ease;
+    }
+    .stage-overlay.hidden { opacity: 0; pointer-events: none; }
+    .big-play-btn {
+      padding: 15px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.75);
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(217, 119, 6, 0.44);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .big-play-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 42px rgba(251, 191, 36, 0.42);
+    }
+
+    .control-bar {
+      width: min(1040px, 100%);
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(22, 16, 10, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.18);
+    }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fbbf24, #f97316);
+      transition: width 0.1s linear;
+    }
+    .time-readout {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+      min-width: 82px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .note-box {
+      width: min(1040px, 100%);
+      margin-top: 10px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: rgba(22, 16, 10, 0.7);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-header">
+    <div>
+      <span class="preview-kicker">RASHOMON PROLOGUE // 阿凱機位視角（同一秒事件・起鬨與掌鏡者）</span>
+      <h1 class="preview-title">阿凱視角開場前導預覽：《玩笑的重量》</h1>
+    </div>
+    <div class="header-actions">
+      <button id="btn-replay-top" class="pill-btn" type="button">↻ 重新播放</button>
+      <button id="btn-sound-toggle" class="pill-btn" type="button">🔊 音效：開</button>
+      <a class="pill-btn" href="./axiang_intro_preview.html">📗 切換看阿翔篇前導</a>
+      <a class="pill-btn" href="./index.html">← 返回三視角入口</a>
+    </div>
+  </header>
+
+  <main class="cinema-stage">
+    <div class="letterbox-bar letterbox-top"></div>
+    <div class="letterbox-bar letterbox-bottom"></div>
+
+    <div id="shot-1" class="shot-layer"><img src="./intro_preview_kit/akai/01_crowd_highfive.jpg" alt="阿凱與阿傑在操場擊掌大笑，後方小宇正運球" /></div>
+    <div id="shot-2" class="shot-layer"><img src="./intro_preview_kit/akai/02_ots_camera_aim.jpg" alt="阿凱過肩視角舉手機拍下跌倒的小宇，手機螢幕清晰框住摔倒畫面" /></div>
+    <div id="shot-3" class="shot-layer"><img src="./intro_preview_kit/akai/03_send_thumb_laugh.jpg" alt="阿凱與阿傑擠在一起大笑，手指懸在傳送鍵上，身後小宇與阿翔沉默看著" /></div>
+    <div id="shot-4" class="shot-layer"><img src="./intro_preview_kit/akai/04_group_reactions_handoff.jpg" alt="阿凱看著群組狂洗的笑臉得意大笑，沒注意到看台上低頭的小宇" /></div>
+
+    <div id="vignette" class="cinema-vignette"></div>
+    <div id="shutter-flash" class="shutter-flash"></div>
+
+    <div id="camera-hud" class="camera-hud">
+      <div class="cam-corner cam-tl"></div>
+      <div class="cam-corner cam-tr"></div>
+      <div class="cam-corner cam-bl"></div>
+      <div class="cam-corner cam-br"></div>
+      <div class="cam-rec">● SNAP! 準備發送至班群</div>
+    </div>
+
+    <div id="time-stamp" class="time-stamp">八月下旬・週五 14:15｜國小操場</div>
+
+    <div class="notif-stack" aria-hidden="true">
+      <div id="notif-1" class="notif-card">
+        <div class="notif-head"><span>📤 已傳送至「六年二班暑假群組」</span><span>14:19</span></div>
+        <div class="notif-msg">你傳送了一張現場改圖照片</div>
+      </div>
+      <div id="notif-2" class="notif-card">
+        <div class="notif-head"><span>🔥 群組洗版中</span><span class="notif-hot">+12 則回覆</span></div>
+        <div class="notif-msg"><strong>阿傑</strong>：🤣🤣🤣快笑死！阿凱你超會拍！</div>
+      </div>
+      <div id="notif-3" class="notif-card">
+        <div class="notif-head"><span>💬 同學接連起鬨</span><span id="notif-read-cnt" class="notif-hot">已讀 22</span></div>
+        <div class="notif-msg">笑聲越滾越大……你還以為這只是一場五分鐘的玩笑。</div>
+      </div>
+    </div>
+
+    <button id="btn-skip" class="skip-btn" type="button">略過前導 ▸</button>
+
+    <div class="subtitle-bar">
+      <div id="subtitle-text" class="subtitle-text"></div>
+    </div>
+
+    <div id="start-overlay" class="stage-overlay">
+      <div style="font-size:12px;letter-spacing:0.16em;color:#fde68a;font-weight:800;">AKAI PROLOGUE // 約 11.8 秒</div>
+      <h2 style="margin:0;font-size:26px;">阿凱視角・同一秒事件前傳預覽</h2>
+      <p style="margin:0;max-width:540px;font-size:13.5px;line-height:1.7;color:#fef3c7;">
+        切換到「掌鏡者」的機位：從場上擊掌起鬨 → 過肩視角舉手機框住跌倒的小宇 → 阿傑在旁起鬨按下發送 → 群組笑臉洗版，完整播放阿凱 6.66 秒現場口語後無縫銜接阿凱篇第一幕。
+      </p>
+      <button id="btn-start-play" class="big-play-btn" type="button">▶ 播放阿凱篇電影前導預覽</button>
+    </div>
+
+    <div id="end-overlay" class="stage-overlay hidden">
+      <div style="font-size:12px;letter-spacing:0.2em;color:#fde68a;font-weight:800;">DAY 01 · 14:20</div>
+      <h2 style="margin:0;font-size:32px;letter-spacing:0.12em;">玩笑的重量</h2>
+      <p style="margin:0;font-size:13.5px;color:#fef3c7;">前導預覽結束 — 正式整合後將直接無縫進入「阿凱篇」Node 01</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+        <button id="btn-replay-end" class="big-play-btn" type="button" style="padding:11px 22px;font-size:14.5px;">↻ 再看一次前導</button>
+        <a class="pill-btn" href="./axiang_intro_preview.html" style="padding:11px 20px;font-size:14px;">📗 接著看阿翔篇前導</a>
+      </div>
+    </div>
+  </main>
+
+  <section class="control-bar">
+    <span style="font-size:12px;font-weight:700;color:#fef3c7;">播放進度</span>
+    <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    <div id="time-readout" class="time-readout">0.0s / 11.8s</div>
+  </section>
+
+  <section class="note-box">
+    <strong>老師檢視重點（獨立預覽版，尚未改動正式遊戲）：</strong>① 與小宇篇對照「同一場跌倒、相反的過肩掌鏡機位（手機螢幕內直接拍到摔倒小宇）」；② 阿凱 6.66 秒口語「哈哈哈！小宇你這張也太有梗了吧！開個玩笑而已，幹嘛那麼認真啦！」完整不截斷；③ 看完滿意再跟我說，我再幫你正式整合進阿凱篇的「以阿凱身分開始體驗」按鈕！
+  </section>
+
+  <script>
+    (function () {
+      const DURATION_MS = 11800;
+      let soundEnabled = true;
+      let audioCtx = null;
+      let cicadaNode = null;
+      let timers = [];
+      let rafId = null;
+      let startMs = 0;
+      let running = false;
+      let voiceAudio = null;
+      let voiceFinished = true;
+      let timelineFinished = false;
+      const preloadedVoice = new Audio('./akai/assets/voices/ak_n01.mp3');
+      preloadedVoice.preload = 'auto';
+
+      const elStart = document.getElementById('start-overlay');
+      const elEnd = document.getElementById('end-overlay');
+      const elSkip = document.getElementById('btn-skip');
+      const elSub = document.getElementById('subtitle-text');
+      const elTime = document.getElementById('time-stamp');
+      const elVignette = document.getElementById('vignette');
+      const elFlash = document.getElementById('shutter-flash');
+      const elCamHud = document.getElementById('camera-hud');
+      const elFill = document.getElementById('progress-fill');
+      const elReadout = document.getElementById('time-readout');
+      const elSoundBtn = document.getElementById('btn-sound-toggle');
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+        return audioCtx;
+      }
+
+      function startCicadas() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        stopCicadas();
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.45;
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 5400; bp.Q.value = 6.5;
+        const master = ctx.createGain(); master.gain.value = 0.025;
+        src.connect(bp); bp.connect(master); master.connect(ctx.destination);
+        src.start();
+        cicadaNode = { src: src, gain: master };
+      }
+      function stopCicadas() {
+        if (!cicadaNode) return;
+        try { cicadaNode.src.stop(); } catch (e) {}
+        cicadaNode = null;
+      }
+      function playClap() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.08), ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / 650);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400;
+        const g = ctx.createGain(); g.gain.value = 0.45;
+        src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+        src.start(now);
+      }
+      function playShutter() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.09), ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (i < 400 ? 1 : Math.exp(-(i - 400) / 500));
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+        const g = ctx.createGain(); g.gain.value = 0.55;
+        src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+        src.start(now);
+      }
+      function playWhooshSend() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(1280, now + 0.14);
+        g.gain.setValueAtTime(0.18, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.17);
+      }
+      function playPop() {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [784, 1046.5].forEach(function (f, i) {
+          const osc = ctx.createOscillator(); const g = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(f, now + i * 0.075);
+          g.gain.setValueAtTime(0.14, now + i * 0.075);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.18);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.075); osc.stop(now + i * 0.075 + 0.2);
+        });
+      }
+      function stopVoice() {
+        if (voiceAudio) {
+          try { voiceAudio.onended = null; voiceAudio.onerror = null; voiceAudio.pause(); voiceAudio.currentTime = 0; } catch (e) {}
+          voiceAudio = null;
+        }
+        voiceFinished = true;
+      }
+      function playAkaiVoice() {
+        if (!soundEnabled) { voiceFinished = true; return; }
+        stopVoice();
+        voiceFinished = false;
+        try {
+          voiceAudio = preloadedVoice;
+          voiceAudio.currentTime = 0;
+          voiceAudio.volume = 0.94;
+          voiceAudio.onended = function () {
+            voiceFinished = true;
+            if (timelineFinished && running) schedule(350, finishPreview);
+          };
+          voiceAudio.onerror = function () {
+            voiceFinished = true;
+            if (timelineFinished && running) finishPreview();
+          };
+          const p = voiceAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () { voiceFinished = true; if (timelineFinished && running) finishPreview(); });
+          }
+        } catch (e) { voiceFinished = true; }
+      }
+
+      function schedule(ms, fn) { timers.push(setTimeout(fn, ms)); }
+      function clearAll() {
+        timers.forEach(clearTimeout); timers = [];
+        if (rafId) cancelAnimationFrame(rafId); rafId = null;
+        running = false;
+        stopCicadas(); stopVoice();
+      }
+      function setShot(n) {
+        for (let i = 1; i <= 4; i++) {
+          const s = document.getElementById('shot-' + i);
+          s.classList.remove('active', 'anim-1', 'anim-2', 'anim-3', 'anim-4');
+          if (i === n) { void s.offsetWidth; s.classList.add('active', 'anim-' + n); }
+        }
+      }
+      function setSubtitle(text) {
+        elSub.classList.remove('show');
+        if (!text) return;
+        schedule(65, function () { if (!running) return; elSub.textContent = text; elSub.classList.add('show'); });
+      }
+      function finishPreview() {
+        clearAll();
+        elFill.style.width = '100%';
+        elReadout.textContent = '11.8s / 11.8s';
+        elSkip.classList.remove('show');
+        elSub.classList.remove('show');
+        elEnd.classList.remove('hidden');
+      }
+
+      function startPlayback() {
+        clearAll();
+        elVignette.classList.remove('heavy');
+        elFlash.classList.remove('pop');
+        elCamHud.classList.remove('show');
+        elTime.classList.remove('show');
+        ['notif-1', 'notif-2', 'notif-3'].forEach(function (id) { document.getElementById(id).classList.remove('show'); });
+        elStart.classList.add('hidden');
+        elEnd.classList.add('hidden');
+        elSkip.classList.add('show');
+
+        running = true;
+        timelineFinished = false;
+        voiceFinished = true;
+        startMs = performance.now();
+
+        // 0.0s — Shot 1：全場焦點擊掌大笑
+        setShot(1);
+        elTime.textContent = '八月下旬・週五 14:15｜國小操場';
+        elTime.classList.add('show');
+        setSubtitle('暑假最後一個週五，只要我在場，操場上就永遠不缺笑聲……');
+        startCicadas();
+        schedule(480, playClap);
+
+        // 1.9s — Shot 2：過肩掌鏡拍下跌倒的小宇
+        schedule(1900, function () {
+          setShot(2);
+          elCamHud.classList.add('show');
+          elTime.textContent = '週五 14:18｜籃球場邊線';
+          setSubtitle('小宇一腳踩滑摔成那樣——手比腦袋還快，舉起手機就拍了下來！');
+        });
+        schedule(2900, function () {
+          elFlash.classList.remove('pop'); void elFlash.offsetWidth; elFlash.classList.add('pop');
+          playShutter();
+        });
+
+        // 3.9s — Shot 3：阿傑起鬨慫恿、手指懸在傳送鍵上
+        schedule(3900, function () {
+          elCamHud.classList.remove('show');
+          setShot(3);
+          elTime.textContent = '週五 14:19｜跑道紅磚道';
+          setSubtitle('「快傳進班群啦！大家一定笑翻！」——手指輕輕一點。');
+        });
+        schedule(4650, function () {
+          playWhooshSend();
+          document.getElementById('notif-1').classList.add('show');
+        });
+
+        // 4.8s — 阿凱 6.66 秒現場口語完整響起（4.8s → 11.46s，絕不截斷）
+        schedule(4800, function () {
+          setSubtitle('「哈哈哈！小宇你這張也太有梗了吧！開個玩笑而已，幹嘛那麼認真啦！」');
+          playAkaiVoice();
+        });
+
+        // 6.6s — Shot 4：群組笑聲洗版、身後沉默的兩道目光
+        schedule(6600, function () {
+          elVignette.classList.add('heavy');
+          setShot(4);
+          elTime.textContent = '週五 14:20｜操場看台前';
+          document.getElementById('notif-2').classList.add('show');
+          playPop();
+        });
+        schedule(8500, function () {
+          document.getElementById('notif-3').classList.add('show');
+          playPop();
+        });
+
+        schedule(DURATION_MS, function () {
+          timelineFinished = true;
+          if (voiceFinished) finishPreview();
+        });
+        schedule(DURATION_MS + 4500, function () { if (running) finishPreview(); });
+
+        function tick(now) {
+          if (!running) return;
+          const elapsed = Math.min(DURATION_MS, now - startMs);
+          elFill.style.width = ((elapsed / DURATION_MS) * 100).toFixed(1) + '%';
+          elReadout.textContent = (elapsed / 1000).toFixed(1) + 's / 11.8s';
+          rafId = requestAnimationFrame(tick);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      document.getElementById('btn-start-play').addEventListener('click', startPlayback);
+      document.getElementById('btn-replay-top').addEventListener('click', startPlayback);
+      document.getElementById('btn-replay-end').addEventListener('click', startPlayback);
+      elSkip.addEventListener('click', finishPreview);
+      elSoundBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        elSoundBtn.textContent = soundEnabled ? '🔊 音效：開' : '🔇 音效：關';
+        if (!soundEnabled) { stopCicadas(); stopVoice(); }
+      });
+    })();
+  </script>
+</body>
+</html>
