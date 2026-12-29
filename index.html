@@ -40,7 +40,7 @@
 
     <!-- 三主角無暴雷入口卡片（刻意不揭示背後角色定位，讓學生憑直覺代入） -->
     <section class="cast-grid" aria-label="選擇扮演的六年二班同學">
-      <a class="cast-card" href="./xiaoyu/index.html" style="--card-accent: #38bdf8;">
+      <a id="card-xiaoyu" class="cast-card" data-perspective="xiaoyu" href="./xiaoyu/index.html" style="--card-accent: #38bdf8;">
         <div class="cast-visual">
           <img src="./xiaoyu/assets/scenes/xy_s01.jpg" alt="小宇穿著夏日便服坐在國小操場看台看著手機" />
           <div class="cast-visual-scrim"></div>
@@ -57,14 +57,14 @@
             <span id="meta-xiaoyu">24 個關鍵抉擇 · 6 種寫實結局</span>
             <span>🎙️ 真人情緒口語</span>
           </div>
-          <div class="cast-cta">
+          <div id="cta-xiaoyu" class="cast-cta">
             <span>扮演小宇進入五日故事</span>
             <span>▸</span>
           </div>
         </div>
       </a>
 
-      <a class="cast-card" href="./akai/index.html" style="--card-accent: #fbbf24;">
+      <a id="card-akai" class="cast-card" data-perspective="akai" href="./akai/index.html" style="--card-accent: #fbbf24;">
         <div class="cast-visual">
           <img src="./akai/assets/scenes/ak_s01.jpg" alt="阿凱穿著夏日便服在國小操場跑道邊看著手機大笑" />
           <div class="cast-visual-scrim"></div>
@@ -81,14 +81,14 @@
             <span id="meta-akai">24 個關鍵抉擇 · 6 種寫實結局</span>
             <span>🎙️ 真人情緒口語</span>
           </div>
-          <div class="cast-cta">
+          <div id="cta-akai" class="cast-cta">
             <span>扮演阿凱進入五日故事</span>
             <span>▸</span>
           </div>
         </div>
       </a>
 
-      <a class="cast-card" href="./axiang/index.html" style="--card-accent: #2dd4bf;">
+      <a id="card-axiang" class="cast-card" data-perspective="axiang" href="./axiang/index.html" style="--card-accent: #2dd4bf;">
         <div class="cast-visual">
           <img src="./axiang/assets/scenes/ax_s01.jpg" alt="阿翔戴著眼鏡穿著夏日便服站在操場看台與跑道之間看著手機" />
           <div class="cast-visual-scrim"></div>
@@ -105,7 +105,7 @@
             <span id="meta-axiang">24 個關鍵抉擇 · 6 種寫實結局</span>
             <span>🎙️ 真人情緒口語</span>
           </div>
-          <div class="cast-cta">
+          <div id="cta-axiang" class="cast-cta">
             <span>扮演阿翔進入五日故事</span>
             <span>▸</span>
           </div>
@@ -207,6 +207,8 @@
           </tr>
         </tbody>
       </table>
+
+      <div id="la-perspective-control-host"></div>
 
       <div id="la-teacher-analytics-host"></div>
 

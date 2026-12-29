@@ -21,6 +21,7 @@ window.LearningAnalytics = (function () {
   const ALL_RECORDS_KEY = 'sel_summer_analytics_records_v1';
   const CLOUD_QUEUE_KEY = 'sel_summer_cloud_queue_v1';
   const TEACHER_PASS_SESSION_KEY = 'sel_summer_teacher_pass_v1';
+  const PERSPECTIVE_ACCESS_KEY = 'sel_summer_perspective_access_v1';
 
   const PROGRESS_KEYS = [
     'sel_summer_xiaoyu_save_v1', 'sel_summer_xiaoyu_endings_v1', 'sel_summer_xiaoyu_explored_v1', 'sel_summer_xiaoyu_pledge_v1',
@@ -33,6 +34,7 @@ window.LearningAnalytics = (function () {
   let activePerspective = null;
   let activeStepOrder = 0;
   let loginListeners = [];
+  let accessListeners = [];
   let cloudSyncState = 'idle'; // idle | syncing | synced | offline
   let flushInProgress = false;
   let lastCloudTeacherData = null;
@@ -430,8 +432,246 @@ window.LearningAnalytics = (function () {
 
   function notifyLoginChange(student) {
     renderStudentBadge();
+    refreshChapterAccessGuard();
     loginListeners.forEach(function (fn) {
       try { fn(student); } catch (e) {}
+    });
+  }
+
+  // =========================================================================
+  // 教師端三視角個別開放控制（雲端同步 ＋ 章節防直連鎖定）
+  // =========================================================================
+
+  function normalizeAccess(raw) {
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    return {
+      xiaoyu: src.xiaoyu !== false,
+      akai: src.akai !== false,
+      axiang: src.axiang !== false,
+      updated_at: src.updated_at || null
+    };
+  }
+
+  function getPerspectiveAccessCached() {
+    return normalizeAccess(readJson(PERSPECTIVE_ACCESS_KEY, null));
+  }
+
+  function savePerspectiveAccessCache(acc) {
+    const clean = normalizeAccess(acc);
+    writeJson(PERSPECTIVE_ACCESS_KEY, clean);
+    return clean;
+  }
+
+  function onPerspectiveAccessChange(fn) {
+    if (typeof fn === 'function') accessListeners.push(fn);
+  }
+
+  function notifyAccessChange(acc) {
+    refreshChapterAccessGuard(acc);
+    accessListeners.forEach(function (fn) {
+      try { fn(acc); } catch (e) {}
+    });
+  }
+
+  async function fetchPerspectiveAccess() {
+    const res = await callSupabaseRpc('rpc_get_perspective_access', {}, 7000);
+    if (res._networkOk && res.data && res.data.ok) {
+      const clean = savePerspectiveAccessCache(res.data);
+      notifyAccessChange(clean);
+      return clean;
+    }
+    const cached = getPerspectiveAccessCached();
+    notifyAccessChange(cached);
+    return cached;
+  }
+
+  async function savePerspectiveAccess(nextAccess) {
+    const pass = getSavedTeacherPass();
+    if (!pass) {
+      return { ok: false, error: '請先通過教師密碼驗證。' };
+    }
+    const clean = normalizeAccess(nextAccess);
+    const res = await callSupabaseRpc('rpc_set_perspective_access', {
+      p_passcode: pass,
+      p_xiaoyu: clean.xiaoyu,
+      p_akai: clean.akai,
+      p_axiang: clean.axiang
+    }, 9000);
+    if (!res._networkOk) {
+      return { ok: false, error: '無法連線至 Supabase 雲端資料庫，請檢查網路連線。' };
+    }
+    if (res.data && res.data.ok) {
+      const saved = savePerspectiveAccessCache(res.data);
+      notifyAccessChange(saved);
+      return { ok: true, access: saved };
+    }
+    return { ok: false, error: (res.data && res.data.error) || '儲存設定失敗。' };
+  }
+
+  function detectCurrentChapterFromPath() {
+    const path = String((window.location && window.location.pathname) || '').toLowerCase();
+    if (/\/xiaoyu(\/|$)/.test(path)) return 'xiaoyu';
+    if (/\/akai(\/|$)/.test(path)) return 'akai';
+    if (/\/axiang(\/|$)/.test(path)) return 'axiang';
+    return null;
+  }
+
+  function refreshChapterAccessGuard(accessObj) {
+    const chapter = detectCurrentChapterFromPath();
+    if (!chapter) return;
+    const acc = accessObj ? normalizeAccess(accessObj) : getPerspectiveAccessCached();
+    const isBlocked = !acc[chapter] && !isTeacherPreview();
+
+    let lockOverlay = document.getElementById('la-chapter-lock-backdrop');
+    if (!isBlocked) {
+      if (lockOverlay) lockOverlay.classList.add('hidden');
+      return;
+    }
+
+    if (!lockOverlay) {
+      lockOverlay = document.createElement('div');
+      lockOverlay.id = 'la-chapter-lock-backdrop';
+      lockOverlay.className = 'la-modal-backdrop la-chapter-lock';
+      lockOverlay.setAttribute('role', 'dialog');
+      lockOverlay.setAttribute('aria-modal', 'true');
+      lockOverlay.innerHTML =
+        '<div class="la-login-card" style="text-align:center;border-color:rgba(251,191,36,0.45);">' +
+          '<div style="font-size:42px;line-height:1;">🔒</div>' +
+          '<h2 class="la-login-title" style="font-size:20px;">老師目前尚未開放此視角</h2>' +
+          '<p class="la-login-desc">為了配合課堂進度，老師暫時鎖定了這個視角。請先返回首頁體驗目前開放的視角，等待老師通知後再進入喔！</p>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">' +
+            '<a href="../index.html" class="la-submit-btn" style="text-decoration:none;display:block;text-align:center;">← 返回三視角選擇首頁</a>' +
+            '<button type="button" id="btn-la-lock-teacher" class="la-link-btn" style="margin-top:2px;">👩‍🏫 教師密碼解鎖預覽</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(lockOverlay);
+
+      const tBtn = lockOverlay.querySelector('#btn-la-lock-teacher');
+      if (tBtn) {
+        tBtn.addEventListener('click', function () {
+          requireTeacherPasscode(function () {
+            loginTeacherPreview();
+            lockOverlay.classList.add('hidden');
+            showCloudToast('👩‍🏫 已驗證教師身分，可自由預覽已鎖定視角。');
+          });
+        });
+      }
+    }
+    lockOverlay.classList.remove('hidden');
+  }
+
+  /**
+   * 渲染「教師總覽」內的三視角個別開放控制面板
+   */
+  function renderPerspectiveControlPanel(container) {
+    if (!container) return;
+    const acc = getPerspectiveAccessCached();
+    const items = [
+      { key: 'xiaoyu', name: '小宇篇', subtitle: '《無聲的已讀》', accent: '#38bdf8' },
+      { key: 'akai',   name: '阿凱篇', subtitle: '《玩笑的重量》', accent: '#fbbf24' },
+      { key: 'axiang', name: '阿翔篇', subtitle: '《已讀的距離》', accent: '#2dd4bf' }
+    ];
+
+    container.innerHTML =
+      '<div class="la-access-box">' +
+        '<div class="la-analytics-head">' +
+          '<div>' +
+            '<div style="font-size:13.5px;font-weight:800;color:#fde68a;">🎛️ 課堂進度控制：三視角個別開放選單（雲端同步全班）</div>' +
+            '<div style="font-size:11.8px;color:#cbd5e1;margin-top:2px;">關閉的視角在學生端會顯示「🔒 老師尚未開放」且無法點擊或從網址直連；教師預覽模式仍可隨時預覽。</div>' +
+          '</div>' +
+          '<span id="la-access-status" class="la-stat-chip">☁️ 雲端同步中…</span>' +
+        '</div>' +
+        '<div class="la-access-grid">' +
+          items.map(function (it) {
+            const open = !!acc[it.key];
+            return (
+              '<label class="la-access-card ' + (open ? 'is-open' : 'is-locked') + '" data-pov-card="' + it.key + '" style="--pov-accent:' + it.accent + ';">' +
+                '<div class="la-access-card-top">' +
+                  '<div><strong>' + it.name + '</strong><span class="la-access-sub">' + it.subtitle + '</span></div>' +
+                  '<input type="checkbox" class="la-toggle-input" data-pov-toggle="' + it.key + '"' + (open ? ' checked' : '') + ' />' +
+                  '<span class="la-toggle-track"><span class="la-toggle-thumb"></span></span>' +
+                '</div>' +
+                '<div class="la-access-state-text" data-pov-state="' + it.key + '">' + (open ? '🟢 學生端已開放進入' : '🔒 學生端暫時鎖定') + '</div>' +
+              '</label>'
+            );
+          }).join('') +
+        '</div>' +
+        '<div class="la-preset-row">' +
+          '<span style="font-size:11.5px;color:#94a3b8;font-weight:700;">快速節次預設：</span>' +
+          '<button type="button" class="la-preset-btn" data-preset="only_xy">第 1 節：僅開小宇</button>' +
+          '<button type="button" class="la-preset-btn" data-preset="only_ak">僅開阿凱</button>' +
+          '<button type="button" class="la-preset-btn" data-preset="only_ax">僅開阿翔</button>' +
+          '<button type="button" class="la-preset-btn" data-preset="xy_ak">開小宇＋阿凱</button>' +
+          '<button type="button" class="la-preset-btn" data-preset="all_open">三視角全開</button>' +
+          '<button type="button" class="la-preset-btn danger" data-preset="all_lock">全部暫鎖</button>' +
+        '</div>' +
+      '</div>';
+
+    const statusEl = container.querySelector('#la-access-status');
+
+    function syncCardsDom(state) {
+      ['xiaoyu', 'akai', 'axiang'].forEach(function (k) {
+        const open = !!state[k];
+        const card = container.querySelector('[data-pov-card="' + k + '"]');
+        const cb = container.querySelector('[data-pov-toggle="' + k + '"]');
+        const st = container.querySelector('[data-pov-state="' + k + '"]');
+        if (card) {
+          card.classList.toggle('is-open', open);
+          card.classList.toggle('is-locked', !open);
+        }
+        if (cb) cb.checked = open;
+        if (st) st.textContent = open ? '🟢 學生端已開放進入' : '🔒 學生端暫時鎖定';
+      });
+    }
+
+    async function commitState(nextState) {
+      syncCardsDom(nextState);
+      if (statusEl) statusEl.textContent = '☁️ 正在同步至全班…';
+      const r = await savePerspectiveAccess(nextState);
+      if (r.ok) {
+        syncCardsDom(r.access);
+        const openCount = ['xiaoyu', 'akai', 'axiang'].filter(function (k) { return r.access[k]; }).length;
+        if (statusEl) {
+          statusEl.textContent = openCount === 0
+            ? '✓ 已同步：目前三視角皆已暫鎖'
+            : '✓ 已同步至雲端（開放 ' + openCount + ' / 3 個視角）';
+        }
+      } else {
+        if (statusEl) statusEl.textContent = '⚠️ ' + (r.error || '同步失敗');
+      }
+    }
+
+    container.querySelectorAll('[data-pov-toggle]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        const nextState = {
+          xiaoyu: container.querySelector('[data-pov-toggle="xiaoyu"]').checked,
+          akai: container.querySelector('[data-pov-toggle="akai"]').checked,
+          axiang: container.querySelector('[data-pov-toggle="axiang"]').checked
+        };
+        commitState(nextState);
+      });
+    });
+
+    const PRESETS = {
+      only_xy:  { xiaoyu: true,  akai: false, axiang: false },
+      only_ak:  { xiaoyu: false, akai: true,  axiang: false },
+      only_ax:  { xiaoyu: false, akai: false, axiang: true  },
+      xy_ak:    { xiaoyu: true,  akai: true,  axiang: false },
+      all_open: { xiaoyu: true,  akai: true,  axiang: true  },
+      all_lock: { xiaoyu: false, akai: false, axiang: false }
+    };
+    container.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-preset');
+        if (PRESETS[key]) commitState(PRESETS[key]);
+      });
+    });
+
+    // 打開時自動從雲端拉一次最新設定，確保多台教師裝置一致
+    fetchPerspectiveAccess().then(function (fresh) {
+      syncCardsDom(fresh);
+      const openCount = ['xiaoyu', 'akai', 'axiang'].filter(function (k) { return fresh[k]; }).length;
+      if (statusEl) statusEl.textContent = '✓ 已與雲端同步（目前開放 ' + openCount + ' / 3 個視角）';
     });
   }
 
@@ -884,6 +1124,7 @@ window.LearningAnalytics = (function () {
   }
 
   function requireLoginIfNeeded() {
+    fetchPerspectiveAccess();
     if (!isLoggedIn()) {
       openLoginModal(false);
       return false;
@@ -1532,6 +1773,12 @@ window.LearningAnalytics = (function () {
     flushCloudQueue: flushCloudQueue,
     verifyTeacherPasscode: verifyTeacherPasscode,
     requireTeacherPasscode: requireTeacherPasscode,
+    getPerspectiveAccessCached: getPerspectiveAccessCached,
+    fetchPerspectiveAccess: fetchPerspectiveAccess,
+    savePerspectiveAccess: savePerspectiveAccess,
+    onPerspectiveAccessChange: onPerspectiveAccessChange,
+    renderPerspectiveControlPanel: renderPerspectiveControlPanel,
+    showCloudToast: showCloudToast,
     fetchCloudTeacherAnalytics: fetchCloudTeacherAnalytics,
     buildSummaryCsv: buildSummaryCsv,
     buildDetailCsv: buildDetailCsv,

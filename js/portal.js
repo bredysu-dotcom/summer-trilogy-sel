@@ -52,13 +52,37 @@
 
   function refreshPortalUI() {
     const stats = RD.getSummaryStats();
+    const access = (window.LearningAnalytics && window.LearningAnalytics.getPerspectiveAccessCached)
+      ? window.LearningAnalytics.getPerspectiveAccessCached()
+      : { xiaoyu: true, akai: true, axiang: true };
+    const isTeacher = !!(window.LearningAnalytics && window.LearningAnalytics.isTeacherPreview && window.LearningAnalytics.isTeacherPreview());
+    const ctaDefaultLabels = {
+      xiaoyu: '扮演小宇進入五日故事',
+      akai: '扮演阿凱進入五日故事',
+      axiang: '扮演阿翔進入五日故事'
+    };
 
     ['xiaoyu', 'akai', 'axiang'].forEach(function (cid) {
       const st = stats.byChar[cid];
       const badge = document.getElementById('badge-' + cid);
       const meta = document.getElementById('meta-' + cid);
+      const card = document.getElementById('card-' + cid);
+      const cta = document.getElementById('cta-' + cid);
+      const isOpen = access[cid] !== false;
+      const isLockedForViewer = !isOpen && !isTeacher;
+
+      if (card) {
+        card.classList.toggle('pov-locked', isLockedForViewer);
+        card.classList.toggle('pov-locked-teacher', !isOpen && isTeacher);
+        card.setAttribute('aria-disabled', isLockedForViewer ? 'true' : 'false');
+      }
+
       if (badge) {
-        if (st.endingsCount > 0) {
+        if (isLockedForViewer) {
+          badge.textContent = '🔒 老師尚未開放';
+        } else if (!isOpen && isTeacher) {
+          badge.textContent = '🔒 學生已鎖定・教師可預覽';
+        } else if (st.endingsCount > 0) {
           badge.textContent = '已解鎖 ' + st.endingsCount + ' / 6 結局';
         } else if (st.hasSave) {
           badge.textContent = '體驗中 · 可續玩';
@@ -66,6 +90,17 @@
           badge.textContent = '點擊開始體驗';
         }
       }
+
+      if (cta) {
+        if (isLockedForViewer) {
+          cta.innerHTML = '<span>🔒 暫時尚未開放進入</span><span></span>';
+        } else if (!isOpen && isTeacher) {
+          cta.innerHTML = '<span>👩‍🏫 教師預覽進入故事</span><span>▸</span>';
+        } else {
+          cta.innerHTML = '<span>' + ctaDefaultLabels[cid] + '</span><span>▸</span>';
+        }
+      }
+
       if (meta) {
         const expCount = st.exploredNodes.length;
         meta.textContent = expCount > 0
@@ -260,6 +295,7 @@
       const openTeacherOverview = function () {
         syncTeacherDemoButton();
         if (window.LearningAnalytics) {
+          window.LearningAnalytics.renderPerspectiveControlPanel(document.getElementById('la-perspective-control-host'));
           window.LearningAnalytics.renderTeacherAnalyticsPanel(document.getElementById('la-teacher-analytics-host'));
         }
         teacherModal.classList.remove('hidden');
@@ -269,6 +305,22 @@
       } else {
         openTeacherOverview();
       }
+    });
+
+    // 攔截已鎖定視角卡片的點擊（學生無法點進未開放視角）
+    ['xiaoyu', 'akai', 'axiang'].forEach(function (cid) {
+      const card = document.getElementById('card-' + cid);
+      if (!card) return;
+      card.addEventListener('click', function (e) {
+        if (!window.LearningAnalytics) return;
+        const acc = window.LearningAnalytics.getPerspectiveAccessCached();
+        const isTeacher = window.LearningAnalytics.isTeacherPreview();
+        if (acc[cid] === false && !isTeacher) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.LearningAnalytics.showCloudToast('🔒 老師目前尚未開放這個視角，請先體驗已開放的同學！');
+        }
+      });
     });
     document.getElementById('btn-close-teacher').addEventListener('click', function () {
       teacherModal.classList.add('hidden');
@@ -348,7 +400,13 @@
     window.LearningAnalytics.onLoginChange(function () {
       refreshPortalUI();
     });
+    window.LearningAnalytics.onPerspectiveAccessChange(function () {
+      refreshPortalUI();
+    });
     window.LearningAnalytics.requireLoginIfNeeded();
+    window.addEventListener('focus', function () {
+      window.LearningAnalytics.fetchPerspectiveAccess();
+    });
   }
   refreshPortalUI();
 })();

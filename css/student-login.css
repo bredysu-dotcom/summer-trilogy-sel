@@ -507,3 +507,198 @@
 .la-gate-cancel-btn:hover {
   background: rgba(255, 255, 255, 0.14);
 }
+
+
+/* 教師端：三視角個別開放選單面板 */
+.la-access-box {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.la-access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .la-access-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.la-access-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: rgba(10, 18, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  user-select: none;
+}
+
+.la-access-card.is-open {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.la-access-card.is-locked {
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(127, 29, 29, 0.16);
+}
+
+.la-access-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.la-access-sub {
+  display: block;
+  font-size: 11.2px;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.la-access-state-text {
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.la-access-card.is-open .la-access-state-text {
+  color: #6ee7b7;
+}
+
+.la-access-card.is-locked .la-access-state-text {
+  color: #fca5a5;
+}
+
+.la-toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.la-toggle-track {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.la-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.la-toggle-input:checked + .la-toggle-track {
+  background: #10b981;
+  border-color: #34d399;
+}
+
+.la-toggle-input:checked + .la-toggle-track .la-toggle-thumb {
+  transform: translateX(20px);
+}
+
+.la-preset-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.la-preset-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.1);
+  color: #fef3c7;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.la-preset-btn:hover {
+  background: rgba(251, 191, 36, 0.24);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+.la-preset-btn.danger {
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+
+.la-preset-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.28);
+}
+
+/* 學生端：未開放視角卡片鎖定樣式 */
+.cast-card.pov-locked {
+  opacity: 0.56;
+  filter: grayscale(0.55);
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.cast-card.pov-locked:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.cast-card.pov-locked .cast-progress-badge {
+  background: rgba(127, 29, 29, 0.86) !important;
+  color: #fecaca !important;
+  border-color: rgba(248, 113, 113, 0.5) !important;
+}
+
+.cast-card.pov-locked .cast-cta {
+  background: rgba(30, 41, 59, 0.8) !important;
+  color: #94a3b8 !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+.cast-card.pov-locked-teacher {
+  border-style: dashed !important;
+}
+
+.cast-card.pov-locked-teacher .cast-progress-badge {
+  background: rgba(146, 64, 14, 0.88) !important;
+  color: #fef3c7 !important;
+  border-color: rgba(251, 191, 36, 0.55) !important;
+}
+
+/* 章節防直連鎖定遮罩 */
+.la-modal-backdrop.la-chapter-lock {
+  z-index: 99;
+  background: rgba(3, 6, 15, 0.94);
+}
