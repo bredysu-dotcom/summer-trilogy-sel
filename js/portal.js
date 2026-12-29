@@ -254,14 +254,21 @@
       });
     }
 
-    // 教師總覽揭曉彈窗
+    // 教師總覽揭曉彈窗（需先通過教師密碼鎖驗證，避免學生窺看角色定位與全顯模式）
     const teacherModal = document.getElementById('teacher-modal-backdrop');
     document.getElementById('btn-teacher-overview').addEventListener('click', function () {
-      syncTeacherDemoButton();
-      if (window.LearningAnalytics) {
-        window.LearningAnalytics.renderTeacherAnalyticsPanel(document.getElementById('la-teacher-analytics-host'));
+      const openTeacherOverview = function () {
+        syncTeacherDemoButton();
+        if (window.LearningAnalytics) {
+          window.LearningAnalytics.renderTeacherAnalyticsPanel(document.getElementById('la-teacher-analytics-host'));
+        }
+        teacherModal.classList.remove('hidden');
+      };
+      if (window.LearningAnalytics && typeof window.LearningAnalytics.requireTeacherPasscode === 'function') {
+        window.LearningAnalytics.requireTeacherPasscode(openTeacherOverview);
+      } else {
+        openTeacherOverview();
       }
-      teacherModal.classList.remove('hidden');
     });
     document.getElementById('btn-close-teacher').addEventListener('click', function () {
       teacherModal.classList.add('hidden');

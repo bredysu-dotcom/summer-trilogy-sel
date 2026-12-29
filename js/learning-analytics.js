@@ -330,6 +330,11 @@ window.LearningAnalytics = (function () {
     const prev = getCurrentStudent();
     const uid = makeStudentUid(c, id);
     swapStudentProgressSnapshot(prev ? prev.uid : null, uid);
+    // 切換為學生時，自動清除教師驗證狀態與教學全顯模式，避免下一位學生繼承教師權限
+    setSavedTeacherPass('');
+    if (window.RashomonData && typeof window.RashomonData.setTeacherDemoEnabled === 'function') {
+      window.RashomonData.setTeacherDemoEnabled(false);
+    }
 
     let restoredFromCloud = false;
     if (cloudMeta && cloudMeta.progress_snapshot && typeof cloudMeta.progress_snapshot === 'object') {
@@ -718,11 +723,127 @@ window.LearningAnalytics = (function () {
     });
 
     backdrop.querySelector('#btn-la-teacher-preview').addEventListener('click', function () {
-      loginTeacherPreview();
-      backdrop.classList.add('hidden');
+      requireTeacherPasscode(function () {
+        loginTeacherPreview();
+        backdrop.classList.add('hidden');
+        showCloudToast('👩‍🏫 已驗證教師身分，進入教師預覽模式。');
+      });
     });
 
     return backdrop;
+  }
+
+  /**
+   * 驗證教師密碼（呼叫 Supabase rpc_verify_teacher_passcode 比對 bcrypt 雜湊）
+   */
+  async function verifyTeacherPasscode(passcode) {
+    const p = String(passcode || '').trim();
+    if (!p) return { ok: false, error: '請輸入教師密碼。' };
+    const res = await callSupabaseRpc('rpc_verify_teacher_passcode', { p_passcode: p }, 9000);
+    if (!res._networkOk) {
+      return { ok: false, error: '目前無法連線至雲端驗證伺服器，請確認網路連線後再試。' };
+    }
+    if (res.data && res.data.ok) {
+      setSavedTeacherPass(p);
+      return { ok: true };
+    }
+    return { ok: false, error: (res.data && res.data.error) || '教師密碼錯誤，請重新輸入。' };
+  }
+
+  /**
+   * 教師密碼鎖彈窗（保護「👩‍🏫 教師預覽」與「教師總覽」，防止學生誤點或窺看角色定位）
+   */
+  function ensureTeacherGateModal() {
+    let gate = document.getElementById('la-teacher-gate-backdrop');
+    if (gate) return gate;
+
+    gate = document.createElement('div');
+    gate.id = 'la-teacher-gate-backdrop';
+    gate.className = 'la-modal-backdrop la-teacher-gate hidden';
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-modal', 'true');
+    gate.setAttribute('aria-label', '教師密碼驗證');
+    gate.innerHTML =
+      '<div class="la-login-card la-gate-card">' +
+        '<div>' +
+          '<div class="la-login-kicker" style="color:#fde68a;">TEACHER ACCESS // 教師身分驗證</div>' +
+          '<h3 class="la-login-title" style="font-size:19px;">🔐 請輸入教師專用密碼</h3>' +
+        '</div>' +
+        '<p class="la-login-desc">此功能僅供授課教師課堂示範與查閱學習分析使用。若你是同學，請點擊「返回」以班級、學號與姓名登入體驗。</p>' +
+        '<form id="la-teacher-gate-form" class="la-form" novalidate>' +
+          '<label class="la-field">教師密碼' +
+            '<input id="la-gate-pass-input" class="la-input" type="password" maxlength="40" placeholder="請輸入教師密碼" autocomplete="off" required />' +
+          '</label>' +
+          '<div id="la-gate-error" class="la-error" role="alert"></div>' +
+          '<div class="la-gate-actions">' +
+            '<button type="button" id="btn-la-gate-cancel" class="la-gate-cancel-btn">返回</button>' +
+            '<button type="submit" id="btn-la-gate-submit" class="la-submit-btn" style="flex:1;">驗證並進入 ▸</button>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+
+    document.body.appendChild(gate);
+
+    const form = gate.querySelector('#la-teacher-gate-form');
+    const inp = gate.querySelector('#la-gate-pass-input');
+    const errEl = gate.querySelector('#la-gate-error');
+    const submitBtn = gate.querySelector('#btn-la-gate-submit');
+    const cancelBtn = gate.querySelector('#btn-la-gate-cancel');
+
+    function closeGate() {
+      gate.classList.add('hidden');
+      inp.value = '';
+      errEl.textContent = '';
+      gate._onSuccess = null;
+    }
+
+    cancelBtn.addEventListener('click', closeGate);
+    gate.addEventListener('click', function (e) {
+      if (e.target === gate) closeGate();
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const val = inp.value;
+      if (!String(val || '').trim()) {
+        errEl.textContent = '請輸入教師密碼。';
+        return;
+      }
+      errEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = '驗證中…';
+      const res = await verifyTeacherPasscode(val);
+      submitBtn.disabled = false;
+      submitBtn.textContent = '驗證並進入 ▸';
+
+      if (!res.ok) {
+        errEl.textContent = res.error;
+        inp.focus();
+        inp.select();
+        return;
+      }
+      const cb = gate._onSuccess;
+      closeGate();
+      if (typeof cb === 'function') cb();
+    });
+
+    return gate;
+  }
+
+  function requireTeacherPasscode(onSuccess) {
+    // 若本分頁已通過教師驗證，直接放行不重複輸入
+    if (getSavedTeacherPass()) {
+      if (typeof onSuccess === 'function') onSuccess();
+      return;
+    }
+    const gate = ensureTeacherGateModal();
+    gate._onSuccess = onSuccess;
+    const inp = gate.querySelector('#la-gate-pass-input');
+    const errEl = gate.querySelector('#la-gate-error');
+    if (inp) inp.value = '';
+    if (errEl) errEl.textContent = '';
+    gate.classList.remove('hidden');
+    setTimeout(function () { if (inp) inp.focus(); }, 60);
   }
 
   function showCloudToast(text) {
@@ -1102,7 +1223,7 @@ window.LearningAnalytics = (function () {
     host.innerHTML =
       '<div class="la-cloud-auth-bar">' +
         '<span style="font-size:12px;color:#cbd5e1;font-weight:700;">🔐 教師雲端查詢密碼：</span>' +
-        '<input id="la-teacher-pass-input" type="password" class="la-mini-input" value="' + escapeHtml(savedPass) + '" placeholder="輸入教師密碼（預設 SEL2026）" />' +
+        '<input id="la-teacher-pass-input" type="password" class="la-mini-input" value="' + escapeHtml(savedPass) + '" placeholder="請輸入教師密碼" />' +
         '<select id="la-class-filter" class="la-mini-select"><option value="">全部班級</option></select>' +
         '<button type="button" id="btn-la-cloud-load" class="la-export-btn secondary">🔄 載入全班雲端資料</button>' +
         '<button type="button" id="btn-la-pass-toggle" class="la-link-btn" style="font-size:11.5px;">更改密碼</button>' +
@@ -1152,7 +1273,7 @@ window.LearningAnalytics = (function () {
     async function loadCloud() {
       const pass = passInp.value.trim();
       if (!pass) {
-        statusEl.innerHTML = '<span style="color:#fca5a5;">請先輸入教師查詢密碼（預設 SEL2026）。</span>';
+        statusEl.innerHTML = '<span style="color:#fca5a5;">請先輸入教師查詢密碼。</span>';
         return;
       }
       loadBtn.disabled = true;
@@ -1409,6 +1530,8 @@ window.LearningAnalytics = (function () {
     recordEndingReached: recordEndingReached,
     recordPledgeMessage: recordPledgeMessage,
     flushCloudQueue: flushCloudQueue,
+    verifyTeacherPasscode: verifyTeacherPasscode,
+    requireTeacherPasscode: requireTeacherPasscode,
     fetchCloudTeacherAnalytics: fetchCloudTeacherAnalytics,
     buildSummaryCsv: buildSummaryCsv,
     buildDetailCsv: buildDetailCsv,
