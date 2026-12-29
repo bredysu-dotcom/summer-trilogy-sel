@@ -37,6 +37,7 @@ window.LearningAnalytics = (function () {
   let accessListeners = [];
   let cloudSyncState = 'idle'; // idle | syncing | synced | offline
   let flushInProgress = false;
+  let cloudWriteChain = Promise.resolve();
   let lastCloudTeacherData = null;
 
   function nowIso() {
@@ -143,13 +144,15 @@ window.LearningAnalytics = (function () {
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs || 9000) : null;
     try {
+      const bodyStr = JSON.stringify(params || {});
       const resp = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fnName, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'apikey': SUPABASE_PUBLISHABLE_KEY
         },
-        body: JSON.stringify(params || {}),
+        body: bodyStr,
+        keepalive: bodyStr.length < 55000,
         signal: controller ? controller.signal : undefined
       });
       if (timer) clearTimeout(timer);
@@ -226,16 +229,18 @@ window.LearningAnalytics = (function () {
 
   function dispatchRpcWithQueue(fnName, params) {
     setCloudState('syncing');
-    callSupabaseRpc(fnName, params, 8500).then(function (res) {
-      if (res._networkOk && res.data && res.data.ok !== false) {
-        setCloudState('synced');
-        const q = readJson(CLOUD_QUEUE_KEY, []);
-        if (Array.isArray(q) && q.length > 0) flushCloudQueue();
-      } else if (!res._networkOk) {
-        enqueueCloudEvent(fnName, params);
-        setCloudState('offline');
-      }
-    });
+    cloudWriteChain = cloudWriteChain.then(function () {
+      return callSupabaseRpc(fnName, params, 8500).then(function (res) {
+        if (res._networkOk && res.data && res.data.ok !== false) {
+          setCloudState('synced');
+          const q = readJson(CLOUD_QUEUE_KEY, []);
+          if (Array.isArray(q) && q.length > 0) flushCloudQueue();
+        } else if (!res._networkOk) {
+          enqueueCloudEvent(fnName, params);
+          setCloudState('offline');
+        }
+      });
+    }).catch(function () {});
   }
 
   async function attemptLazyCloudBind(studentObj) {
