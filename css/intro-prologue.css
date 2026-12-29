@@ -92,6 +92,50 @@
 .ip-shot.anim-3 img { animation: ipKen3 2.4s ease-out forwards; transform-origin: 58% 36%; }
 .ip-shot.anim-4 img { animation: ipKen4 6.4s ease-out forwards; transform-origin: 36% 34%; }
 
+/* 阿凱篇：掌鏡起鬨機位運鏡 */
+@keyframes ipAkKen1 {
+  0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(1.05) saturate(1.08); }
+  100% { transform: scale(1.12) translate(-1.8%, -1%); filter: brightness(1.08) saturate(1.12); }
+}
+@keyframes ipAkKen2 {
+  0%   { transform: scale(1.04) translate(0.5%, 0.5%); filter: contrast(1.05); }
+  100% { transform: scale(1.15) translate(2.2%, -0.8%); filter: contrast(1.1) brightness(1.04); }
+}
+@keyframes ipAkKen3 {
+  0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(1.02) saturate(1.06); }
+  100% { transform: scale(1.14) translate(-2.6%, -1.6%); filter: brightness(1.05) contrast(1.08); }
+}
+@keyframes ipAkKen4 {
+  0%   { transform: scale(1.03) translate(0%, 0%); filter: brightness(1.02); }
+  100% { transform: scale(1.15) translate(-2.8%, -1.4%); filter: brightness(0.92) contrast(1.08); }
+}
+.theme-akai .ip-shot.anim-1 img { animation: ipAkKen1 2.2s linear forwards; transform-origin: 55% 42%; }
+.theme-akai .ip-shot.anim-2 img { animation: ipAkKen2 2.2s ease-out forwards; transform-origin: 52% 48%; }
+.theme-akai .ip-shot.anim-3 img { animation: ipAkKen3 3.2s ease-out forwards; transform-origin: 64% 46%; }
+.theme-akai .ip-shot.anim-4 img { animation: ipAkKen4 5.5s ease-out forwards; transform-origin: 66% 42%; }
+
+/* 阿翔篇：場邊目擊機位運鏡 */
+@keyframes ipAxKen1 {
+  0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(1.04) saturate(1.04); }
+  100% { transform: scale(1.1) translate(1.8%, -0.8%); filter: brightness(1.05); }
+}
+@keyframes ipAxKen2 {
+  0%   { transform: scale(1.05) translate(-0.8%, 0%); filter: contrast(1.04); }
+  100% { transform: scale(1.15) translate(2.0%, -1.0%); filter: contrast(1.08) saturate(0.92); }
+}
+@keyframes ipAxKen3 {
+  0%   { transform: scale(1.03) translate(0%, 0%); filter: brightness(0.98) saturate(0.92); }
+  100% { transform: scale(1.14) translate(-1.4%, -1.4%); filter: brightness(0.94) contrast(1.08); }
+}
+@keyframes ipAxKen4 {
+  0%   { transform: scale(1.02) translate(0%, 0%); filter: brightness(0.96) saturate(0.88); }
+  100% { transform: scale(1.16) translate(0%, -1.8%); filter: brightness(0.86) saturate(0.78) contrast(1.08); }
+}
+.theme-axiang .ip-shot.anim-1 img { animation: ipAxKen1 2.2s linear forwards; transform-origin: 36% 42%; }
+.theme-axiang .ip-shot.anim-2 img { animation: ipAxKen2 2.4s ease-out forwards; transform-origin: 42% 45%; }
+.theme-axiang .ip-shot.anim-3 img { animation: ipAxKen3 2.8s ease-out forwards; transform-origin: 50% 38%; }
+.theme-axiang .ip-shot.anim-4 img { animation: ipAxKen4 4.8s ease-out forwards; transform-origin: 49% 38%; }
+
 .ip-vignette {
   position: absolute;
   inset: 0;
@@ -103,6 +147,12 @@
 
 .ip-vignette.heavy {
   background: radial-gradient(ellipse at 38% 38%, rgba(0, 0, 0, 0) 26%, rgba(2, 6, 18, 0.82) 100%);
+}
+.theme-akai .ip-vignette.heavy {
+  background: radial-gradient(ellipse at 65% 44%, rgba(0, 0, 0, 0) 28%, rgba(8, 5, 2, 0.78) 100%);
+}
+.theme-axiang .ip-vignette.heavy {
+  background: radial-gradient(ellipse at 49% 40%, rgba(0, 0, 0, 0) 26%, rgba(2, 10, 12, 0.82) 100%);
 }
 
 .ip-flash {
@@ -294,4 +344,31 @@
   width: 0%;
   background: linear-gradient(90deg, #38bdf8, #818cf8);
   transition: width 0.1s linear;
+}
+
+/* 主題色微調 */
+.theme-akai .ip-corner { border-color: rgba(253, 230, 138, 0.9); }
+.theme-akai .ip-rec { color: #fde68a; }
+.theme-akai .ip-timestamp { border-color: rgba(251, 191, 36, 0.28); color: #fef3c7; }
+.theme-akai .ip-skip-btn:hover { background: rgba(251, 191, 36, 0.28); border-color: #fbbf24; }
+.theme-akai .ip-notif-card { background: rgba(24, 16, 8, 0.92); border-color: rgba(251, 191, 36, 0.5); }
+.theme-akai .ip-notif-head { color: #fde68a; }
+.theme-akai .ip-notif-read { color: #fbbf24; }
+.theme-akai .ip-subtitle-text { background: rgba(12, 8, 4, 0.8); border-color: rgba(251, 191, 36, 0.24); }
+.theme-akai .ip-progress-fill { background: linear-gradient(90deg, #fbbf24, #f97316); }
+
+.theme-axiang .ip-timestamp { border-color: rgba(45, 212, 191, 0.28); color: #ccfbf1; }
+.theme-axiang .ip-skip-btn:hover { background: rgba(45, 212, 191, 0.28); border-color: #2dd4bf; }
+.theme-axiang .ip-notif-card { background: rgba(6, 22, 24, 0.92); border-color: rgba(45, 212, 191, 0.48); }
+.theme-axiang .ip-notif-head { color: #5eead4; }
+.theme-axiang .ip-notif-read { color: #fde68a; }
+.theme-axiang .ip-subtitle-text { background: rgba(4, 12, 14, 0.82); border-color: rgba(45, 212, 191, 0.24); }
+.theme-axiang .ip-progress-fill { background: linear-gradient(90deg, #2dd4bf, #38bdf8); }
+.ip-flash.soft {
+  animation: ipFlashSoft 0.42s ease-out forwards;
+}
+@keyframes ipFlashSoft {
+  0%   { opacity: 0; }
+  16%  { opacity: 0.72; }
+  100% { opacity: 0; }
 }
