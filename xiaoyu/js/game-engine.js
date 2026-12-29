@@ -1498,8 +1498,14 @@
     });
     syncVoiceUi();
 
-    // 教師抽屜
-    el.btnTeacherDrawer.addEventListener('click', openDrawer);
+    // 教師抽屜（需先通過教師密碼鎖驗證，避免學生點進解鎖結局或跳關）
+    el.btnTeacherDrawer.addEventListener('click', function () {
+      if (window.LearningAnalytics && typeof window.LearningAnalytics.requireTeacherPasscode === 'function') {
+        window.LearningAnalytics.requireTeacherPasscode(openDrawer);
+      } else {
+        openDrawer();
+      }
+    });
     el.btnCloseDrawer.addEventListener('click', closeDrawer);
     el.drawerBackdrop.addEventListener('click', function (e) {
       if (e.target === el.drawerBackdrop) closeDrawer();
@@ -1528,6 +1534,9 @@
 
     // 鍵盤操作支援（A/B/C/D 或 1/2/3/4 選擇；Space/Enter 繼續）
     window.addEventListener('keydown', function (e) {
+      if (document.querySelector('.la-modal-backdrop:not(.hidden)')) {
+        return;
+      }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable)) {
         return;
       }
@@ -1614,11 +1623,12 @@
       window.LearningAnalytics.onLoginChange(function () { updateTitleMeta(); });
     }
 
-    // 支援網址雜湊快速定位（例如 #node_01、#node_09、#debrief，方便教師課堂書籤使用）
+    // 支援網址雜湊快速定位（僅教師驗證狀態或已登入開放時生效，防止未登入偷看題綱）
     const hash = (window.location.hash || '').replace(/^#/, '').trim();
-    if (hash === 'debrief') {
+    const canUseHash = !window.LearningAnalytics || window.LearningAnalytics.isTeacherAuthorized() || window.LearningAnalytics.isLoggedIn();
+    if (hash === 'debrief' && canUseHash) {
       showEndingScreen(null, 'debrief');
-    } else if (hash && DATA.NODES[hash]) {
+    } else if (hash && DATA.NODES[hash] && canUseHash) {
       el.titleScreen.classList.add('hidden');
       enterNode(hash, { skipChapterCard: true });
     } else {

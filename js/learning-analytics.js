@@ -86,6 +86,10 @@ window.LearningAnalytics = (function () {
     return !!(cur && cur.isTeacherPreview);
   }
 
+  function isTeacherAuthorized() {
+    return isTeacherPreview() || !!getSavedTeacherPass();
+  }
+
   function getAllRecords() {
     const map = readJson(ALL_RECORDS_KEY, {});
     return (map && typeof map === 'object' && !Array.isArray(map)) ? map : {};
@@ -520,7 +524,7 @@ window.LearningAnalytics = (function () {
     const chapter = detectCurrentChapterFromPath();
     if (!chapter) return;
     const acc = accessObj ? normalizeAccess(accessObj) : getPerspectiveAccessCached();
-    const isBlocked = !acc[chapter] && !isTeacherPreview();
+    const isBlocked = !acc[chapter] && !isTeacherAuthorized();
 
     let lockOverlay = document.getElementById('la-chapter-lock-backdrop');
     if (!isBlocked) {
@@ -900,9 +904,12 @@ window.LearningAnalytics = (function () {
     backdrop.setAttribute('aria-label', '學生學習檔案登入');
     backdrop.innerHTML =
       '<div class="la-login-card">' +
-        '<div>' +
-          '<div class="la-login-kicker">LEARNING ANALYTICS // 雲端體驗歷程登入</div>' +
-          '<h2 class="la-login-title">六年二班・暑假最後五天</h2>' +
+        '<div class="la-login-head-row">' +
+          '<div>' +
+            '<div class="la-login-kicker">LEARNING ANALYTICS // 雲端體驗歷程登入</div>' +
+            '<h2 class="la-login-title">六年二班・暑假最後五天</h2>' +
+          '</div>' +
+          '<button type="button" id="btn-la-login-cancel" class="la-login-close-btn hidden" title="取消切換並返回目前畫面">✕ 取消</button>' +
         '</div>' +
         '<p class="la-login-desc">請輸入你的<strong>班級、學號與姓名</strong>再開始體驗三位同學的視角。系統將自動同步你的探索進度、思考歷程與反思卡片至雲端，換不同電腦登入也能接續體驗！</p>' +
         '<form id="la-login-form" class="la-form" novalidate>' +
@@ -929,6 +936,21 @@ window.LearningAnalytics = (function () {
     const form = backdrop.querySelector('#la-login-form');
     const errEl = backdrop.querySelector('#la-login-error');
     const submitBtn = backdrop.querySelector('#btn-la-submit');
+    const cancelBtn = backdrop.querySelector('#btn-la-login-cancel');
+
+    function closeLoginIfAllowed() {
+      if (isLoggedIn()) {
+        backdrop.classList.add('hidden');
+        errEl.textContent = '';
+      }
+    }
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', closeLoginIfAllowed);
+    }
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeLoginIfAllowed();
+    });
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -940,6 +962,7 @@ window.LearningAnalytics = (function () {
         return;
       }
 
+      const prevBeforeSubmit = getCurrentStudent();
       errEl.textContent = '';
       submitBtn.disabled = true;
       submitBtn.textContent = '☁️ 正在連線雲端核對學習檔案…';
@@ -953,6 +976,13 @@ window.LearningAnalytics = (function () {
         return;
       }
       backdrop.classList.add('hidden');
+
+      // 若在三章節體驗中切換為不同學生，自動重新載入章節頁以徹底清空前一位學生的記憶體劇情狀態
+      if (detectCurrentChapterFromPath() && prevBeforeSubmit && prevBeforeSubmit.uid && res.student && prevBeforeSubmit.uid !== res.student.uid) {
+        window.location.reload();
+        return;
+      }
+
       if (res.restoredFromCloud) {
         showCloudToast('☁️ 歡迎回來 ' + n + '！已從雲端自動還原你的三視角進度。');
       } else if (res.cloudConnected) {
@@ -963,9 +993,14 @@ window.LearningAnalytics = (function () {
     });
 
     backdrop.querySelector('#btn-la-teacher-preview').addEventListener('click', function () {
+      const prevBeforeSwitch = getCurrentStudent();
       requireTeacherPasscode(function () {
         loginTeacherPreview();
         backdrop.classList.add('hidden');
+        if (detectCurrentChapterFromPath() && prevBeforeSwitch && prevBeforeSwitch.uid && prevBeforeSwitch.uid !== '__teacher__') {
+          window.location.reload();
+          return;
+        }
         showCloudToast('👩‍🏫 已驗證教師身分，進入教師預覽模式。');
       });
     });
@@ -1109,7 +1144,9 @@ window.LearningAnalytics = (function () {
     const inpI = backdrop.querySelector('#la-input-id');
     const inpN = backdrop.querySelector('#la-input-name');
     const errEl = backdrop.querySelector('#la-login-error');
+    const cancelBtn = backdrop.querySelector('#btn-la-login-cancel');
     if (errEl) errEl.textContent = '';
+    if (cancelBtn) cancelBtn.classList.toggle('hidden', !isLoggedIn());
     if (prefillCurrent && cur && !cur.isTeacherPreview) {
       inpC.value = cur.className || '';
       inpI.value = cur.studentId || '';
@@ -1755,6 +1792,7 @@ window.LearningAnalytics = (function () {
     getCurrentStudent: getCurrentStudent,
     isLoggedIn: isLoggedIn,
     isTeacherPreview: isTeacherPreview,
+    isTeacherAuthorized: isTeacherAuthorized,
     getAllRecords: getAllRecords,
     loginStudent: loginStudent,
     loginStudentCloud: loginStudentCloud,

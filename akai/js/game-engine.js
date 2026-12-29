@@ -1420,7 +1420,13 @@
     });
     syncVoiceUi();
 
-    el.btnTeacherDrawer.addEventListener('click', openDrawer);
+    el.btnTeacherDrawer.addEventListener('click', function () {
+      if (window.LearningAnalytics && typeof window.LearningAnalytics.requireTeacherPasscode === 'function') {
+        window.LearningAnalytics.requireTeacherPasscode(openDrawer);
+      } else {
+        openDrawer();
+      }
+    });
     el.btnCloseDrawer.addEventListener('click', closeDrawer);
     el.drawerBackdrop.addEventListener('click', function (e) {
       if (e.target === el.drawerBackdrop) closeDrawer();
@@ -1447,6 +1453,9 @@
     el.btnEndingTitle.addEventListener('click', returnToTitle);
 
     window.addEventListener('keydown', function (e) {
+      if (document.querySelector('.la-modal-backdrop:not(.hidden)')) {
+        return;
+      }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable)) {
         return;
       }
@@ -1531,9 +1540,10 @@
     }
 
     const hash = (window.location.hash || '').replace(/^#/, '').trim();
-    if (hash === 'debrief') {
+    const canUseHash = !window.LearningAnalytics || window.LearningAnalytics.isTeacherAuthorized() || window.LearningAnalytics.isLoggedIn();
+    if (hash === 'debrief' && canUseHash) {
       showEndingScreen(null, 'debrief');
-    } else if (hash && DATA.NODES[hash]) {
+    } else if (hash && DATA.NODES[hash] && canUseHash) {
       el.titleScreen.classList.add('hidden');
       enterNode(hash, { skipChapterCard: true });
     } else {
