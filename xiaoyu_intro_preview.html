@@ -143,10 +143,10 @@
       100% { transform: scale(1.16) translate(3.5%, 2.4%); filter: brightness(0.84) saturate(0.76) contrast(1.08); }
     }
 
-    .shot-layer.anim-1 img { animation: kenBurnsShot1 2.7s linear forwards; transform-origin: 65% 45%; }
-    .shot-layer.anim-2 img { animation: kenBurnsShot2 2.4s cubic-bezier(0.22, 0.8, 0.36, 1) forwards; transform-origin: 48% 58%; }
-    .shot-layer.anim-3 img { animation: kenBurnsShot3 2.5s ease-out forwards; transform-origin: 58% 36%; }
-    .shot-layer.anim-4 img { animation: kenBurnsShot4 3.4s ease-out forwards; transform-origin: 36% 34%; }
+    .shot-layer.anim-1 img { animation: kenBurnsShot1 2.1s linear forwards; transform-origin: 65% 45%; }
+    .shot-layer.anim-2 img { animation: kenBurnsShot2 2.0s cubic-bezier(0.22, 0.8, 0.36, 1) forwards; transform-origin: 48% 58%; }
+    .shot-layer.anim-3 img { animation: kenBurnsShot3 2.4s ease-out forwards; transform-origin: 58% 36%; }
+    .shot-layer.anim-4 img { animation: kenBurnsShot4 6.2s ease-out forwards; transform-origin: 36% 34%; }
 
     /* 電影光暈、暗角與快門閃白 */
     .cinema-vignette {
@@ -411,7 +411,7 @@
 <body>
   <header class="preview-header">
     <div class="preview-title-group">
-      <span class="preview-kicker">PROLOGUE PREVIEW // 方式一：9.5 秒電影動態分鏡前導短片</span>
+      <span class="preview-kicker">PROLOGUE PREVIEW // 方式一：約 11 秒電影動態分鏡前導短片</span>
       <h1 class="preview-title">小宇視角開場前導預覽：《無聲的已讀》</h1>
     </div>
     <div class="header-actions">
@@ -467,12 +467,12 @@
 
     <!-- 開場點擊按鈕（解鎖瀏覽器音效播放） -->
     <div id="start-overlay" class="stage-overlay">
-      <div style="font-size:12px;letter-spacing:0.16em;color:#7dd3fc;font-weight:800;">XIAOYU PROLOGUE // 約 9.5 秒</div>
+      <div style="font-size:12px;letter-spacing:0.16em;color:#7dd3fc;font-weight:800;">XIAOYU PROLOGUE // 約 11 秒</div>
       <h2 style="margin:0;font-size:26px;">小宇視角・事件前傳預覽</h2>
       <p style="margin:0;max-width:520px;font-size:13.5px;line-height:1.7;color:#cbd5e1;">
-        以 4 張完全對齊週五暑假定裝照的連貫分鏡，搭配台灣暑假蟬鳴、籃球運球聲、跌倒聲、手機快門閃光、群組連震與小宇真人情緒口語，在 9.5 秒內無縫鋪陳至第一幕。
+        以 4 張完全對齊週五暑假定裝照的連貫分鏡，搭配台灣暑假蟬鳴、籃球運球聲、跌倒聲、手機快門閃光、群組連震與小宇完整真人情緒口語，無縫鋪陳至第一幕。
       </p>
-      <button id="btn-start-play" class="big-play-btn" type="button">▶ 播放 9.5 秒電影前導預覽</button>
+      <button id="btn-start-play" class="big-play-btn" type="button">▶ 播放電影前導預覽</button>
     </div>
 
     <!-- 結尾銜接標題卡 -->
@@ -490,7 +490,7 @@
   <section class="control-bar">
     <span style="font-size:12px;font-weight:700;color:#cbd5e1;">播放進度</span>
     <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-    <div id="time-readout" class="time-readout">0.0s / 9.8s</div>
+    <div id="time-readout" class="time-readout">0.0s / 11.6s</div>
   </section>
 
   <section class="note-box">
@@ -499,7 +499,7 @@
 
   <script>
     (function () {
-      const DURATION_MS = 9800;
+      const DURATION_MS = 11600;
       let soundEnabled = true;
       let audioCtx = null;
       let cicadaNode = null;
@@ -508,6 +508,11 @@
       let startMs = 0;
       let running = false;
       let voiceAudio = null;
+      let voiceFinished = true;
+      let timelineFinished = false;
+      // 預先載入小宇口語音檔，避免播放當下網路延遲導致尾句切音
+      const preloadedVoice = new Audio('./xiaoyu/assets/voices/xy_n01.mp3');
+      preloadedVoice.preload = 'auto';
 
       const elStart = document.getElementById('start-overlay');
       const elEnd = document.getElementById('end-overlay');
@@ -695,20 +700,49 @@
       }
 
       function playXiaoyuVoice() {
-        if (!soundEnabled) return;
+        if (!soundEnabled) {
+          voiceFinished = true;
+          return;
+        }
         stopVoice();
+        voiceFinished = false;
         try {
-          voiceAudio = new Audio('./xiaoyu/assets/voices/xy_n01.mp3');
-          voiceAudio.volume = 0.92;
-          voiceAudio.play().catch(function () {});
-        } catch (e) {}
+          voiceAudio = preloadedVoice;
+          voiceAudio.currentTime = 0;
+          voiceAudio.volume = 0.94;
+          voiceAudio.onended = function () {
+            voiceFinished = true;
+            if (timelineFinished && running) {
+              schedule(350, finishPreview);
+            }
+          };
+          voiceAudio.onerror = function () {
+            voiceFinished = true;
+            if (timelineFinished && running) finishPreview();
+          };
+          const p = voiceAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {
+              voiceFinished = true;
+              if (timelineFinished && running) finishPreview();
+            });
+          }
+        } catch (e) {
+          voiceFinished = true;
+        }
       }
 
       function stopVoice() {
         if (voiceAudio) {
-          try { voiceAudio.pause(); voiceAudio.currentTime = 0; } catch (e) {}
+          try {
+            voiceAudio.onended = null;
+            voiceAudio.onerror = null;
+            voiceAudio.pause();
+            voiceAudio.currentTime = 0;
+          } catch (e) {}
           voiceAudio = null;
         }
+        voiceFinished = true;
       }
 
       function schedule(ms, fn) {
@@ -756,13 +790,13 @@
         document.getElementById('notif-read-cnt').textContent = '已讀 18';
         elSub.classList.remove('show');
         elFill.style.width = '0%';
-        elReadout.textContent = '0.0s / 9.8s';
+        elReadout.textContent = '0.0s / 11.6s';
       }
 
       function finishPreview() {
         clearAll();
         elFill.style.width = '100%';
-        elReadout.textContent = '9.8s / 9.8s';
+        elReadout.textContent = '11.6s / 11.6s';
         elSkip.classList.remove('show');
         elSub.classList.remove('show');
         elEnd.classList.remove('hidden');
@@ -776,6 +810,8 @@
         elSkip.classList.add('show');
 
         running = true;
+        timelineFinished = false;
+        voiceFinished = true;
         startMs = performance.now();
 
         // 0.0s — Shot 1：陽光下開心打球
@@ -785,25 +821,24 @@
         setSubtitle('開學前最後一個週五下午，我們約回學校操場打球……');
         startCicadas();
         playBounce();
-        schedule(620, playBounce);
-        schedule(1240, playBounce);
-        schedule(1840, playBounce);
+        schedule(550, playBounce);
+        schedule(1100, playBounce);
 
-        // 2.4s — Shot 2：操場滑倒重摔
-        schedule(2400, function () {
+        // 1.8s — Shot 2：操場滑倒重摔
+        schedule(1800, function () {
           setShot(2);
           elTime.textContent = '週五 14:18｜籃球場邊線';
           playFallThud();
-          setSubtitle('我一腳踩滑，整個人狼狽地摔在球場上……');
+          setSubtitle('我一腳踩滑，狼狽地摔在球場上……');
         });
 
-        // 4.6s — Shot 3：阿凱舉手機偷拍「喀擦！」
-        schedule(4600, function () {
+        // 3.5s — Shot 3：阿凱舉手機偷拍「喀擦！」
+        schedule(3500, function () {
           setShot(3);
           elCamHud.classList.add('show');
           setSubtitle('沒有人過來扶我……阿凱笑著舉起了手機。');
         });
-        schedule(5150, function () {
+        schedule(4050, function () {
           elFlash.classList.remove('pop');
           void elFlash.offsetWidth;
           elFlash.classList.add('pop');
@@ -811,39 +846,54 @@
           fadeCicadas(0.008, 0.8);
         });
 
-        // 6.8s — Shot 4：縮在看台、群組跳訊＋小宇真實口語
-        schedule(6800, function () {
+        // 4.8s — 緊接快門後響起小宇真實口語（6.44 秒完整播放至 11.24s，字幕完全對齊）
+        schedule(4800, function () {
+          setSubtitle('「阿凱……那張照片可以刪掉嗎？我真的覺得很不舒服……」');
+          playXiaoyuVoice();
+        });
+
+        // 5.6s — Shot 4：縮在看台、群組跳訊＋心跳聲
+        schedule(5600, function () {
           elCamHud.classList.remove('show');
           elVignette.classList.add('heavy');
           setShot(4);
           elTime.textContent = '週五 14:20｜操場水泥看台';
-          setSubtitle('「不要傳到班群裡啦……拜託……」');
+          playHeartbeat();
+        });
+        schedule(6500, function () {
           document.getElementById('notif-1').classList.add('show');
           playDing();
-          playHeartbeat();
-          playXiaoyuVoice();
         });
-        schedule(7550, function () {
+        schedule(7900, function () {
           document.getElementById('notif-2').classList.add('show');
           playDing();
         });
-        schedule(8300, function () {
+        schedule(9300, function () {
           document.getElementById('notif-3').classList.add('show');
           playDing();
           playHeartbeat();
         });
-        schedule(8950, function () {
+        schedule(10300, function () {
           document.getElementById('notif-read-cnt').textContent = '已讀 24';
         });
 
-        // 9.8s — 淡出銜接《無聲的已讀》標題卡
-        schedule(DURATION_MS, finishPreview);
+        // 11.6s — 確保最後一句口語已完整播完才淡出（若網路略延遲則自動等 onended 後 0.35s 結束）
+        schedule(DURATION_MS, function () {
+          timelineFinished = true;
+          if (voiceFinished) {
+            finishPreview();
+          }
+        });
+        // 最長安全保底（避免瀏覽器異常不觸發 onended）
+        schedule(DURATION_MS + 4500, function () {
+          if (running) finishPreview();
+        });
 
         function tick(now) {
           if (!running) return;
           const elapsed = Math.min(DURATION_MS, now - startMs);
           elFill.style.width = ((elapsed / DURATION_MS) * 100).toFixed(1) + '%';
-          elReadout.textContent = (elapsed / 1000).toFixed(1) + 's / 9.8s';
+          elReadout.textContent = (elapsed / 1000).toFixed(1) + 's / 11.6s';
           rafId = requestAnimationFrame(tick);
         }
         rafId = requestAnimationFrame(tick);
