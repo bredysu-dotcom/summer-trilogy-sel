@@ -333,13 +333,13 @@ window.STORY_DATA = (function () {
         systemNote: '身旁阿傑笑到拍手・遠方看台上的小宇臉色一僵'
       },
       monologueLines: [
-        '暑假約回國小操場打球，我把小宇摔倒的醜照 P 上「六二地板清潔工」丟進班群，已讀瞬間飆到十九，阿傑在旁邊笑到彎腰。',
-        '餘光瞥見看台上的小宇低頭僵住，我心裡微微一頓——應該沒那麼嚴重吧？大家放暑假開個玩笑而已。'
+        '暑假回國小操場打球，我把小宇摔倒的醜照 P 成「六二地板清潔工」丟進班群，已讀衝到 19，阿傑在旁邊笑到彎腰。',
+        '瞥見看台上的小宇低頭僵住，我心裡停了一下——應該沒那麼嚴重吧？大家放暑假開個玩笑而已。'
       ],
       choices: [
         {
           key: 'A',
-          text: '看他沒回話，心想「他應該也覺得好笑」，繼續跟阿傑擊掌大笑等群組起鬨。',
+          text: '看他沒回，以為他也覺得好笑，繼續跟阿傑擊掌等大家起鬨。',
           delta: { guilt: 1, ego: 3, footprint: 1 },
           setFlags: { escalatedMeme: true },
           toast: '群組裡的笑聲讓你更加確定這只是好玩的梗',
@@ -348,7 +348,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '搶先在群組補一句「開玩笑的啦別太認真」，假裝大方其實先封住他的嘴。',
+          text: '先在群組補說「開玩笑啦別認真」，假裝大方其實堵住他的嘴。',
           delta: { guilt: 2, ego: 4, footprint: 1 },
           setFlags: { blamedVictim: true },
           toast: '你先幫自己鋪好了「只是開玩笑」的退路',
@@ -357,7 +357,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '見小宇僵住了，手指猶豫著長按圖片想點「收回」，卻被阿傑抓著手臂笑說「別刪啦」。',
+          text: '看小宇僵住，我長按圖片想按「收回」，卻被阿傑拉住說「別刪啦」。',
           delta: { guilt: 3, ego: 2, footprint: 1 },
           setFlags: { triedToStop: true },
           toast: '在阿傑的起鬨下，你把手從「收回」鍵移開了',
@@ -366,7 +366,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '看到小宇往球場邊走過來，故意轉身跟大家勾肩搭背大笑，假裝沒看見他。',
+          text: '看到小宇走過來，故意轉身和大家勾肩大笑，假裝沒看見他。',
           delta: { guilt: 3, ego: 3, footprint: 0 },
           setFlags: { escalatedMeme: true },
           toast: '你用背影躲開了小宇想求你刪照的眼神',
@@ -417,13 +417,13 @@ window.STORY_DATA = (function () {
         systemNote: '連班長都笑著圍過來・你覺得自己成了全班最有梗的人'
       },
       monologueLines: [
-        '連班長小美都湊過來說「每天早安都能用」，我心裡最後一點不安瞬間散了，阿傑還在旁起鬨要我多改幾張。',
-        '被全班捧成焦點的感覺太上癮了，彷彿只要繼續當最敢玩的人，就永遠不會被排擠。'
+        '連班長小美都湊過來說「每天早安都能用」，我最後一點不安散了，阿傑還在旁要我多改幾張。',
+        '被大家當焦點的感覺太棒了，好像只要繼續當最敢玩的人，就永遠不會被排擠。'
       ],
       choices: [
         {
           key: 'A',
-          text: '得意地回「等一下去安親班幫大家做掃地機器人系列！」，順勢接下起鬨。',
+          text: '得意回說「去安親班幫大家做掃地機器人系列！」，繼續起鬨。',
           delta: { guilt: 1, ego: 4, footprint: 1 },
           setFlags: { escalatedMeme: true },
           toast: '為了維持人氣，你親口答應加碼更多改圖（數位足跡 +1）',
@@ -432,7 +432,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '嘴上打哈哈「看心情啦」，其實覺得差不多夠了，沒打算再自己動手P圖。',
+          text: '笑說「看心情啦」，其實覺得夠了，沒打算再自己動手 P 圖。',
           delta: { guilt: 2, ego: 1, footprint: 0 },
           toast: '就算你停手，旁邊早已有人把原圖存下來自己改了',
           feedback: '你以為只要不再發就會冷卻，卻沒注意阿傑已低頭把你的照片裁進新模板。',
@@ -440,7 +440,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '在群組發一句「小宇你真的不會介意吧哈哈」，想聽他親口說沒差來讓自己安心。',
+          text: '發訊息問「小宇你不會介意吧哈哈」，想聽他說沒差好讓自己安心。',
           delta: { guilt: 3, ego: 2, footprint: 1 },
           toast: '在 24 個已讀面前，你逼得小宇只能回「隨便你們啦」',
           feedback: '你對阿傑聳肩說「你看他說沒差」，心底卻清楚那四個字一點都不像開心。',
@@ -448,7 +448,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '把剛才發的原圖悄悄收回，只留下文字，假裝一切只是無傷大雅的聊天。',
+          text: '偷偷收回剛才的原圖，只留文字，假裝只是普通聊天。',
           delta: { guilt: 3, ego: -2, footprint: 0 },
           setFlags: { triedToHide: true, triedToStop: true },
           toast: '系統顯示「阿凱已收回訊息」，但圖早已被多人存進相簿',
@@ -500,13 +500,13 @@ window.STORY_DATA = (function () {
         systemNote: '全班都在看你怎麼接招・你的耳朵瞬間發燙'
       },
       monologueLines: [
-        '小宇那句「不好笑，請把照片刪掉」讓我耳朵瞬間發燙——要是現在乖乖認錯，全班豈不是覺得我超糗？',
-        '幸好阿傑和小美搶先幫腔怪他弄僵氣氛。手上的面子像燙手炭火，讓我怎麼都拉不下臉低頭。'
+        '小宇那句「不好笑，請刪掉」讓我臉立刻發燙：要是現在乖乖認錯，豈不是超糗？',
+        '幸好阿傑和小美先幫我怪他搞冷氣氛。為了顧面子，我怎麼也拉不下臉向他道歉。'
       ],
       choices: [
         {
           key: 'A',
-          text: '立刻回嗆：「開個玩笑而已這麼認真？玻璃心碎滿地喔？」把尷尬全推回他身上。',
+          text: '馬上回嗆：「開玩笑這麼認真？玻璃心喔？」把尷尬推回給他。',
           delta: { guilt: 2, ego: 4, footprint: 1 },
           setFlags: { blamedVictim: true, escalatedMeme: true },
           toast: '你親手替小宇貼上了「玻璃心」標籤（數位足跡 +1）',
@@ -515,7 +515,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '補一句「大家都在玩梗圖，就你最特別喔」，讓全班一起覺得是小宇難相處。',
+          text: '補說「大家都在玩梗圖，就你最特別喔」，讓大家覺得他難相處。',
           delta: { guilt: 2, ego: 3, footprint: 1 },
           setFlags: { blamedVictim: true },
           toast: '群體風向徹底倒向孤立小宇',
@@ -524,7 +524,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '心虛地小聲對阿傑說「算了啦別吵了」，按了收回卻沒在群組向小宇道歉。',
+          text: '心虛跟阿傑說「算了別吵了」，只按收回卻沒跟小宇道歉。',
           delta: { guilt: 3, ego: -2, footprint: 0 },
           setFlags: { triedToHide: true, triedToStop: true },
           toast: '原圖已收回，但阿傑與小美的截圖早已流出',
@@ -533,7 +533,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '在群組發一個大大的白眼貼圖就關掉螢幕，假裝根本不把他的抗議放在眼裡。',
+          text: '在群組發個大大的白眼貼圖就關掉手機，假裝不在乎他的抗議。',
           delta: { guilt: 3, ego: 3, footprint: 1 },
           setFlags: { blamedVictim: true },
           toast: '你用冷嘲把小宇的求助壓回了谷底',
@@ -580,13 +580,13 @@ window.STORY_DATA = (function () {
         systemNote: '阿傑正探頭笑著看你的手機螢幕・林老師在前方講解作業'
       },
       monologueLines: [
-        '打完球趕到暑期安親班，群組立刻跳出三張「掃地機器人小宇」新改圖，前排的小宇盯著手機肩膀越縮越低。',
-        '螢幕突然跳出小宇卑微的私訊求我喊停，阿傑正好湊過來看見，壞笑著問我：「他真的來求饒囉？」'
+        '趕到暑期安親班，群組又跳出三張掃地機器人改圖，前排的小宇盯著手機肩膀越縮越低。',
+        '小宇突然私訊求我喊停，阿傑正好湊過來看到，壞笑著問：「他真的來求饒囉？」'
       ],
       choices: [
         {
           key: 'A',
-          text: '當著阿傑的面把小宇私訊截圖，冷笑說「裝什麼可憐」打算等下笑給小團體看。',
+          text: '當面把私訊截圖，冷笑說「裝什麼可憐」，想等下笑給大家看。',
           delta: { guilt: 2, ego: 3, footprint: 2 },
           setFlags: { escalatedMeme: true, blamedVictim: true },
           toast: '連小宇私下的求饒都成了你們的新笑料（數位足跡 +2）',
@@ -595,7 +595,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '快速把通知滑掉已讀不回，對阿傑聳肩說「沒事啦，他自己愛小題大作」。',
+          text: '趕快滑掉已讀不回，跟阿傑聳肩說「他自己愛小題大作」。',
           delta: { guilt: 3, ego: 2, footprint: 0 },
           setFlags: { blamedVictim: true },
           toast: '你的「已讀不回」讓小宇徹底陷入無助',
@@ -604,7 +604,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '小聲對阿傑說「欸三張夠了啦，林老師在看，別再發了」，卻沒有回小宇私訊。',
+          text: '小聲對阿傑說「夠了啦林老師在看，別發了」，卻沒有回小宇。',
           delta: { guilt: 2, ego: -2, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '阿傑收了手機，但那三張改圖已經在 26 支手機裡躺好了',
@@ -613,7 +613,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '在抽屜下偷回小宇一句「又不是我改的，你去跟阿傑講啦」，把責任往旁邊推。',
+          text: '在抽屜下偷回小宇「不是我改的，你去找阿傑講啦」，把責任推開。',
           delta: { guilt: 3, ego: 1, footprint: 1 },
           setFlags: { liedToTeacher: true },
           toast: '你試圖切割自己，卻忘了原圖正是從你手裡發出去的',
@@ -655,13 +655,13 @@ window.STORY_DATA = (function () {
         systemNote: '你緊盯著小宇猶豫的手・只要他開口，全家都會知道'
       },
       monologueLines: [
-        '林老師走下講台發放「開學前暑假作業總檢核表」，我竟看見前排的小宇嘴唇發抖、右手緩緩舉了起來。',
-        '心臟猛地漏跳一拍——要是他現在當著林老師的面告狀，通知我爸媽就完蛋了！'
+        '林老師走下講台發作業檢核表，我看到前排的小宇嘴唇發抖，慢慢舉起了右手。',
+        '我心裡猛地嚇了一跳——要是他現在跟林老師告狀，通知我爸媽就慘了！'
       ],
       choices: [
         {
           key: 'A',
-          text: '死死瞪著小宇的側臉並故意咳了一聲，用眼神警告他「敢講你就試試看」。',
+          text: '瞪著小宇的側臉故意咳一聲，用眼神警告他「敢講你就試試看」。',
           delta: { guilt: 3, ego: 3, footprint: 0 },
           setFlags: { pushedInRealLife: true, blamedVictim: true },
           toast: '小宇對上你冰冷的眼神，舉到一半的手瞬間縮了回去',
@@ -670,7 +670,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '同時在群組發一句「誰去當抓耙子就是全班公敵喔」，讓想幫腔的同學都不敢出聲。',
+          text: '在群組發「誰當抓耙子就是公敵」，讓想幫腔的人都不敢開口。',
           delta: { guilt: 3, ego: 4, footprint: 1 },
           setFlags: { escalatedMeme: true, pushedInRealLife: true },
           toast: '「抓耙子」三個字徹底封住了小宇與阿翔的嘴（數位足跡 +1）',
@@ -679,7 +679,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '緊張得手心冒汗、緊盯著桌面不敢看他，心裡暗暗祈禱他不要舉手。',
+          text: '緊張到手心冒汗，低頭盯著桌子祈禱他千萬別舉手。',
           delta: { guilt: 3, ego: 0, footprint: 0 },
           toast: '小宇最終還是自己縮回了手，你逃過了一劫',
           feedback: '老師走過去後，你才發現自己連筆都快握不住——明明說是玩笑，為什麼你會怕老師知道怕成這樣？',
@@ -687,7 +687,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '心頭一軟想趁下課悄悄找他說算了，卻又怕阿傑看到笑自己認慫，僵在位子沒動。',
+          text: '想下課找他說算了，又怕被阿傑笑認輸，只好僵著不動。',
           delta: { guilt: 4, ego: -2, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你又一次把歉意吞回了喉嚨裡',
@@ -731,13 +731,13 @@ window.STORY_DATA = (function () {
         systemNote: '同學們湧出走道刻意繞開小宇・阿翔腳步有些遲疑'
       },
       monologueLines: [
-        '安親班下課湧出鞋櫃走道，又有兩名同學把頭貼換成小宇的摔倒剪影，大家經過他身邊都刻意繞開。',
-        '我笑著伸手搭上阿翔的肩膀邀他去買冷飲，卻感覺他肩膀僵了一下、眼神忍不住往落單的小宇飄去。'
+        '下課走道上又有兩位同學換成小宇的跌倒頭貼，大家經過他身邊都故意繞開。',
+        '我笑著搭上阿翔肩膀邀他買冷飲，卻感覺他僵了一下、眼神一直往小宇飄去。'
       ],
       choices: [
         {
           key: 'A',
-          text: '用力摟緊阿翔肩膀大聲說「走啦喝飲料，幹嘛理一個玻璃心」，當場逼阿翔選邊站。',
+          text: '用力摟著阿翔大喊「走啦喝飲料，理玻璃心幹嘛」，逼他選邊站。',
           delta: { guilt: 2, ego: 3, footprint: 0 },
           setFlags: { pushedInRealLife: true, blamedVictim: true },
           toast: '阿翔猶豫了兩秒，還是低頭跟著你快步離開了',
@@ -746,7 +746,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '笑著對換頭貼的同學比個讚，裝作沒看見後頭小宇落寞的眼神直接走出玻璃門。',
+          text: '笑著對換頭貼的同學比讚，裝沒看見小宇難過的眼神就走出玻璃門。',
           delta: { guilt: 2, ego: 2, footprint: 1 },
           setFlags: { escalatedMeme: true },
           toast: '你的默許與稱讚讓換頭貼的跟風越演越烈（數位足跡 +1）',
@@ -755,7 +755,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '放開搭在阿翔肩上的手，低聲說「你要等他就去吧，我先去巷口」，自己快步走開。',
+          text: '放開阿翔，低聲說「你要等他就去吧，我先走」，自己快步離開。',
           delta: { guilt: 2, ego: -2, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你第一次沒有逼身邊的朋友一起孤立小宇',
@@ -764,7 +764,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '跟阿傑使個眼色故意提高音量聊今晚要打的排位賽，讓小宇清楚聽見沒邀他。',
+          text: '故意大聲跟阿傑聊今晚要打排位賽，讓小宇聽見沒揪他。',
           delta: { guilt: 3, ego: 3, footprint: 0 },
           setFlags: { pushedInRealLife: true },
           toast: '故意忽略的聲音，比直接罵人更讓小宇難堪',
@@ -801,13 +801,13 @@ window.STORY_DATA = (function () {
         systemNote: '騎樓不遠處，幾個別班學生正指著手機大笑「就是二班那個地板王」'
       },
       monologueLines: [
-        '剛從巷口超商買完冷飲踏出騎樓，就聽見不遠處幾個他班學生指著手機狂笑「就是二班那個地板王」。',
-        '手機同時跳出四班同學的私訊——那張圖竟然已經外流到別年級暑期群，還上了學校匿名靠北版！我握著冰飲料的手瞬間發冷。'
+        '剛從超商買完冷飲出來，就聽到別班學生指著手機大笑：「就是二班那個地板王」。',
+        '四班同學同時私訊我，那張梗圖竟然傳到別年級群組和匿名靠北版，我手裡的飲料頓時好冰。'
       ],
       choices: [
         {
           key: 'A',
-          text: '硬撐著面子回四班同學「哈哈對啊我拍的超好笑吧」，假裝一點都不在意後果。',
+          text: '硬撐面子回「對啊我拍的超好笑」，假裝不在意後果。',
           delta: { guilt: 2, ego: 3, footprint: 2 },
           setFlags: { escalatedMeme: true },
           toast: '你親口向外班承認了照片來源（數位足跡 +2）',
@@ -816,7 +816,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '心頭一驚，急忙回訊否認「哪有，是別人傳進群組的，不要亂講是我啦」。',
+          text: '心裡嚇一跳急忙回訊否認：「不是我，是別人傳進來的，別亂講！」',
           delta: { guilt: 4, ego: -1, footprint: 1 },
           setFlags: { triedToHide: true, liedToTeacher: true },
           toast: '你開始第一次說謊切割，心裡越來越發毛',
@@ -825,7 +825,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '氣急敗壞在六年二班暑假群罵「是誰把圖亂轉出去還貼靠北版的？快刪掉！」。',
+          text: '氣急敗壞在班群罵：「是誰把圖轉出去還貼匿名版的？快點刪掉！」',
           delta: { guilt: 3, ego: -3, footprint: 1 },
           setFlags: { triedToStop: true, triedToHide: true },
           toast: '群組一片裝死已讀，沒有人承認，也沒人能刪掉匿名版貼文',
@@ -834,7 +834,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '僵在超商門口盯著手機發愣，冰飲料的涼意順著掌心直衝胸口，一句話也回不出來。',
+          text: '僵在超商門口發愣，手裡的飲料好冰，一句話也回不出來。',
           delta: { guilt: 4, ego: -2, footprint: 1 },
           toast: '笑話已經徹底脫離你的掌控，往無法預知的方向狂奔',
           feedback: '媽媽騎機車來接你時問「怎麼臉色怪怪的」，你只能心虛地低頭戴上安全帽說沒事。',
@@ -878,13 +878,13 @@ window.STORY_DATA = (function () {
         systemNote: '電扇在夏夜裡嗡嗡轉動・你的拇指懸在紅色確認鍵上方'
       },
       monologueLines: [
-        '夏夜書桌檯燈下，暑假作業還攤在一旁，語音裡阿傑不斷催我把小宇踢出「六二王者聯盟」暑期排位戰隊。',
-        '我咬著下唇盯著紅色的「確認移除」按鈕——小宇明明也是從暑假初就一起打排位的老隊友啊。'
+        '夏夜寫作業時，阿傑在語音裡一直催我把小宇踢出「六二王者聯盟」排位戰隊。',
+        '我咬著下唇盯著「確認移除」按鈕——小宇明明也是整個暑假一起打排位的隊友啊。'
       ],
       choices: [
         {
           key: 'A',
-          text: '按下「確認移除」並在戰隊公告補一句「不歡迎玻璃心」，迎合阿傑的掌聲。',
+          text: '按下移除並在公告寫「不歡迎玻璃心」，討好阿傑的起鬨。',
           delta: { guilt: 3, ego: 3, footprint: 1 },
           setFlags: { blamedVictim: true, escalatedMeme: true },
           toast: '小宇的螢幕跳出了「已被隊長阿凱移出戰隊」（數位足跡 +1）',
@@ -893,7 +893,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '一聲不吭按下移除鍵，心想「少見面就少尷尬，這樣對兩邊都好」。',
+          text: '不吭聲直接按下移除鍵，心想著「少見面就少尷尬，這樣也好」。',
           delta: { guilt: 3, ego: 1, footprint: 1 },
           toast: '你親手把小宇在暑假裡最後一點歸屬感也切斷了',
           feedback: '系統提示「已移除成員」。你關掉彈窗，耳邊電扇的風卻怎麼吹都覺得悶熱。',
@@ -901,7 +901,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '在語音裡拒絕阿傑：「別這樣啦，打遊戲歸打遊戲，幹嘛連戰隊都要踢人？」',
+          text: '拒絕阿傑：「打遊戲歸打遊戲，幹嘛連戰隊都要踢人？」',
           delta: { guilt: 2, ego: -3, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '阿傑嗤笑一聲「好喔隨便你，那我們另開新房不邀他總行了吧」',
@@ -910,7 +910,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '把副隊長權限轉給阿傑說「你要踢自己踢，我先去寫暑假作業」，選擇逃避決定。',
+          text: '把權限丟給阿傑：「要踢自己踢，我先寫作業」，逃避決定。',
           delta: { guilt: 3, ego: 0, footprint: 1 },
           setFlags: { triedToHide: true },
           toast: '不到十秒，系統跳出「成員小宇已被移出戰隊」',
@@ -947,13 +947,13 @@ window.STORY_DATA = (function () {
         systemNote: '臥室門緊閉・螢幕上閃著小美發來的「反攻計畫」'
       },
       monologueLines: [
-        '十點一刻，客廳已經安靜下來。小美突然私訊我，說怕小宇下週返校日去告老師，打算假裝關心去套他罵我的話，再截圖發群組反咬。',
-        '我握著手機指節發白——一方面害怕真被告老師，一方面心底有個聲音尖叫著這真的太卑鄙了。'
+        '晚上十點多客廳安靜了，小美私訊說怕小宇返校日告老師，打算假裝關心套他話再截圖丟群組。',
+        '我緊抓著手機——一方面怕真的被告老師，一方面心裡知道這招真的太過分了。'
       ],
       choices: [
         {
           key: 'A',
-          text: '回覆小美「好主意！只要他敢罵我，截下來發群組大家就不會怪我們了」。',
+          text: '回小美「好主意！他敢罵我，截圖發群組大家就不會怪我們」。',
           delta: { guilt: 4, ego: 3, footprint: 2 },
           setFlags: { usedXiaomei: true, blamedVictim: true },
           toast: '你親口同意了這場斷章取義的陷阱（數位足跡 +2）',
@@ -962,7 +962,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '既不贊成也不阻止，只回「隨便妳，不要說是我叫妳做的就好」，暗自默許她動手。',
+          text: '不阻止只回「隨便妳，別說是我叫妳做的」，偷偷默許她。',
           delta: { guilt: 4, ego: 1, footprint: 1 },
           setFlags: { usedXiaomei: true, triedToHide: true },
           toast: '你把手機調靜音，企圖用「不知情」來安慰自己',
@@ -971,7 +971,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '私訊勸小美「算了吧別套話了，我覺得已經鬧太大了，放過他吧」。',
+          text: '私訊勸小美「算了別套話了，已經鬧很大了，我們放過他吧」。',
           delta: { guilt: 2, ego: -3, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '小美反問你：「現在停手，你就不怕下週返校日他拿截圖去告導師喔？」',
@@ -980,7 +980,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '心虛地滑回暑假群組，把自己下午發過的所有嘲笑與梗圖一條條點「刪除」想抹掉痕跡。',
+          text: '心虛滑回班群，把自己發的梗圖和嘲笑一條條刪掉想滅證。',
           delta: { guilt: 3, ego: -1, footprint: 0 },
           setFlags: { triedToHide: true },
           toast: '你只刪掉了自己手機裡的畫面，全班 27 支手機裡紀錄完好無缺',
@@ -1037,13 +1037,13 @@ window.STORY_DATA = (function () {
         };
       },
       monologueLines: [
-        '凌晨一點三十五分，手機在枕邊瘋狂震動。小美把斷章取義的截圖丟進班群公審，甚至有人開匿名小帳恐嚇小宇「星期一安親班跟返校日還敢來嗎」。',
-        '我坐在漆黑床邊背脊發冷——萬一小宇出事或他爸媽報警，這一切全是從我週五那張照片開始的！'
+        '凌晨一點半手機在枕邊狂震，小美把亂裁的截圖丟進班群，甚至有人開匿名帳號恐嚇小宇。',
+        '我坐在漆黑床邊背後發冷——萬一小宇出事或報警，這一切都是從我週五那張照片開始的！'
       ],
       choices: [
         {
           key: 'A',
-          text: '強壓心慌，在群組補一句「笑死原來他私底下這樣喔，還好看清了」來穩住老大地位。',
+          text: '忍住心慌回群組「笑死原來他私底下這樣」，硬撐老大地位。',
           delta: { guilt: 3, ego: 3, footprint: 2 },
           setFlags: { blamedVictim: true, escalatedMeme: true },
           toast: '你在最失控的深夜又親手加了一把火（數位足跡 +2）',
@@ -1052,7 +1052,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '嚇得把群組靜音、把手機塞進枕頭底，閉眼拚命祈禱週末過完就沒事。',
+          text: '嚇得把群組設靜音塞到枕頭底下，閉眼祈禱過完週末就會沒事。',
           delta: { guilt: 5, ego: 0, footprint: 1 },
           toast: '你摀住了耳朵，但整個週末的惡意仍在雲端發酵',
           feedback: '那一整晚你不斷做惡夢，夢見班導師和爸爸拿著滿滿一疊截圖站在書桌前面。',
@@ -1060,7 +1060,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '鼓起勇氣在群組打字「不要亂開小帳恐嚇人啦，太誇張了全部停手！」，第一次公開喊停。',
+          text: '鼓起勇氣在群組打字喊停：「別開匿名帳號恐嚇啦，太誇張全部停手！」',
           delta: { guilt: 3, ego: -4, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '群組安靜三秒後，有人回嗆「阿凱自己先P圖現在怕了喔？」',
@@ -1069,7 +1069,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '點開小宇私訊打了「對不起，匿名小帳不是我弄的」，卻怕被截圖反咬又整行刪掉。',
+          text: '打了「對不起，匿名帳號不是我」，怕被截圖又整句刪掉。',
           delta: { guilt: 5, ego: -2, footprint: 0 },
           setFlags: { triedToStop: true, triedToHide: true },
           toast: '你差一點就道歉了，卻因為害怕留證據按下了刪除鍵',
@@ -1111,13 +1111,13 @@ window.STORY_DATA = (function () {
         systemNote: '阿傑笑著撞了撞你的手臂・小宇背影縮著肩膀快步離去'
       },
       monologueLines: [
-        '陰熱的星期一早上，小宇縮著肩膀、提著暑假作業袋低頭快步躲進安親班騎樓，連頭都不敢回。',
-        '阿傑興奮偷拍他背影發上群組，笑著撞我手臂等我接梗——我扯出的假笑僵得連臉頰都在抽痛。'
+        '悶熱的週一早上，小宇縮著肩膀、提著作業袋低頭快步走進安親班，連頭都不敢回。',
+        '阿傑興奮偷拍他的背影發群組等我接笑話——我硬擠出來的假笑僵得臉頰都在痛。'
       ],
       choices: [
         {
           key: 'A',
-          text: '為了不讓阿傑看出心虛，順口接梗喊「今天地板就靠你啦」，讓周圍笑得更大聲。',
+          text: '怕阿傑看出心虛，順口接話「今天地板靠你啦」，引大家大笑。',
           delta: { guilt: 3, ego: 3, footprint: 1 },
           setFlags: { pushedInRealLife: true, escalatedMeme: true },
           toast: '你親口把網路綽號喊進了真實騎樓裡（數位足跡 +1）',
@@ -1126,7 +1126,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '只是乾笑兩聲移開視線，低頭滑自己手機假裝沒參與偷拍。',
+          text: '只乾笑兩聲移開視線，低頭滑手機假裝沒參加偷拍。',
           delta: { guilt: 4, ego: 1, footprint: 0 },
           toast: '你不阻止也不離開，在旁人眼裡依然是默許的首領',
           feedback: '阿傑以為你只是沒睡飽，興沖沖把偷拍照又轉傳給了別班朋友。',
@@ -1134,7 +1134,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '伸手把阿傑舉高的手機壓下來小聲說「騎樓有監視器，不要亂拍啦！」。',
+          text: '伸手壓下阿傑的手機小聲說：「騎樓有監視器，不要再亂拍了！」',
           delta: { guilt: 2, ego: -3, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你用「有監視器」當藉口想攔他，但照片早就發上去了',
@@ -1143,7 +1143,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '覺得騎樓上的笑聲刺耳到受不了，找藉口「我去買筆」轉身快步走開。',
+          text: '覺得笑聲刺耳到受不了，藉口「我去買筆」快步走開。',
           delta: { guilt: 3, ego: -2, footprint: 0 },
           toast: '你暫時逃離了現場，卻發現自己連正眼看小宇的勇氣都沒有',
           feedback: '站在路口吹著悶熱的風，你發現這場暑假早已被自己弄得烏煙瘴氣。',
@@ -1193,13 +1193,13 @@ window.STORY_DATA = (function () {
         systemNote: '安親班林老師正從電腦桌後方巡堂經過'
       },
       monologueLines: [
-        '在安親班電腦區整理開學前暑期專題，線上匿名討論板卻瘋狂刷出「清潔工」「雙面玻璃心」的便利貼彈幕。',
-        '阿傑用腳踢我暗示跟著刷一句，林老師的腳步正好從背後逼近——我冷汗直冒：萬一系統後台查得到登入紀錄呢？'
+        '在安親班電腦區整理暑假報告，匿名討論板卻一直刷出「清潔工」「雙面玻璃心」。',
+        '阿傑踢我腳暗示跟著刷一句，林老師剛好從背後走來——我直冒冷汗怕後台查得到紀錄。'
       ],
       choices: [
         {
           key: 'A',
-          text: '仗著匿名模式又不想輸面子，偷偷敲了一句「地板王快寫報告」按下送出。',
+          text: '仗著匿名又想顧面子，偷打「地板王快寫報告」送出。',
           delta: { guilt: 3, ego: 3, footprint: 2 },
           setFlags: { escalatedMeme: true },
           toast: '共學平台後台已自動記錄你的電腦編號與時間（數位足跡 +2）',
@@ -1208,7 +1208,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '瞥見前排小宇想舉手向林老師反應，嚇到屏住呼吸——幸好老師剛好被電話叫走。',
+          text: '看到小宇想舉手嚇得屏住呼吸，幸好老師剛好被叫走。',
           delta: { guilt: 4, ego: 0, footprint: 0 },
           toast: '你逃過一劫，卻發現自己現在每分每秒都在提心吊膽',
           feedback: '小宇慢慢放下手盯著螢幕發呆。你盯著鍵盤，忽然覺得這場玩笑一點都不好玩了。',
@@ -1216,7 +1216,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '壓低聲音跟阿傑搖頭說「別亂寫了，後台一定查得到座位」，火速切回簡報畫面。',
+          text: '小聲叫阿傑「別亂寫，後台查得到」，趕快切回報告。',
           delta: { guilt: 2, ego: -2, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你第一次因為害怕後果而拒絕跟著起鬨',
@@ -1225,7 +1225,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '偷偷在匿名討論板貼了一張「別再刷這些了很無聊」，卻連真名都不敢留。',
+          text: '偷偷在討論板貼一張「別再刷這些了很無聊」，卻不敢留自己的名字。',
           delta: { guilt: 2, ego: -3, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '那張匿名制止瞬間被十幾則起鬨留言洗到畫面最底端',
@@ -1247,13 +1247,13 @@ window.STORY_DATA = (function () {
       sfx: 'bell',
       phone: null,
       monologueLines: [
-        '午休吹著冷氣併桌吃外訂便當，阿傑正眉飛色舞聊手遊，阿翔低頭默默扒飯，笑聲差點掀翻屋頂。',
-        '我舉著湯匙卻瞥見十步外角落裡，小宇對著完全沒動過的便當發呆——嘴裡的飯瞬間乾澀難嚥，我坐不住了。'
+        '午休吹冷氣併桌吃便當，阿傑正開心地聊著手遊，阿翔卻低頭默默吃飯。',
+        '我瞥見角落裡的小宇對著沒動過的便當發呆——嘴裡的飯突然變得好乾好難吞。'
       ],
       choices: [
         {
           key: 'A',
-          text: '強迫自己轉回頭別看他，留在併桌繼續大聲跟阿傑、阿翔聊手遊開玩笑。',
+          text: '強迫自己不看他，繼續留在桌上大聲跟阿傑聊手遊。',
           delta: { guilt: 3, ego: 2, footprint: 0 },
           setFlags: { lunchChoice: 'classroom' },
           toast: '進入分支：安親班併桌的空洞笑聲',
@@ -1262,7 +1262,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '草草扒完兩口飯，找藉口「去樓下買飲料透氣」離開令人窒息的安親班。',
+          text: '隨便吃兩口，藉口「去買飲料透氣」離開令人難受的教室。',
           delta: { guilt: 3, ego: 0, footprint: 0 },
           setFlags: { lunchChoice: 'court' },
           toast: '進入分支：樹蔭長椅下失控的破百讚貼文',
@@ -1271,7 +1271,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '見小宇抱著書包低頭走出安親班，心裡一緊，悄悄跟去大樓偏僻的水泥樓梯間。',
+          text: '看小宇抱書包走出去，心裡一緊，偷偷跟去樓梯間。',
           delta: { guilt: 4, ego: -2, footprint: 0 },
           setFlags: { lunchChoice: 'hallway', triedToStop: true },
           toast: '進入分支：悶熱樓梯間轉角的震動',
@@ -1280,7 +1280,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '對阿翔使眼色笑說「還好剛剛沒讓他併這桌，不然超尷尬」，試圖壓過內疚。',
+          text: '對阿翔笑說「還好沒讓他併桌不然好尷尬」，硬壓下內疚。',
           delta: { guilt: 3, ego: 3, footprint: 0 },
           setFlags: { lunchChoice: 'classroom', blamedVictim: true },
           toast: '進入分支：安親班併桌的空洞笑聲',
@@ -1320,13 +1320,13 @@ window.STORY_DATA = (function () {
         systemNote: '十步之外，小宇把臉深深埋進手臂，肩膀輕微顫抖'
       },
       monologueLines: [
-        '剛進午休，群組就跳出鄰座偷拍小宇發呆的「孤單老人午餐時間」。周圍同學趴桌偷看憋笑，我握著手機望向十步外的小宇。',
-        '他把臉深埋進手臂裡、肩膀微微發抖——那一刻我胸口像被重捶，親眼看見一個人正在我面前碎掉。'
+        '剛午休，群組就跳出偷拍小宇的「孤單老人午餐時間」，周圍同學都在偷笑，我抬頭望向他。',
+        '他把臉深埋進手臂裡、肩膀微微發抖——我胸口好悶好重，親眼看見他快撐不住了。'
       ],
       choices: [
         {
           key: 'A',
-          text: '在群組裡跟著回個「笑死」貼圖，硬把心裡那股難受壓下去。',
+          text: '在群組裡跟著回了一個「笑死」貼圖，硬把心裡那股難受壓下去。',
           delta: { guilt: 4, ego: 3, footprint: 1 },
           setFlags: { escalatedMeme: true },
           toast: '你越是心虛，越只能用冷笑武裝自己（數位足跡 +1）',
@@ -1335,7 +1335,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '把螢幕關掉趴在桌上閉眼裝睡，什麼都不回也不看，只想快點撐過午休。',
+          text: '把手機關掉趴在桌上閉眼裝睡，什麼都不看，只想快點熬過午休。',
           delta: { guilt: 5, ego: 0, footprint: 0 },
           toast: '閉上眼睛後，腦海裡卻反覆浮現他發抖的肩膀',
           feedback: '吹著冷氣的安親班第一次讓你覺得悶得快喘不過氣。',
@@ -1343,7 +1343,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '私訊偷拍的同學「刪掉啦，他好像真的在哭了，鬧出事大家都要完蛋」。',
+          text: '私訊給偷拍同學：「快刪掉啦他好像在哭，鬧出事大家都會很慘。」',
           delta: { guilt: 3, ego: -3, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '對方聳聳肩把照片收回了，但全班早就都看過了',
@@ -1352,7 +1352,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '望著那盒冷掉的便當暗自決定「下午別再弄他了」，卻還是不敢走過去說一句話。',
+          text: '看著那盒冷便當決定下午別弄他了，卻還是不敢走過去說一句話。',
           delta: { guilt: 4, ego: -1, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你在心裡許下停手的念頭，卻不知下午的風波早已箭在弦上',
@@ -1389,13 +1389,13 @@ window.STORY_DATA = (function () {
         systemNote: '你的名字已經直接印在公開匿名版的熱門留言裡'
       },
       monologueLines: [
-        '躲到安親班外樹蔭長椅透氣，滑開學校匿名靠北版卻瞬間僵住——那篇貼文已破百讚，底下甚至點名「最初P圖的是六二阿凱吧」！',
-        '夏午明明悶熱，我卻冷得起雞皮疙瘩：這把火已經燒遍外班，上面還清清楚楚印著我的名字。'
+        '坐在安親班外長椅透氣，滑到匿名版已破百讚，底下竟然點名「最初 P 圖的是六二阿凱」！',
+        '夏午明明悶熱，我卻冷到起雞皮疙瘩——火已經燒到外班，上面還清清楚楚寫著我的名字。'
       ],
       choices: [
         {
           key: 'A',
-          text: '慌亂地匿名留言「不要亂講好不好，不是阿凱做的！」，急著把自己的名字洗掉。',
+          text: '慌張匿名留言「別亂講，不是阿凱做的！」想甩掉關係。',
           delta: { guilt: 4, ego: -2, footprint: 1 },
           setFlags: { triedToHide: true, liedToTeacher: true },
           toast: '留言反而引來更多嘲諷「笑死本人出來洗白囉」（數位足跡 +1）',
@@ -1404,7 +1404,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '手抖著按下「檢舉此貼文」想讓平台下架，卻在兩分鐘後收到系統秒拒「未違反守則」。',
+          text: '手抖按下檢舉想刪文，兩分鐘就被系統回「未違反守則」。',
           delta: { guilt: 6, ego: -4, footprint: 1 },
           setFlags: { triedToStop: true, triedToHide: true },
           toast: '連最初發圖的你自己按檢舉，平台都不肯幫你刪掉',
@@ -1413,7 +1413,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '強裝鎮定收起手機，告訴自己「那麼多人按讚留言，要查也查不完」。',
+          text: '強裝冷靜收起手機，告訴自己「這麼多人按讚留言，哪裡查得完」。',
           delta: { guilt: 3, ego: 2, footprint: 1 },
           toast: '你試圖用「法不責眾」來麻醉自己的恐懼',
           feedback: '蟬鳴刺耳得讓人頭昏，你大步走回安親班，心裡卻怎麼也靜不下來。',
@@ -1421,7 +1421,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '私訊罵阿傑「到底是誰把圖傳到外班還把我抖出去的？」，把恐懼轉成遷怒。',
+          text: '私訊罵阿傑：「誰把圖傳到外班還抖出我？」把害怕轉成遷怒。',
           delta: { guilt: 3, ego: 1, footprint: 1 },
           toast: '阿傑不爽回嗆：「最初不也是你自己先發群組炫耀的？」',
           feedback: '看著阿傑的頂嘴你瞬間啞口無言——原來平時的「義氣」，快出事時脆弱得不堪一擊。',
@@ -1456,13 +1456,13 @@ window.STORY_DATA = (function () {
         systemNote: '你的手死死抓著水泥牆角，雙腳像灌了鉛般動彈不得'
       },
       monologueLines: [
-        '走到沒有冷氣的偏僻水泥樓梯間轉角，我猛地煞住腳步——下方階梯上，小宇緊抱書包蜷成一團，壓抑的哭聲在悶熱空間迴盪。',
-        '直到親眼看著他哭到喘不過氣，我才狠狠清醒：他不是手機裡的梗圖，是一個坐在我前面的活生生的人。'
+        '走到安靜的樓梯間轉角，我猛地停下腳步——小宇緊抱書包縮在階梯上壓低聲音哭泣。',
+        '直到親眼看著他哭到喘不過氣，我才真的清醒：他不是手機裡的梗圖，是活生生的同學。'
       ],
       choices: [
         {
           key: 'A',
-          text: '深吸口氣想走下去小聲說「對不起」，卻在跨出半步時聽見樓梯門聲，膽怯地縮回牆角逃跑。',
+          text: '深吸口氣想走下去小聲道歉，聽到開門聲卻害怕得縮回牆角跑掉了。',
           delta: { guilt: 6, ego: -4, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你離說出「對不起」只差三步，卻被尷尬與恐懼拉住了腳步',
@@ -1471,7 +1471,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '怕被小宇發現偷看超尷尬，趕緊躡手躡腳退回走廊，假裝從沒來過這裡。',
+          text: '怕被發現偷看很尷尬，趕快躡手躡腳退回走廊裝沒來過。',
           delta: { guilt: 6, ego: 1, footprint: 0 },
           toast: '你逃避了親眼目睹的傷口，卻再也無法騙自己「他不在意」',
           feedback: '回到教室聽見阿傑他們說笑，你第一次覺得那些笑聲刺耳得讓人反胃。',
@@ -1479,7 +1479,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '心慌地對自己洗腦「他自己抗壓性太差吧，又不是只有我笑」，硬把罪惡感壓下去。',
+          text: '騙自己「他抗壓性太差吧，又不只是我笑」，硬壓下愧疚。',
           delta: { guilt: 4, ego: 3, footprint: 0 },
           setFlags: { blamedVictim: true },
           toast: '你用怪罪被害者「太脆弱」，來逃避直視自己的愧疚',
@@ -1488,7 +1488,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '退回轉角在暑假群發一句「下午別再鬧小宇了，認真講不好玩了」。',
+          text: '退回轉角在暑假群發一句「下午別再鬧小宇了，認真講真的不好玩」。',
           delta: { guilt: 3, ego: -4, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '班群一片已讀，阿傑私訊問「你吃錯藥喔？投票我都幫你開好了」',
@@ -1521,21 +1521,21 @@ window.STORY_DATA = (function () {
         systemNote: '騎樓旁同學正把空寶特瓶與紙團踢向小宇並高舉手機錄影'
       },
       dynamicMonologue: function (state) {
-        let lead = '下午休息時間，群組竟跳出「猜猜清潔工明天返校日會不會哭」投票，騎樓裡還有同學把空寶特瓶往小宇腳邊踢。';
+        let lead = '下午群組跳出「猜清潔工明天會不會哭」投票，騎樓還有人踢空瓶去小宇腳邊。';
         if (state.flags.lunchChoice === 'hallway') {
-          lead = '樓梯間的哭聲還在腦裡打轉，下午休息群組卻跳出「猜猜清潔工明天返校日會不會哭」投票，同學正拿空瓶踢向小宇。';
+          lead = '我還記得他哭聲，群組卻辦「猜清潔工會不會哭」投票，有人拿空瓶踢小宇。';
         } else if (state.flags.lunchChoice === 'court') {
-          lead = '匿名版看到自己名字的冷汗還沒乾，下午群組又開了「猜猜清潔工明天返校日會不會哭」投票，騎樓裡鬧成一團。';
+          lead = '匿名版被點名的冷汗沒乾，群組又開「猜清潔工會不會哭」投票，鬧成一團。';
         }
         return [
           lead,
-          '眼看小宇拳頭握緊、臉漲紅發抖，身旁已經有人壞笑著高舉手機按下錄影鍵，等著拍他崩潰反擊。'
+          '小宇握拳發抖快爆氣，旁邊有人舉手機錄影，等著拍他發火反擊。'
         ];
       },
       choices: [
         {
           key: 'A',
-          text: '按下投票跟著起鬨，結果小宇崩潰大吼，旁人立刻剪成五秒「暴走威脅同學」影片瘋傳。',
+          text: '跟著投票起鬨，結果小宇大吼，立刻被剪成五秒「暴走威脅」影片。',
           delta: { guilt: 3, ego: 3, footprint: 2 },
           setFlags: { pushedInRealLife: true, escalatedMeme: true, blamedVictim: true },
           toast: '失控五秒畫面立刻瘋傳・整條騎樓都聽見了爭吵（數位足跡 +2）',
@@ -1544,7 +1544,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '僵在騎樓柱子旁不敢阻止，眼睜睜看著大家把瓶子與紙團一次次踢向他腳邊。',
+          text: '僵在柱子旁不敢管，眼看大家一直把瓶子紙團踢向他。',
           delta: { guilt: 5, ego: -1, footprint: 1 },
           setFlags: { pushedInRealLife: true },
           toast: '小宇終於失控大吼並奪門而出，現場徹底鬧大',
@@ -1553,7 +1553,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '硬著頭皮跨前一步喊住同學：「夠了啦別再踢瓶子了，等下被安親班老師抓！」',
+          text: '硬著頭皮往前喊住同學：「夠了啦別再踢瓶子了，等下會被老師抓！」',
           delta: { guilt: 2, ego: -4, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你終於當眾喝止了一次，但傷害早已超過臨界點',
@@ -1562,7 +1562,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '慌忙把投票刪掉，卻對旁邊錄影同學說「留著這段五秒影片，明天老師問才有證據說他也兇人」。',
+          text: '慌忙刪投票，卻叫錄影的人「留著五秒片，明天好說他也兇人」。',
           delta: { guilt: 4, ego: 2, footprint: 2 },
           setFlags: { liedToTeacher: true, blamedVictim: true, usedXiaomei: true },
           toast: '你決定把那五秒反擊影片當成自己的免死金牌（數位足跡 +2）',
@@ -1606,13 +1606,13 @@ window.STORY_DATA = (function () {
         systemNote: '「明天返校日說明，必要時通知家長」像重錘敲在胸口'
       },
       monologueLines: [
-        '安親班剛放學，陳老師的訊息就炸進手機：明天週二暑假返校日一早到辦公室說清楚，必要時聯絡家長！',
-        '小美立刻急著私訊串供要我死咬「只是開玩笑」。想到爸爸接到電話暴怒的臉，我站在騎樓手腳冰涼。'
+        '安親班剛放學，就收到陳老師訊息：明天週二返校日一早到辦公室談，可能要聯絡家長！',
+        '小美立刻私訊要我統一口徑說「只是開玩笑」。想到爸爸生氣的樣子，我站在騎樓手腳冰涼。'
       ],
       choices: [
         {
           key: 'A',
-          text: '答應小美聯手串供，把小宇回罵與五秒暴走片段移到相簿最前面，準備明天先發制人。',
+          text: '答應小美串供，把小宇回罵和五秒影片排最前，準備先告狀。',
           delta: { guilt: 4, ego: 3, footprint: 1 },
           setFlags: { liedToTeacher: true, usedXiaomei: true, blamedVictim: true },
           toast: '你決定用「他也有錯」來替自己脫罪',
@@ -1621,7 +1621,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '回家後發慌地刪光手機相簿、聊天紀錄與修圖軟體，決定明天返校日一問三不知。',
+          text: '回家慌張刪光相簿、紀錄和修圖軟體，決定明天裝不知。',
           delta: { guilt: 4, ego: 1, footprint: 0 },
           setFlags: { triedToHide: true, liedToTeacher: true },
           toast: '你清空了自己的手機，卻抹不掉別人相簿裡的截圖',
@@ -1630,7 +1630,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '猶豫著明天跟導師承認第一張圖是自己發的，只求陳老師千萬別通知我爸媽。',
+          text: '猶豫明天要不要承認第一張是我發的，只求老師別通知爸媽。',
           delta: { guilt: 3, ego: -2, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你想認錯，卻還是只敢承認一半',
@@ -1639,7 +1639,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '私訊阿傑確認明天口徑，他已讀許久才冷冷回「關我什麼事，圖是你先P的」。',
+          text: '私訊問阿傑明天怎麼講，他很久才冷冷回：「關我什麼事，圖你先 P 的。」',
           delta: { guilt: 5, ego: -5, footprint: 1 },
           toast: '平時一起起鬨的鐵哥們，要扛責任時第一個切割了你',
           feedback: '盯著阿傑那句「圖是你先P的」你如墜冰窟——原來所謂義氣，只在笑別人時存在。',
@@ -1683,13 +1683,13 @@ window.STORY_DATA = (function () {
         systemNote: '走廊木長椅上，穿著便服的小宇雙手緊抱書包低頭不語'
       },
       monologueLines: [
-        '週二便服返校日，小宇縮在走廊木長椅上等待。陳老師眉頭深鎖望著我，小美已搶先遞出手機截圖告狀說小宇私下罵人。',
-        '明天就要正式開學，老師顯然想盡快和平結案——只要順著小美的話講「只是開玩笑」，或許就能過關。'
+        '週二便服返校日，小宇縮在走廊長椅上，陳老師皺眉看我，小美已經先遞截圖告狀說他罵人。',
+        '明天就要正式開學，老師想趕快和平解決——只要順著小美說「只是開玩笑」，也許就能過關。'
       ],
       choices: [
         {
           key: 'A',
-          text: '順著小美理直氣壯辯解：「老師，我們真的只是暑假玩梗圖開玩笑，誰知道他反應這麼大！」',
+          text: '順著小美辯解：「老師我們只是開玩笑，誰知道他反應這麼大！」',
           delta: { guilt: 4, ego: 3, footprint: 1 },
           setFlags: { liedToTeacher: true, blamedVictim: true },
           toast: '你用謊言與「開玩笑」成功模糊了焦點',
@@ -1698,7 +1698,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '拿出騎樓五秒錄影給老師看，強調「一個巴掌拍不響，他自己也對同學大吼威脅」。',
+          text: '拿出五秒錄影給老師看：「一個巴掌拍不響，他也大吼威脅人。」',
           delta: { guilt: 5, ego: 4, footprint: 1 },
           setFlags: { liedToTeacher: true, blamedVictim: true, usedXiaomei: true },
           toast: '你把被害者的反擊當成武器，讓導師判定各打五十大板',
@@ -1707,7 +1707,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '低頭小聲承認「第一張照是我P的，但匿名版跟投票真的不是我一個人的錯」。',
+          text: '低頭承認「第一張是我 P 的，但匿名版跟投票不是我一人做的」。',
           delta: { guilt: 3, ego: -2, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '你承認了起頭，卻仍把最沉重的部分推給了別人',
@@ -1716,7 +1716,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '咬牙說出大部分實情「對不起是我先P圖起鬨太過分」，只求老師別記過別打給爸媽。',
+          text: '咬牙承認「對不起是我先 P 圖太過分」，求老師別打給爸媽。',
           delta: { guilt: 2, ego: -5, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '小美在旁邊不可置信地瞪了你一眼',
@@ -1761,13 +1761,13 @@ window.STORY_DATA = (function () {
         systemNote: '剛踏出辦公室門外・小美低頭火速建群，小宇從你身旁經過'
       },
       monologueLines: [
-        '在陳老師面前背完課文般的「對不起」並握手，一踏出辦公室大門，丟臉與怨氣全湧上頭，小美更立刻動手建排除小宇的新群組。',
-        '小宇正好低頭背著書包從我身邊走過——羞愧與拉不下臉的火氣在我胸口狠狠相撞。'
+        '假裝唸完「對不起」並握手走出辦公室，我又羞又氣，小美馬上建了排除小宇的新群組。',
+        '小宇正好低頭背書包從我身邊走過——丟臉的火氣和心裡的愧疚狠狠撞在一起。'
       ],
       choices: [
         {
           key: 'A',
-          text: '擦肩而過時狠瞪他一眼、從牙縫擠出「抓耙子」，五分鐘後再發白眼貼圖嘲諷。',
+          text: '經過時瞪他罵「抓耙子」，五分鐘後再發白眼貼圖嘲諷。',
           delta: { guilt: 4, ego: 4, footprint: 2 },
           setFlags: { pushedInRealLife: true, blamedVictim: true, escalatedMeme: true },
           toast: '你的挑釁貼圖再次被截圖，徹底宣告和解只是空話（數位足跡 +2）',
@@ -1776,7 +1776,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '忍住沒當面罵他，卻立刻點頭加入小美的「27 人新群組」，心想不互動就不會再出事。',
+          text: '沒當面罵人，卻點進小美的「27 人新群組」，想說不理就沒事。',
           delta: { guilt: 4, ego: 2, footprint: 1 },
           setFlags: { usedXiaomei: true },
           toast: '你親手參與了最安靜、也最無解的集體放逐',
@@ -1785,7 +1785,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '只回阿傑一句「沒事了以後別再提梗圖」，靜靜走回教室，卻也默許大家把他當空氣。',
+          text: '只跟阿傑說「別再提梗圖」，回教室卻也默許大家不理他。',
           delta: { guilt: 4, ego: 0, footprint: 0 },
           toast: '班上不再有罵聲，卻降下了更冷的沉默',
           feedback: '沒有人再拿梗圖鬧他，但也沒有人願靠近他半步——包括不敢正眼看他的你。',
@@ -1793,7 +1793,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '反對小美建新群：「排擠太明顯了吧，明天就要開學了，正常相處不好嗎？」',
+          text: '反對建新群：「這樣排擠太明顯了，明天開學好好相處不行嗎？」',
           delta: { guilt: 2, ego: -4, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '小美冷冷回你：「隨你便，大家早就都進新群了」',
@@ -1844,13 +1844,13 @@ window.STORY_DATA = (function () {
         systemNote: '新群裡熱烈核對開學作業・舊群裡那行問句卻無人已讀'
       },
       monologueLines: [
-        '返校日傍晚折回空教室拿東西，橘紅夕陽斜照倒放的木椅。手機亮起通知——小宇在死寂舊群怯生生問：「明天開學暑假作業要交哪些？」',
-        '新群組裡二十七人明明才剛聊完作業，舊群卻整整二十分鐘停在「已讀 0」。我盯著螢幕突然一陣窒息。'
+        '返校日傍晚回空教室拿東西，手機亮了——小宇在舊群小聲問：「明天開學作業要交哪些？」',
+        '新群組裡 27 個人明明剛聊完作業，舊群卻整整二十分鐘停在「已讀 0」，看得我好難受。'
       ],
       choices: [
         {
           key: 'A',
-          text: '跟著大家默契不點開舊群組，在新群裡回阿傑「讚啦謝囉，終於清靜了！」。',
+          text: '跟著大家不點開舊群，在新群回阿傑：「終於清靜了！」',
           delta: { guilt: 4, ego: 3, footprint: 1 },
           setFlags: { escalatedMeme: true },
           toast: '你親手為這場「已讀 0」的冷暴力投下了自己的一票',
@@ -1859,7 +1859,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '盯著舊群預覽那句問作業的訊息，手指懸在上方整整一分鐘，終究沒敢點開回覆。',
+          text: '盯著那句問作業的預覽發呆一分鐘，還是不敢點開回覆。',
           delta: { guilt: 5, ego: -1, footprint: 0 },
           toast: '你怕只要自己回了他，就會變成新群裡下一個被排擠的異類',
           feedback: '你驚覺當初用來欺負別人的群體壓力，現在正反過來死死綁住了你自己。',
@@ -1867,7 +1867,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '破例點進死寂的舊群簡短回覆「全部暑假作業跟自然學習單」，手心直冒冷汗。',
+          text: '破例點進舊群回他「全部作業跟自然單」，手心直冒冷汗。',
           delta: { guilt: 2, ego: -4, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '三分鐘後小美私訊問你「阿凱你幹嘛又在舊群理他？」',
@@ -1876,7 +1876,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '煩躁地把兩個群組都設成靜音，抓起運動袋快步走出夕陽底下的空教室。',
+          text: '煩躁把兩個群都設靜音，抓起袋子快步離開空教室。',
           delta: { guilt: 4, ego: -2, footprint: 0 },
           toast: '你關掉了手機提醒，卻關不掉心裡越來越重的空洞感',
           feedback: '倒放的木椅在夕陽下拉出長影，整間熟悉的教室冷得像冬天一樣。',
@@ -1919,13 +1919,13 @@ window.STORY_DATA = (function () {
         systemNote: '透過門窗望見獨自收拾書包的小宇・小美的訊息讓你瞬間發寒'
       },
       monologueLines: [
-        '站在教室門邊透過門窗看見小宇落寞收拾的身影，兩則私訊卻讓我如遭冰水澆頭——阿翔說他家可能轉學追查源頭，小美更冷冷暗示「還留著你週五發圖的截圖」。',
-        '五天前笑著捧我的那些人，原來個個都暗中握著隨時能把我推出去擋槍的證據。'
+        '透過門窗看見小宇收拾書包的背影，兩則私訊卻嚇壞了我：阿翔說他可能轉學查源頭，小美更留著我週五的截圖。',
+        '五天前笑著捧我的那些人，原來每個人都暗中留著隨時能推我出去的證據。'
       ],
       choices: [
         {
           key: 'A',
-          text: '氣急敗壞私訊反嗆小美：「套話跟建 27 人新群的都是妳，要死大家一起死！」',
+          text: '氣急私訊小美：「套話和建新群的都是妳，要死一起死！」',
           delta: { guilt: 3, ego: 3, footprint: 1 },
           setFlags: { usedXiaomei: true },
           toast: '所謂的小團體友誼在責任面前徹底撕破臉（數位足跡 +1）',
@@ -1934,7 +1934,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '靠著門框雙手發抖，第一次真心害怕——不是怕丟臉，而是怕自己毀了同學的開學。',
+          text: '靠著門發抖，第一次不是怕丟臉，是怕毀了同學的開學。',
           delta: { guilt: 6, ego: -5, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '五天來第一次，罪惡感徹底壓過了你的面子',
@@ -1943,7 +1943,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '急忙點開相簿與雲端確認還有無殘留梗圖，卻知道無論怎麼刪都已經太晚。',
+          text: '趕快檢查相簿雲端還有沒有梗圖，心裡知道怎麼刪都太晚了。',
           delta: { guilt: 5, ego: -2, footprint: 0 },
           setFlags: { triedToHide: true },
           toast: '你刪光了自己的手機，卻刪不掉全校幾百支手機與雲端備份',
@@ -1952,7 +1952,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '嘴硬回阿翔「轉學就轉學啊，又不是我逼他的」，試圖用冷漠逃避重量。',
+          text: '嘴硬回阿翔「轉學就轉學，又不是我逼的」，逃避內心不安。',
           delta: { guilt: 4, ego: 2, footprint: 1 },
           setFlags: { blamedVictim: true },
           toast: '話說得越冷硬，心底卻越空虛',
@@ -1998,17 +1998,17 @@ window.STORY_DATA = (function () {
       },
       dynamicMonologue: function (state) {
         const fpNote = state.footprint >= 10
-          ? '短短五天累積的 ' + state.footprint + ' 筆改圖與起鬨紀錄，加上媽媽傳來「學校剛打給爸爸」，讓我懊惱到恨不得把手機捏碎。'
-          : '就算後來想刪想停，留下的 ' + state.footprint + ' 筆數位足跡與媽媽「學校找爸爸」的訊息，仍在開學前夜追上了我。';
+          ? '累積的 ' + state.footprint + ' 筆紀錄，加上媽媽說「學校打給爸爸」，讓我後悔到想捏碎手機。'
+          : '就算後來想刪想停，這 ' + state.footprint + ' 筆紀錄和學校找爸爸的消息，還是在今晚追上了我。';
         return [
-          '蟬鳴漸歇、黃昏路燈亮起，我獨自坐在空無一人的社區籃球場邊，平常約打球的阿傑今天全不見人影，新群竟還有人炫耀恐嚇小宇。',
+          '黃昏路燈亮了，我獨自坐在空的籃球場邊，阿傑不見人影，新群竟還有人在炫耀恐嚇小宇。',
           fpNote
         ];
       },
       choices: [
         {
           key: 'A',
-          text: '點開小宇私訊，手抖打下一段真心的道歉——即使螢幕再也沒有亮起已讀。',
+          text: '點開小宇私訊，手抖打下真心的道歉——就算螢幕再也沒亮起已讀。',
           delta: { guilt: 2, ego: -6, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '訊息發出去後，再也沒有跳出「已讀」',
@@ -2017,7 +2017,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '在 27 人新群組發一句「把小宇的梗圖全部刪掉吧，不要再傳了，我們真的錯了」。',
+          text: '在 27 人新群發一句：「把梗圖全刪了吧，別再傳了，我們真的錯了。」',
           delta: { guilt: 2, ego: -6, footprint: 0 },
           setFlags: { triedToStop: true },
           toast: '新群跳出十幾個已讀，卻沒有一個人跳出來附和',
@@ -2026,7 +2026,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '盯著媽媽訊息心跳狂飆，腦裡還在盤算回家怎麼把責任全推給阿傑和小美。',
+          text: '盯著媽媽的訊息心跳超快，想著怎麼把錯推給阿傑和小美。',
           delta: { guilt: 4, ego: 3, footprint: 1 },
           setFlags: { liedToTeacher: true },
           toast: '逃避與推卸已經成了你的反射動作',
@@ -2035,7 +2035,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '長按電源鍵關掉手機，低頭盯著腳邊沒碰過的籃球，心裡又懊惱又沉重。',
+          text: '長按電源鍵關機，盯著腳邊的籃球，心裡又後悔又沉重。',
           delta: { guilt: 4, ego: -3, footprint: 0 },
           toast: '喧囂散去後，只剩你獨自面對玩笑真正的重量',
           feedback: '晚風吹過空蕩球場，明天就要開學，你卻連邁步走回家門的力氣都快沒了。',
@@ -2056,13 +2056,13 @@ window.STORY_DATA = (function () {
       sfx: 'ambient-tense',
       phone: null,
       monologueLines: [
-        '走到自家巷口，透天厝客廳的暖黃燈光就在幾步外。按下「發送」只要半秒，卻需要這麼多沉默與推卸，才堆成壓垮別人的山。',
-        '明天就要開學了，停在自家鐵門前深吸一口氣，這場失控的暑假五日風暴，終究要迎來它的結果……'
+        '走到自家巷口，客廳亮著暖黃燈光。按下「發送」只要半秒，卻慢慢堆出一場壓垮別人的風暴。',
+        '明天就要開學了，停在自家鐵門前深吸一口氣，這五天失控的暑假風波，終於要迎來結果……'
       ],
       choices: [
         {
           key: 'A',
-          text: '深吸口氣推開家門，決定不再隱瞞，把這五天自己做的事向爸媽與導師坦白承擔。',
+          text: '深吸口氣推開家門決定不再隱瞞，把這五天做的事向爸媽和老師坦白。',
           delta: { guilt: 0, ego: 0, footprint: 0 },
           toast: '你選擇面對自己親手造成的後果……',
           feedback: '踏進家門的腳步沉重無比，但你知道就算無法立刻抹平傷害，說謊逃避只會讓錯越滾越大。',
@@ -2070,7 +2070,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '硬著頭皮進門還是咬死「只是暑假開玩笑、大家都有份」，盼望明天開學當作沒事發生。',
+          text: '進門還是咬定「只是開玩笑大家都有份」，盼望明天當沒事。',
           delta: { guilt: 0, ego: 0, footprint: 0 },
           toast: '你選擇繼續用「只是開玩笑」保護自己的面子……',
           feedback: '你試著裝回不在乎的樣子推開家門，可手機裡的雲端紀錄永遠不會跟著失憶。',
@@ -2078,7 +2078,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '在進門前按下退出「六二快樂新天地（27）」，決定從此遠離靠嘲笑別人維繫的小團體。',
+          text: '進門前退出「六二快樂新天地（27）」，遠離靠嘲笑別人聚在一起的團體。',
           delta: { guilt: 0, ego: 0, footprint: 0 },
           toast: '你按下了退出群組鍵……',
           feedback: '退出群組只要一秒，但重新學會當一個真正善良、有擔當的人，此刻才剛剛開始。',
@@ -2086,7 +2086,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '站在自家巷口望著漸暗的手機螢幕久久發呆，反覆懊惱著週五球場那個不該按下的發送鍵。',
+          text: '站在巷口盯著黑掉的螢幕發呆，後悔週五球場按下那個發送鍵。',
           delta: { guilt: 0, ego: 0, footprint: 0 },
           toast: '有些按鍵一旦按下，就再也沒有「收回」的機會……',
           feedback: '巷口路燈全亮了起來，夜風轉涼。你收起手機，沉重地一步步走向亮著燈的家門。',

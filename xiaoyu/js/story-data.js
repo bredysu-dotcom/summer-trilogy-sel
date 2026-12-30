@@ -335,14 +335,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '開學前最後一個週五，穿便服約回學校打球，我卻撲球絆倒摔在紅土跑道邊。',
-        '手機連震兩下，我狼狽的醜照已被阿凱 P 成「地板清潔工」丟進暑假班群。',
-        '遠處阿凱拍手大笑、阿翔夾在中間欲言又止，螢幕跳到已讀 19，卻沒半個人替我說話。'
+        '開學前最後的週五，回學校打球時，我撲球跌倒在跑道邊。',
+        '手機震動兩下，阿凱已把我的醜照 P 成「地板清潔工」丟進班群。',
+        '阿凱在遠處大笑、阿翔想說又不敢說，已讀 19 卻沒人幫我。'
       ],
       choices: [
         {
           key: 'A',
-          text: '強忍著臉上的熱辣，在群組發一個流汗大笑貼圖自嘲「哈哈哈我幫大家掃跑道啦」。',
+          text: '強忍著臉上的難堪，在群組發流汗大笑貼圖自嘲：「哈哈我幫大家掃跑道啦」。',
           delta: { helplessness: 3, disappointment: 3, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '你試著用自嘲掩蓋難堪，卻讓起鬨變得更理所當然',
@@ -351,7 +351,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '直接在群組打字回應：「阿凱這張很醜，我沒有答應你拍，可以請你收回嗎？」',
+          text: '直接在群組打字回應：「阿凱這張很醜，我沒答應你拍，可以收回嗎？」',
           delta: { helplessness: 3, disappointment: 3, evidence: 0 },
           setFlags: { isGlassHeartRoute: true },
           toast: '你的公開要求瞬間讓群組安靜了兩秒',
@@ -360,7 +360,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '先忍住發抖的手指不回嘴，把阿凱發的梗圖、對話與時間完整截圖存進相簿。',
+          text: '先忍住發抖的手不回嘴，把這張梗圖、對話和時間全部截圖存進相簿。',
           delta: { helplessness: 2, disappointment: 3, evidence: 1 },
           setFlags: { isGlassHeartRoute: true },
           toast: '已保留關鍵原始截圖（證據 +1）',
@@ -369,7 +369,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '收起手機站起來走去跑道旁，小聲拜託阿凱把群組裡那張照片刪掉。',
+          text: '收起手機站起來走去跑道旁，小聲拜託阿凱把群組那張照片刪掉。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '阿凱當著眾人的面聳了聳肩，完全沒有要收回的意思',
@@ -420,14 +420,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '已讀爬到 24。我以為退讓自嘲就能快點結束，沒想到連班長小美也起鬨說能當每天的早安貼圖。',
-        '阿凱立刻號召全班存圖換頭貼，和旁邊同學笑成一團。',
-        '太陽明明很烈，我握著手機的手指卻冰冷發麻——我的退讓反而成了他們繼續取笑的通行證。'
+        '已讀到 24。我以為自嘲就會結束，沒想到小美也跟著笑說能當早安貼圖。',
+        '阿凱馬上揪大家換成我的頭貼，和同學笑成一團。',
+        '太陽明明很熱，我握著手機卻冷得發抖，退讓反而讓他們笑得更兇。'
       ],
       choices: [
         {
           key: 'A',
-          text: '默默把這幾則起鬨對話截圖存檔，一句話都不再回，把手機切靜音塞進背包。',
+          text: '默默截圖存下這些起鬨對話，不再回覆，把手機切靜音塞進書包。',
           delta: { helplessness: 3, disappointment: 3, evidence: 1 },
           toast: '你悄悄保存了班長與同學起鬨的對話紀錄（證據 +1）',
           feedback: '你沒有再多打一個字，只安靜地按下截圖鍵。螢幕暗下去的那一秒，操場上的蟬鳴顯得刺耳極了。',
@@ -435,7 +435,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '勉強打字補一句「不要拿去當群組頭貼啦拜託」，語氣放得很軟很低。',
+          text: '勉強打字拜託：「不要拿去當群組頭貼啦。」語氣放得很軟很低。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '卑微的請求換來更多哈哈大笑的貼圖刷屏',
@@ -444,7 +444,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '再也忍不住，直接在群組打字嗆回去：「你們全部都很幼稚，有夠無聊！」',
+          text: '再也忍不住，直接在群組打字嗆回去：「你們全部都很幼稚，好無聊！」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true, isGlassHeartRoute: true },
           toast: '你的反嗆立刻被阿凱截圖留存',
@@ -453,7 +453,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '看一眼站在不遠處的阿翔，主動走過去小聲問他：「你也覺得這張很好笑嗎？」',
+          text: '看一眼不遠處的阿翔，主動走過去小聲問他：「你也覺得這張很好笑嗎？」',
           delta: { helplessness: 3, disappointment: 2, evidence: 0 },
           setFlags: { allySupported: true },
           toast: '阿翔紅著臉小聲說「我覺得不好笑，只是我剛剛不敢講」',
@@ -504,14 +504,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '已讀已經 24。我只是要求收回醜照，阿凱和阿傑卻聯手貼上「玻璃心、開不起玩笑」的標籤。',
-        '連班長小美打圓場也只要我「別太敏感」，彷彿錯的人不是偷拍，而是破壞氣氛的我。',
-        '望著不遠處圍著手機大笑的他們，所有辯解的話全都卡在發緊的喉嚨裡。'
+        '已讀 24 了。我只是請他收回，阿凱和阿傑卻笑我「玻璃心、開不起玩笑」。',
+        '連小美都要我「別太敏感」，好像錯的不是偷拍，而是生氣的我。',
+        '看著他們圍在一起大笑，我想解釋的話全都卡在喉嚨裡。'
       ],
       choices: [
         {
           key: 'A',
-          text: '深吸一口氣不再跟他們在群組爭執，安靜地把阿凱、阿傑與小美的對話全部截圖。',
+          text: '深吸一口氣不再跟他們吵架，安靜把阿凱、阿傑和小美的對話全部截圖。',
           delta: { helplessness: 2, disappointment: 3, evidence: 1 },
           toast: '你避開了口水戰，並完整留存了群組圍攻證據（證據 +1）',
           feedback: '手指在鍵盤上方停了三秒，你最後選擇按下電源鍵加音量鍵截圖。你知道在起鬨的群組裡越吵只會越亂。',
@@ -519,7 +519,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '怒火衝上頭頂，連續傳三句長文回罵：「換成你跌倒被 P 圖你會開心嗎？憑什麼叫我別敏感！」',
+          text: '氣到連續傳訊息回罵：「換成你跌倒被 P 圖會開心嗎？憑什麼叫我別敏感！」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '群組立刻冷掉，你的情緒發言成了對方眼中的「太激動」',
@@ -528,7 +528,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '害怕真的被全班排擠，趕緊收回剛才的訊息，改回「抱歉我剛才語氣不好，沒事了」。',
+          text: '怕真的被全班排擠，趕緊收回訊息，改回：「抱歉我剛才語氣不好，沒事了。」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '你選擇了低頭道歉，心裡的委屈卻像石頭一樣往下沉',
@@ -537,7 +537,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '先把群組開靜音，低頭收好水壺和背包，默默離開操場往安親班的方向走。',
+          text: '先把群組開靜音，低頭收好水壺和書包，默默離開操場去安親班。',
           delta: { helplessness: 3, disappointment: 3, evidence: 0 },
           toast: '你獨自走出校門，身後球場的笑聲仍隱約追著你',
           feedback: '你背上深藍色書包走過紅磚道，離開前瞄見阿翔對你微微點了下頭，眼神裡帶著說不出口的愧疚。',
@@ -589,14 +589,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '趕來安親班吹著冷氣，群組竟出現「地板清潔隊長」連發三張掃地機器人改圖，已讀衝上 26。',
-        '身後小美和鄰座捂嘴竊笑，講台旁的林老師忙著發暑假作業單完全沒察覺。',
-        '手指停在阿翔的私訊框上微微發抖——他會願意幫我說一句話嗎？'
+        '到了安親班，群組又冒出「地板清潔隊長」連發三張改圖，已讀衝到 26。',
+        '後面小美和同學偷笑，講台前的林老師忙著發作業完全沒發現。',
+        '我的手指在阿翔私訊框上發抖，他願意幫我說句話嗎？'
       ],
       choices: [
         {
           key: 'A',
-          text: '私訊阿翔求救：「阿翔，他們一直改我的圖我真的很難受，你可以幫我跟大家講一下別再傳了嗎？」',
+          text: '私訊阿翔求救：「他們一直改圖我真的很難受，可以幫我跟大家說別再傳嗎？」',
           delta: { helplessness: 2, disappointment: 2, evidence: 0 },
           setFlags: { allySupported: true },
           toast: '阿翔秒讀了你的私訊，悄悄回了一句「好，你別怕，我幫你記下來」',
@@ -605,7 +605,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '強忍著眼眶發熱，冷靜把這三張改圖與「地板清潔隊長」的帳號資料一一截圖備份。',
+          text: '強忍著眼眶發熱，冷靜把這三張改圖和發文帳號一一截圖備份下來。',
           delta: { helplessness: 3, disappointment: 3, evidence: 1 },
           toast: '已存檔三張惡意改圖與改名帳號證據（證據 +1）',
           feedback: '你把螢幕亮度調到最低，悄悄截了三張完整的圖，連同發文時間與已讀數都清楚框進畫面裡。',
@@ -613,7 +613,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '直接私訊阿凱求情：「凱哥拜託不要再改圖了好不好，明天請你喝飲料，算我求你。」',
+          text: '直接私訊阿凱求情：「不要再改圖了好不好？明天我請你喝飲料，算我拜託你。」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '阿凱已讀了你的私訊，卻只冷回「又不是我改的，幹嘛賴我」',
@@ -622,7 +622,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '把手機螢幕蓋在桌面上假裝專心寫數學題，心跳快到連鉛筆都握不穩。',
+          text: '把手機螢幕蓋在桌上假裝專心寫數學，緊張到連鉛筆都握不穩。',
           delta: { helplessness: 4, disappointment: 3, evidence: 0 },
           toast: '你試圖假裝什麼都沒發生，身後的竊笑卻愈來愈刺耳',
           feedback: '鉛筆尖在評量紙上用力劃破了一個洞。你知道就算不看螢幕，那三張圖依然在二十六支手機裡不斷放大。',
@@ -658,14 +658,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '林老師走到桌邊發「開學前暑假作業檢核表」，關心地問我臉色怎麼這麼蒼白。',
-        '我的右手剛舉到一半，手機就跳出阿凱警告別當「抓耙子」的私訊，右側鄰座阿凱正冷眼盯著我。',
-        '全教室的目光都靜了下來，林老師正站在桌旁等我開口。'
+        '林老師走來發作業檢核表，關心問我臉色怎麼這麼白。',
+        '我剛要舉手，手機跳出阿凱警告別當「抓耙子」，他在旁邊瞪著我。',
+        '教室突然變得很安靜，林老師站在旁邊等我說話。'
       ],
       choices: [
         {
           key: 'A',
-          text: '硬著頭皮小聲說「沒事老師，我只是有點累」，縮回舉到一半的手。',
+          text: '硬著頭皮小聲說「沒事老師，我只是有點累」，把舉到一半的手縮回來。',
           delta: { helplessness: 4, disappointment: 3, evidence: 0 },
           toast: '林老師點點頭轉身繼續發考卷，你錯失了當下求助的空檔',
           feedback: '「多喝點水喔！」林老師說完便走向下一排。阿凱在右側鄰座滿意地勾了勾嘴角，你的胸口卻像壓了千斤重。',
@@ -673,7 +673,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '等林老師轉身後，把阿凱這則威脅「當抓耙子會很難看」的私訊截圖存證，並悄悄寫張小紙條夾進聯絡單裡給老師。',
+          text: '等林老師轉身後，把阿凱的警告訊息截圖存證，再寫小紙條夾進聯絡單交給老師。',
           delta: { helplessness: 2, disappointment: 2, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '你悄悄留存了恐嚇私訊，也透過聯絡單向大人送出訊號（證據 +1）',
@@ -682,7 +682,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '當場站起來指著阿凱大喊：「老師，是阿凱跟他們在班群一直 P 我的醜照！」',
+          text: '當場站起來指著阿凱大喊：「老師，阿凱他們在班群一直 P 我的醜照！」',
           delta: { helplessness: 3, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true, isGlassHeartRoute: true },
           toast: '全班瞬間鴉雀無聲，阿凱立刻裝傻否認並倒打一耙',
@@ -691,7 +691,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '把阿凱的威脅私訊截圖後，趁下課鐘響前偷偷傳紙條問阿翔：「你剛才說的是真的嗎？」',
+          text: '把阿凱的警告訊息截圖後，趁下課前偷偷傳紙條問阿翔：「你剛才說的是真的嗎？」',
           delta: { helplessness: 2, disappointment: 2, evidence: 1 },
           setFlags: { allySupported: true },
           toast: '你保存了威脅訊息，也確認了身邊還有一份真誠的善意（證據 +1）',
@@ -734,14 +734,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '下課鐘響，又有兩位同學把大頭貼換成我的跌倒剪影，迎面走來的人紛紛刻意繞開我。',
-        '走道上阿凱笑著搭住阿翔的肩膀邀他買冷飲，拉著他往夕陽照進的玻璃門走去。',
-        '阿翔回頭望了我一眼，鏡片後滿是愧疚與掙扎，卻還是被推著往前走。'
+        '下課時又有兩個人換成我的跌倒頭貼，走過來的人都故意繞開我。',
+        '阿凱笑著勾住阿翔的肩膀，拉他往外去買飲料。',
+        '阿翔回頭看了我一眼，表情很抱歉又為難，還是被拉走了。'
       ],
       choices: [
         {
           key: 'A',
-          text: '靜靜站在原地不強求阿翔留下，只低頭截圖記錄兩位同學換頭貼的畫面，等人群散去再走。',
+          text: '靜靜站著不強留阿翔，低頭截圖那兩位同學的新頭貼，等大家走光再離開。',
           delta: { helplessness: 3, disappointment: 3, evidence: 1 },
           toast: '你記錄了集體換頭貼嘲諷的證據（證據 +1）',
           feedback: '你把兩張嘲諷大頭貼與時間截圖存進相簿。人潮很快湧出玻璃門，偌大的鞋櫃走廊只剩下你一個人的影子拉得很長。',
@@ -749,7 +749,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '對著回頭的阿翔微微點頭示意沒關係，不讓他在阿凱面前被拖下水，回家後再私訊聯絡。',
+          text: '對回頭的阿翔微微點頭示意沒關係，不害他被阿凱牽連，回家再私訊他。',
           delta: { helplessness: 2, disappointment: 2, evidence: 0 },
           setFlags: { allySupported: true },
           toast: '你的體諒讓阿翔記在心裡，他下定決心不能再一直沉默',
@@ -758,7 +758,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '委屈湧上心頭，快步追上去拉住阿翔的書包問：「你怎麼也跟阿凱走在一起？」',
+          text: '心裡覺得好委屈，快步追上去拉住阿翔問：「你怎麼也跟阿凱走在一起？」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           toast: '阿凱立刻擋在中間嘲諷「幹嘛連人家交朋友都要管」',
           feedback: '阿凱順勢大聲笑說「哇清潔工吃醋囉」，阿翔尷尬僵在原地不知所措，周圍幾個同學回頭圍觀，你只能紅著臉鬆開手。',
@@ -766,7 +766,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '低頭把頭埋得極低，趁大家背對著你時小跑步衝出安親班玻璃門。',
+          text: '把頭埋得低低的，趁大家背對著我時快步跑出安親班玻璃門。',
           delta: { helplessness: 4, disappointment: 3, evidence: 0 },
           toast: '你只想快點逃離這條令人窒息的走廊',
           feedback: '書包背帶隨著腳步晃動，身後傳來零星笑聲，你甚至不敢回頭確認他們是不是在笑你。',
@@ -809,14 +809,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '走到補習班外騎樓與巷口超商，四班陳同學突然私訊說梗圖已外流至別年級並登上匿名靠北版。',
-        '話還沒讀完，超商門口兩個不認識的別班男生正對著手機大笑：「就是二班那個地板王！」',
-        '我緊抓著書包背帶縮在柱子旁，整張臉羞愧得發燙，眼淚幾乎要衝出眼眶。'
+        '走到超商外，四班同學突然私訊我，說梗圖已傳到別班和匿名版。',
+        '超商門口兩個別班男生看著手機笑：「就是二班那個地板王！」',
+        '我緊抓書包縮在柱子旁，臉又熱又丟臉，眼淚快掉下來。'
       ],
       choices: [
         {
           key: 'A',
-          text: '請四班陳同學幫忙把外流群組和匿名貼文的網址、截圖傳給我一起存檔。',
+          text: '拜託四班陳同學幫忙把外流群組和匿名貼文的網址、截圖傳給我一起存檔。',
           delta: { helplessness: 2, disappointment: 3, evidence: 1 },
           toast: '已掌握跨班外流與匿名版貼文證據（證據 +1）',
           feedback: '陳同學很快把外流截圖傳了過來。你咬緊牙關一張張存進資料夾，心裡明白這已經不是一句「班上開玩笑」能帶過的事了。',
@@ -824,7 +824,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '假裝沒聽見那兩個別班男生的笑聲，死盯著人行道磁磚快步拐進巷子回家。',
+          text: '假裝沒聽到那兩個男生的笑聲，死盯著地板快步拐進巷子回家。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           toast: '背後的笑聲雖然遠了，羞恥感卻一路跟著你回到家門口',
           feedback: '你加快腳步幾乎用跑的離開超商騎樓，卻覺得路上每一個拿著手機的路人都在看那張醜照。',
@@ -832,7 +832,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '氣到回頭瞪著那兩個別班男生大聲回嘴：「看什麼看！很好笑嗎？」',
+          text: '氣到回頭瞪著那兩個男生大聲回嘴：「看什麼看！有這麼好笑嗎？」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '對方嚇了一跳後反而起鬨笑得更大聲「本人真的超兇欸」',
@@ -841,7 +841,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '立刻在網路搜尋那個匿名版面，躲在騎樓柱子後面顫抖著按下檢舉按鈕。',
+          text: '躲在騎樓柱子後面搜尋那個匿名版面，雙手發抖著按下檢舉按鈕。',
           delta: { helplessness: 3, disappointment: 3, evidence: 0 },
           toast: '檢舉已送出，但底下留言數字仍在每分鐘不斷增加',
           feedback: '系統只跳出一行冰冷的「我們已收到您的回報」，頁面上那張放大後的醜照卻依然好端端地掛在最上方。',
@@ -884,14 +884,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '夏夜電扇嗡嗡轉著，趕寫自然觀察日記時，手機跳出「已被阿凱移出遊戲戰隊【六二王者聯盟】」。',
-        '房門突然推開，穿著圍裙的媽媽皺眉責備：「整個暑假作業拖到最後一週還沒寫完，只知道滑手機！」',
-        '滿肚子的委屈哽在喉頭，我握緊發亮的手機，不知道該不該開口。'
+        '晚上寫自然日記時，手機突然跳出「已被阿凱踢出【六二王者聯盟】戰隊」。',
+        '媽媽推門進來生氣地說：「作業到現在還沒寫完，整天只會滑手機！」',
+        '心裡好委屈，我緊緊握著手機，不知道要不要說出來。'
       ],
       choices: [
         {
           key: 'A',
-          text: '深吸一口氣放下逃避的念頭，把手機螢幕轉向媽媽，哽咽著把今天被拍醜照、改圖和踢出戰隊的事老實告訴她。',
+          text: '深吸一口氣把手機轉給媽媽看，哭著把被拍醜照、改圖和踢出戰隊的事老實說出來。',
           delta: { helplessness: -3, disappointment: -3, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '媽媽愣了一下收起怒氣，臉色沉下來仔細看著你的手機螢幕（證據 +1）',
@@ -900,7 +900,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '怕媽媽擔心又怕被沒收手機，趕快把手機反扣在作業本上低頭說：「對不起，我這就寫自然日記。」',
+          text: '怕媽媽擔心又怕被沒收手機，趕快反扣手機低頭說：「對不起，我馬上寫作業。」',
           delta: { helplessness: 4, disappointment: 3, evidence: 0 },
           toast: '媽媽嘆了口氣帶上房門，你把所有委屈再次鎖進心底',
           feedback: '媽媽叮嚀「寫完早點睡、別再玩手機了」便關上了門。房間恢復安靜，只剩電風扇嗡嗡轉動，你卻連一個字也寫不出來。',
@@ -908,7 +908,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '委屈瞬間爆發，對著門口的媽媽大聲頂嘴：「我才不是在玩手機！你們大人都只會看表面就罵人！」',
+          text: '委屈氣得大聲頂嘴：「我才沒在玩手機！你們大人都只會看表面就罵人！」',
           delta: { helplessness: 4, disappointment: 5, evidence: 0 },
           setFlags: { momDismissed: true },
           toast: '媽媽氣得嚴厲警告再不寫作業就要沒收手機',
@@ -917,7 +917,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '試探性地小聲問媽媽：「媽……如果下星期一我不想去安親班、也不想去返校日，可以嗎？」',
+          text: '試探性地小聲問媽媽：「媽……星期一我不想去安親班和返校日，可以嗎？」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { momDismissed: true },
           toast: '媽媽以為你只是想偷懶，皺眉回絕了你的請求',
@@ -961,14 +961,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '媽媽關門離開後，書桌檯燈顯得格外昏暗，班長小美突然傳來溫柔的私訊關心。',
-        '她追問我是不是私底下很討厭愛炫耀又霸道的阿凱，並一再保證「絕對會替我保密」。',
-        '想起下午她在群組起鬨的樣子，這份突如其來的善意讓我既想傾訴、又隱隱不安。'
+        '媽媽離開後，房間變得很安靜，班長小美突然私訊來關心我。',
+        '她問我是不是很討厭阿凱，還一直保證「絕對會幫我保密」。',
+        '想到她下午也有跟著笑，我既想找人說說，又覺得有點不安。'
       ],
       choices: [
         {
           key: 'A',
-          text: '覺得終於有人懂自己的委屈，把心裡的怨氣全打給小美：「老實說我真的很討厭阿凱，他每次都仗著球打得好就亂欺負人，有夠煩！」',
+          text: '覺得終於有人懂我，把委屈全說出來：「老實說我真的很討厭阿凱，他一直欺負人！」',
           delta: { helplessness: 2, disappointment: 3, evidence: 0 },
           setFlags: { xiaomeiTrap: true, foughtBack: true },
           toast: '小美秒讀了你的真心話，只回了一個「嗯嗯我知道了～」',
@@ -977,7 +977,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '保持戒心不說任何同學的壞話，只客氣回覆：「我沒有討厭誰，我只是不希望自己的醜照一直被亂改跟外傳，謝謝關心。」並順手截圖。',
+          text: '保持小心不說同學壞話，只回：「我沒討厭誰，只希望醜照別再被亂改跟外傳。」並順手截圖。',
           delta: { helplessness: 2, disappointment: 2, evidence: 1 },
           toast: '你避開了套話陷阱，並保留了小美刻意引導對話的截圖（證據 +1）',
           feedback: '你刻意讓自己的回覆不帶任何情緒字眼。小美已讀了將近一分鐘，才冷冷回了一句「喔，你防備心也太重了吧，算我多管閒事」。',
@@ -985,7 +985,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '已讀不回小美，也不解釋，直接把她這段突兀的試探對話截圖存進相簿。',
+          text: '已讀不回小美，也不再解釋，直接把她這段試探的私訊截圖存進相簿。',
           delta: { helplessness: 2, disappointment: 3, evidence: 1 },
           toast: '你選擇沉默並存下這段異常的私訊紀錄（證據 +1）',
           feedback: '螢幕停在已讀狀態。十分鐘後，小美又補傳了一句「不回喔？算了隨便你」，字裡行間剛才的溫柔瞬間消失無蹤。',
@@ -993,7 +993,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '卑微地反過來拜託小美：「我不討厭阿凱啦，只是怕大家真的不理我，小美你可以幫我跟阿凱說好話嗎？」',
+          text: '低聲拜託小美：「我不討厭阿凱啦，只是怕大家不理我，妳可以幫我說好話嗎？」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true, xiaomeiTrap: true },
           toast: '小美只回了一句「好喔我看情況啦」，卻早已悄悄按下了截圖鍵',
@@ -1052,18 +1052,18 @@ window.STORY_DATA = (function () {
       },
       dynamicMonologue: function (state) {
         const trapLine = state.flags.xiaomeiTrap
-          ? '三小時前發誓「絕對保密」的小美，竟把我罵阿凱的話裁掉前文丟進全班群組公審我雙面！'
-          : '三小時前假裝關心我的小美，竟把我的回覆斷章取義丟進班群，抹黑我「擺架子看不起全班」！';
+          ? '說好保密的小美，竟把我罵阿凱的話裁掉前後，丟進班群罵我雙面！'
+          : '假裝關心我的小美，竟把我的回覆斷章取義，丟進班群說我看不起全班！';
         return [
-          '週六凌晨一點半，黑暗臥室的涼被裡手機瘋狂震動，冰冷藍光照在淚濕的臉上。',
+          '週六半夜一點半，手機在黑漆漆的被窩狂震，藍光照著滿是眼淚的臉。',
           trapLine,
-          '陌生匿名小帳接著傳來恐嚇：「星期一安親班跟返校日還敢來嗎？」窒息感瞬間吞沒了我。'
+          '陌生匿名帳號接著恐嚇：「星期一還敢來嗎？」嚇得我快喘不過氣。'
         ];
       },
       choices: [
         {
           key: 'A',
-          text: '崩潰地按退出「六年二班暑假群」，順手把相簿裡所有看了就噁心的截圖和聊天紀錄全部刪光，只想眼不見為淨。',
+          text: '崩潰按下退出暑假群組，順手把相簿裡所有截圖和紀錄全刪光，只想眼不見為淨。',
           delta: { helplessness: 7, disappointment: 6, evidence: 0 },
           clearEvidence: true,
           setFlags: { deletedEvidence: true },
@@ -1073,7 +1073,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '咬住下唇一邊無聲流淚、一邊穩住顫抖的手，把小美「先套話再斷章取義」的完整原對話、群組公審與匿名恐嚇小帳全部截圖備份。',
+          text: '一邊流淚一邊穩住手，把小美套話的原對話、群組公審截圖和匿名恐嚇全部備份。',
           delta: { helplessness: 3, disappointment: 4, evidence: 2 },
           toast: '你守住了最關鍵的完整證據鏈與匿名恐嚇紀錄（證據 +2）',
           feedback: '每一張截圖都像往傷口上再撒一把鹽，但你逼著自己把小美先引導套話的完整前後文、匿名小帳 ID 和時間通通存進雲端與相簿，然後關閉群組提醒。',
@@ -1081,7 +1081,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '氣到渾身發抖，在凌晨一點半狂打三百字長文在群組與小美、阿凱對罵，把心裡所有髒話和怒火全吼出去。',
+          text: '氣到渾身發抖，凌晨打了一大串長文在群組裡和小美、阿凱對罵發洩。',
           delta: { helplessness: 5, disappointment: 5, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '你的午夜情緒長文立刻被對方截圖，成為反咬你的新素材',
@@ -1090,7 +1090,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '哭著私訊小美和阿凱瘋狂道歉：「對不起都是我的錯，拜託不要再傳了，星期一我請大家吃東西好不好。」',
+          text: '哭著私訊小美和阿凱道歉：「對不起都是我的錯，別再傳了，星期一我請大家吃東西。」',
           delta: { helplessness: 6, disappointment: 5, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '你的求饒訊息再次遭到無視與已讀不回',
@@ -1130,14 +1130,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '開學倒數兩天的陰熱週一，我拎著暑假作業袋低頭踏進安親班騎樓。',
-        '左側同學舉起手機偷拍、右側女生捂嘴竊笑，群組立刻跳出「清潔工準時上工囉」的背影照。',
-        '短短二十公尺的走廊像沒有盡頭，惡意已經徹底滲進現實生活。'
+        '開學前的悶熱週一，我提著作業袋低頭走進安親班騎樓。',
+        '旁邊有人舉手機偷拍又偷笑，群組馬上跳出「清潔工準時上工」的背影照。',
+        '短短二十公尺的走廊像走不完，嘲笑已經追到現實裡了。'
       ],
       choices: [
         {
           key: 'A',
-          text: '強迫自己挺直背脊目不斜視走進教室，坐下後默默把這張「現場偷拍背影照」截圖留存。',
+          text: '強迫自己挺直背脊走進教室，坐下後默默截圖留存那張偷拍的背影照。',
           delta: { helplessness: 3, disappointment: 3, evidence: 1 },
           toast: '已新增現場偷拍追蹤證據（證據 +1）',
           feedback: '你沒有停下腳步跟他們起衝突，走進安親班把這張明確拍到當天時間與衣服的偷拍照存進證據相簿。',
@@ -1145,7 +1145,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '停在騎樓轉身怒瞪那個拿手機偷拍的男生，大聲喝斥：「你剛才是不是在拍我？手機拿來刪掉！」',
+          text: '停在騎樓轉身瞪著偷拍男生大喊：「你剛才是不是在拍我？手機拿來刪掉！」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '對方笑著把手機藏到身後，還故意喊「大家快來看清潔工要搶手機喔」',
@@ -1154,7 +1154,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '低頭用作業袋遮住臉，一路貼著牆角小跑步鑽進教室最角落的座位。',
+          text: '低頭用作業袋遮住臉，一路貼著牆角小跑步鑽進教室最角落的位子。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           toast: '躲進角落後，你的雙肩依舊止不住地輕微發抖',
           feedback: '你把臉埋進桌上的暑假作業裡，耳邊卻彷彿一直迴盪著剛才騎樓裡的快門聲與竊笑。',
@@ -1162,7 +1162,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '走進安親班前先經過櫃檯，低聲把手機上的背影偷拍照拿給剛開門的林老師看。',
+          text: '走進前先經過櫃檯，低聲把手機上剛才的偷拍背影照拿給林老師看。',
           delta: { helplessness: 2, disappointment: 2, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '林老師皺起眉頭拍下畫面，說會立刻聯絡你學校的班導師了解（證據 +1）',
@@ -1213,14 +1213,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '在安親班電腦區趕打暑假專題報告，共用匿名留言板卻狂刷出「清潔工」「雙面玻璃心」彈幕。',
-        '旁排同學邊敲鍵盤邊偷笑，巡堂經過的林老師低頭看講義完全沒有察覺。',
-        '螢幕冷光照得我眼眶發紅，雙手僵在鍵盤前幾乎喘不過氣。'
+        '在電腦區打暑假報告，共用留言板一直刷出「清潔工」「雙面玻璃心」。',
+        '旁邊同學邊打字邊偷笑，走過去的林老師卻完全沒看到。',
+        '盯著螢幕眼眶發紅，我的手僵在鍵盤前快喘不過氣。'
       ],
       choices: [
         {
           key: 'A',
-          text: '按下鍵盤截圖鍵並舉起手平靜請林老師走過來：「老師，我們的共用討論板一直被刷匿名辱罵留言，可以請您看一下後台紀錄嗎？」',
+          text: '按下截圖後平靜舉手請林老師過來：「老師，共用討論板一直有人匿名罵我，可以查後台嗎？」',
           delta: { helplessness: 1, disappointment: 2, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '林老師立刻拍下螢幕並鎖定匿名版後台 IP 與時間（證據 +1）',
@@ -1229,7 +1229,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '不動聲色按下電腦截圖並用手機拍下螢幕存證，然後把視窗縮小默默繼續打自己的報告。',
+          text: '不動聲色用電腦截圖再用手機拍螢幕存證，然後縮小視窗默默繼續做報告。',
           delta: { helplessness: 3, disappointment: 3, evidence: 1 },
           toast: '你悄悄拍下了線上共學匿名霸凌畫面（證據 +1）',
           feedback: '你把螢幕上的三張惡意便利貼拍得清清楚楚，心裡卻一陣發涼——就算躲在電腦前面，他們依然找得到方法刺傷你。',
@@ -1237,7 +1237,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '忍不住在匿名留言板上開一張大字便利貼回罵：「有種不要匿名！躲在鍵盤後面算什麼！」',
+          text: '忍不住在留言板上開大字便利貼回罵：「有種別匿名！躲在鍵盤後面算什麼！」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '林老師這時正好回頭看到你的大字留言，反過來提醒你注意網路禮儀',
@@ -1246,7 +1246,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '直接把瀏覽器整個關掉，雙手握拳放在膝蓋上盯著桌布發呆直到下課。',
+          text: '直接把整個網頁關掉，雙手握拳放在膝蓋上盯著螢幕發呆直到下課。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           toast: '報告一個字都沒寫完，對開學的恐懼又加重了一層',
           feedback: '直到下課鐘響，你的專題報告依舊是一片空白，而身旁的竊笑聲從頭到尾沒有停過。',
@@ -1267,14 +1267,14 @@ window.STORY_DATA = (function () {
       sfx: 'bell',
       phone: null,
       monologueLines: [
-        '中午外訂便當送到了，同學們拉桌併在一起吃飯聊手遊，沒有一張桌子留了空位給我。',
-        '我端著便當盒毫無胃口，只想離開這些視線喘口氣。',
-        '午休有三十分鐘：要留在角落吃飯、去隔壁社區圖書館，還是躲進樓梯間傳訊給媽媽？'
+        '中午便當來了，大家併桌邊吃邊聊手遊，沒有留位置給我。',
+        '我端著便當完全吃不下，只想離開這裡喘口氣。',
+        '午休有三十分鐘：要坐角落吃、去隔壁圖書館，還是去樓梯間找媽媽？'
       ],
       choices: [
         {
           key: 'A',
-          text: '不願顯得自己在逃跑，回到最角落的單人座位坐下，面對眼前冷掉的外訂便當。',
+          text: '不想顯得自己在逃跑，回到最角落的單人座位，面對眼前冷掉的便當。',
           delta: { helplessness: 2, disappointment: 2, evidence: 0 },
           setFlags: { lunchLocation: 'cram' },
           toast: '你選擇留在安親班角落座位獨自度過午休',
@@ -1283,7 +1283,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '向林老師報備要查暑假專題資料，拿著水壺和背包走進隔壁清靜的社區圖書館冷氣自習室。',
+          text: '向林老師報備要查暑假資料，拿著水壺和背包走進隔壁安靜的社區圖書館。',
           delta: { helplessness: 2, disappointment: 2, evidence: 0 },
           setFlags: { lunchLocation: 'library' },
           toast: '你走進社區圖書館自習室，試圖透過檢舉機制終止匿名貼文',
@@ -1292,7 +1292,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '藉口去洗手間，一個人躲進安親班大樓沒有冷氣的偏僻水泥樓梯間，打算傳訊求媽媽來接我回家。',
+          text: '藉口去上廁所，一個人躲進沒冷氣的偏僻樓梯間，想傳訊求媽媽接我回家。',
           delta: { helplessness: 3, disappointment: 3, evidence: 0 },
           setFlags: { lunchLocation: 'stairwell' },
           toast: '你走進悶熱寂靜的水泥樓梯間，握緊手機想向家人求救',
@@ -1301,7 +1301,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '留在角落座位打開便當，但先傳訊問阿翔要不要一起到圖書館查暑假專題資料。',
+          text: '留在角落座位打開便當，但先傳訊問阿翔要不要一起到圖書館查資料。',
           delta: { helplessness: 1, disappointment: 1, evidence: 0 },
           setFlags: { lunchLocation: 'library', allySupported: true },
           toast: '阿翔秒回「好，我三分鐘後帶筆電過去找你」',
@@ -1338,14 +1338,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '紙盒便當原封不動冷在桌上，遠處熱鬧的併桌區有個男生側舉手機對我偷拍。',
-        '桌下手機震動，是阿翔私訊提醒我被發限動笑「孤單老人午餐時間」，他已先幫我截圖並問我吃飯沒。',
-        '看著冷掉的便當和阿翔的關心，我猶豫著該不該回覆他。'
+        '便當一口沒吃就冷了，遠處併桌區有男生偷舉手機拍我。',
+        '阿翔私訊提醒我被發限動笑「孤單老人吃飯」，他已幫我截圖並關心我。',
+        '看著冷掉的便當和阿翔的關心，我猶豫要不要回他。'
       ],
       choices: [
         {
           key: 'A',
-          text: '謝謝阿翔，請他把限動截圖傳給我一起併入證據相簿，並跟他說「還好有你」。',
+          text: '謝謝阿翔，請他把限動截圖傳給我一起存檔，並跟他說了聲「還好有你」。',
           delta: { helplessness: -2, disappointment: -2, evidence: 1 },
           setFlags: { allySupported: true },
           toast: '收到阿翔傳來的限動偷拍截圖，你不再是一個人孤軍作戰（證據 +1）',
@@ -1354,7 +1354,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '回阿翔說「謝謝，但你不要牽扯進來免得阿凱找你麻煩」，然後自己默默把便當收進袋子。',
+          text: '回阿翔「謝謝，但別捲進來免得阿凱找你麻煩」，默默把便當收進袋子。',
           delta: { helplessness: 3, disappointment: 3, evidence: 0 },
           toast: '你為了不連累阿翔，選擇獨自承擔所有壓力',
           feedback: '阿翔停了幾秒才回「對不起，可是真的需要我時隨時叫我」。你盯著冷掉的便當，一口都嚥不下去。',
@@ -1362,7 +1362,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '直接站起身走到那個偷拍的男生桌前，氣急敗壞地要他當場交出手機刪限動。',
+          text: '直接起身走到那個偷拍男生桌前，氣急地要他當場拿出手機刪掉限動。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '整桌同學立刻起鬨幫對方護航，反指你「動手動腳」',
@@ -1371,7 +1371,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '連阿翔的訊息都不敢點開，把額頭趴在冰冷的桌面上閉上眼睛，假裝整間教室都沒有人。',
+          text: '連阿翔的訊息都不敢點開，把額頭趴在冰冷桌面上閉眼假裝沒人。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           toast: '你把自己關進沉默的殼裡，聽著身旁的笑聲度過整個午休',
           feedback: '額頭壓在課桌上又硬又冷，胃裡空蕩蕩地抽痛，而午休的鐘聲彷彿永遠不會響。',
@@ -1413,14 +1413,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '躲進安靜的社區圖書館自習室檢舉破百讚的匿名醜照貼文，兩分鐘就收到罐頭秒拒「未違反守則」。',
-        '我無力地扶住額頭，連平台都不覺得這是傷害。',
-        '就在幾乎絕望時，阿翔傳訊說他已備份完貼文，正帶著麵包準備進來找我。'
+        '在安靜的圖書館檢舉破百讚的匿名貼文，兩分鐘就被系統回「未違反守則」。',
+        '我無力地扶著額頭，連平台都不覺得這算傷害。',
+        '正快要絕望時，阿翔傳訊說他已幫我備份好，帶麵包要進來找我。'
       ],
       choices: [
         {
           key: 'A',
-          text: '把平台「拒絕移除」的罐頭通知一起截圖留證，並起身去門口迎接阿翔、接下他的備份檔案。',
+          text: '把平台拒絕刪除的通知一起截圖存檔，再起身去門口找阿翔拿備份檔案。',
           delta: { helplessness: -2, disappointment: 1, evidence: 1 },
           setFlags: { allySupported: true },
           toast: '你留存了平台失靈的證明，也在寂靜的圖書館裡接住了朋友的善意（證據 +1）',
@@ -1429,7 +1429,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '只把系統拒絕通知截圖收好，卻傳訊跟阿翔說「沒關係我自己處理就好，你別跟我走太近」。',
+          text: '只把系統拒絕通知截圖收好，卻傳訊跟阿翔說「我自己處理就好，你別靠太近」。',
           delta: { helplessness: 3, disappointment: 3, evidence: 1 },
           toast: '你留存了證據，卻因為害怕連累朋友而再次選擇獨自承受（證據 +1）',
           feedback: '你想保護阿翔不被貼上標籤，卻也讓這張木桌重新變回只有你一個人的孤島。',
@@ -1437,7 +1437,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '氣憤地在匿名貼文底下開小帳留言反嗆：「亂貼別人照片的人都等著被記過！」',
+          text: '氣憤地開小帳號在匿名貼文底下回嗆：「亂貼別人照片的等著被記過！」',
           delta: { helplessness: 3, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '留言秒被認出是本人，底下瞬間湧入更多嘲諷回覆',
@@ -1446,7 +1446,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '心灰意冷地把手機反蓋在木桌上，靠在椅背望著窗外發呆，覺得這世上根本沒人管得了網路上的惡意。',
+          text: '難過地把手機反蓋在桌上望著窗外發呆，覺得這世上根本沒人管得了網路惡意。',
           delta: { helplessness: 5, disappointment: 5, evidence: 0 },
           toast: '對平台機制的最後一絲信任徹底碎裂',
           feedback: '圖書館的冷氣很涼，卻吹不散你胸口那股沉重得幾乎喘不過氣的無力感。',
@@ -1488,14 +1488,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '躲在悶熱無冷氣的水泥樓梯間傳訊求媽媽接我回家，卻換來忙碌中的訓斥：「交了學費別逃避！」',
-        '忍了一早上的眼淚瞬間潰堤，滴在發亮的螢幕上。',
-        '鐵門輕輕推開，阿翔拿著衛生紙默默坐到我身旁一階。'
+        '在悶熱的樓梯間傳訊請媽媽接我回家，她忙著罵：「交錢了別逃避！」',
+        '忍了一早上的眼淚突然停不住，滴在手機螢幕上。',
+        '鐵門輕輕打開，阿翔拿著衛生紙默默坐到我旁邊。'
       ],
       choices: [
         {
           key: 'A',
-          text: '接過阿翔遞來的衛生紙，一邊擦眼淚一邊把這幾天整理好的截圖資料給他看，謝謝他願意來找我。',
+          text: '接過阿翔遞的衛生紙擦眼淚，把這幾天整理好的截圖給他看，謝謝他願意來陪我。',
           delta: { helplessness: -2, disappointment: -2, evidence: 1 },
           setFlags: { allySupported: true },
           toast: '在最無助的樓梯間裡，你終於不是一個人面對這場風暴（證據 +1）',
@@ -1504,7 +1504,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '慌張抹掉眼淚把手機藏到身後，強撐著對阿翔說：「沒事啦我只是眼睛進沙子，你快回去休息。」',
+          text: '慌張擦掉眼淚把手機藏到身後，強撐著說：「沒事只是眼睛進沙子，你快回去休息。」',
           delta: { helplessness: 4, disappointment: 3, evidence: 0 },
           setFlags: { momDismissed: true },
           toast: '你把媽媽的訓斥與朋友的關心全都鎖回心底',
@@ -1513,7 +1513,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '擦乾眼淚回傳給媽媽：「我不是裝病逃避，是我被同學網路霸凌了，晚上回家我把所有截圖給你看。」',
+          text: '擦乾眼淚回傳媽媽：「我不是逃避，我是被同學網路霸凌了，晚上回家給你看截圖。」',
           delta: { helplessness: 1, disappointment: 1, evidence: 1 },
           setFlags: { soughtAdultAlly: true, allySupported: true },
           toast: '媽媽三分鐘後回了一句「你先待在安全的地方，等我下班立刻看」（證據 +1）',
@@ -1522,7 +1522,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '徹底對大人死心，把媽媽的對話關靜音，蜷縮在台階上默默掉眼淚直到上課鐘響。',
+          text: '對大人徹底失望，把媽媽對話關靜音，縮在台階上默默哭到上課鐘響。',
           delta: { helplessness: 6, disappointment: 6, evidence: 0 },
           setFlags: { momDismissed: true },
           toast: '家庭求助防線徹底受挫，失望指數急劇攀升',
@@ -1556,14 +1556,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '群組發起「猜猜清潔工返校日會不會哭」投票，阿凱更在騎樓故意踢寶特瓶與紙團挑釁。',
-        '我氣到眼眶發紅、雙拳發抖，眼角卻瞄見他身旁同學正高舉手機橫向錄影！',
-        '他們正等著我失控大吼，好剪成五秒「暴走威脅同學」的影片拿去反咬我。'
+        '群組辦「猜清潔工返校日會不會哭」投票，阿凱還踢空瓶和紙團氣我。',
+        '我氣到雙手發抖，卻看到旁邊有人舉起手機正在錄影！',
+        '他們在等我失控大吼，好剪成短片去說我先威脅人。'
       ],
       choices: [
         {
           key: 'A',
-          text: '忍住渾身發抖的怒火，絕對不喊不推，冷靜把空瓶和錄影的人看在眼裡，直接轉身走進安親班大門請林老師出來處理。',
+          text: '忍住發抖的怒火不喊不推，看清瓶子和錄影的人，直接轉身去請林老師出來處理。',
           delta: { helplessness: 1, disappointment: 3, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '你識破了錄影陷阱，沒有留下任何失控把柄並請師長目擊現場（證據 +1）',
@@ -1572,7 +1572,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '壓抑了整整三天的委屈徹底炸開，對著阿凱失控大吼：「你們到底煩不煩！再弄我我就跟你們拚了！」',
+          text: '忍了整整三天的委屈全爆開，對阿凱大吼：「你們到底煩不煩！再弄我就跟你們拚了！」',
           delta: { helplessness: 4, disappointment: 5, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '五秒「暴走威脅同學」剪輯影片立刻開始在群組瘋傳！',
@@ -1581,7 +1581,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '強忍屈辱蹲下去默默把地上的空寶特瓶和紙團撿起來丟進垃圾桶，希望他們玩膩就走。',
+          text: '強忍難過蹲下去把地上的空瓶和紙團撿進垃圾桶，希望他們玩膩就離開。',
           delta: { helplessness: 6, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '你撿垃圾的畫面同樣被拍了下來，配文「超敬業清潔工」',
@@ -1590,7 +1590,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '緊握著雙拳一動也不動，紅著眼眶死盯著地面直到上課鐘聲把人群驅散。',
+          text: '緊握雙拳站在原地不動，紅著眼眶死盯地板直到上課鐘響把大家趕散。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           toast: '雖然沒有失控，但你的雙手在回到座位後仍抖得寫不了字',
           feedback: '阿凱覺得沒趣才踢了最後一下瓶子走開。群組裡那個「明天會不會哭」的投票數字，還在默默往上跳。',
@@ -1633,14 +1633,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '放學人潮散去後，手機跳出班導陳老師的訊息——事情終於傳進老師耳裡了。',
-        '陳老師通知我、阿凱、小美和阿翔：「明天週二暑假返校日一早，先到辦公室把事情說清楚。」',
-        '心裡一半像抓到浮木、一半卻怕得發冷，今晚注定是漫長的失眠夜。'
+        '放學人散了，班導陳老師傳來訊息，這件事終於被老師知道了。',
+        '陳老師叫我、阿凱、小美和阿翔：「明天週二返校日一早到辦公室談。」',
+        '心裡一半覺得有救了、一半又好害怕，今晚肯定睡不著了。'
       ],
       choices: [
         {
           key: 'A',
-          text: '回家後忍著疲憊，把這幾天所有截圖按「週五→週六凌晨→週一」時間順序編好檔名，並提前給媽媽看過一起討論明天怎麼講。',
+          text: '回家忍著疲累把截圖照時間順序排好，先給媽媽看並一起討論明天怎麼向老師說。',
           delta: { helplessness: -2, disappointment: -2, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '你整理出條理分明的完整時間軸證據，媽媽也答應明天會跟陳老師聯繫（證據 +1）',
@@ -1649,7 +1649,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '私訊謝謝陳老師，並鼓起勇氣問阿翔明天願不願意照實幫老師還原經過。',
+          text: '私訊謝謝陳老師，並鼓起勇氣問阿翔明天願不願意幫老師說出實情。',
           delta: { helplessness: -1, disappointment: 0, evidence: 0 },
           setFlags: { allySupported: true },
           toast: '阿翔很快回覆「我已經把我存的圖也整理好了，明天辦公室門口見」',
@@ -1658,7 +1658,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '害怕明天當面對質會更慘，回覆陳老師說「老師其實真的沒什麼大事，不用麻煩大家了」。',
+          text: '害怕明天當面對質會更糟，回覆陳老師說「其實真的沒什麼大事，不用麻煩了」。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '你試圖息事寧人，但陳老師仍堅持明天早上要了解狀況',
@@ -1667,7 +1667,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '把手機關成飛航模式塞進抽屜，躲在被窩裡盯著天花板數著天亮前的每一分鐘。',
+          text: '把手機開飛航模式塞進抽屜，躲在被窩裡盯著天花板數時間失眠到天亮。',
           delta: { helplessness: 4, disappointment: 3, evidence: 0 },
           toast: '漫長的失眠夜過去，暑假返校日還是準時來臨了',
           feedback: '鬧鐘響起時你的眼睛又乾又澀，卻還是得換上便服、背起書包走進校園。',
@@ -1691,20 +1691,20 @@ window.STORY_DATA = (function () {
       dynamicMonologue: function (state) {
         const evText =
           state.evidence >= 5 && !state.flags.deletedEvidence
-            ? '手裡存著這四天整整 ' + state.evidence + ' 份完整時間軸截圖，陳老師正招手叫我進場說明。'
+            ? '手裡存著這四天 ' + state.evidence + ' 份完整的截圖，陳老師正叫我進去說明。'
             : state.flags.deletedEvidence
-            ? '相簿一片空白——週六凌晨崩潰刪掉的紀錄，此刻成了我最沉重的遺憾。'
-            : '手邊只有零星截圖，面對兩個人一搭一唱的說詞，我的掌心全是冷汗。';
+            ? '相簿一片空白，半夜崩潰刪掉的紀錄，現在讓人好後悔。'
+            : '手邊只有幾張截圖，聽他們一搭一唱辯解，手心全是冷汗。';
         return [
-          '週二暑假返校日，全員穿便服回校。我緊抱書包坐在走廊長椅上，胸口沉重得發緊。',
-          '門口阿凱搶先向陳老師辯解「只是打球開玩笑，小宇自己也有罵人」，小美也在旁附和。',
+          '週二返校日大家都穿便服，我緊抱書包坐在走廊長椅上，胸口好悶。',
+          '阿凱搶先說「只是開玩笑，小宇自己也有罵人」，小美也在旁邊點頭。',
           evText
         ];
       },
       choices: [
         {
           key: 'A',
-          text: '深吸一口氣走進去，把手機裡按時間排列的所有截圖逐一打開給陳老師看，冷靜還原從週五拍醜照到週一挑釁的完整真相，並請阿翔一起作證。',
+          text: '把手機裡按時間排好的截圖逐一給陳老師看，冷靜說出這五天的完整經過，並請阿翔作證。',
           delta: { helplessness: -2, disappointment: 1, evidence: 1 },
           setFlags: { soughtAdultAlly: true, allySupported: true },
           toast: '完整的時間軸與阿翔的證詞，讓阿凱和小美頓時啞口無言（證據 +1）',
@@ -1718,7 +1718,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '雖然緊張得聲音發抖，還是把記得的經過講給陳老師聽，強調自己從頭到尾都沒有同意他們把醜照發上網。',
+          text: '雖然緊張得聲音發抖，還是把經過告訴老師，強調自己從沒同意他們發醜照上網。',
           delta: { helplessness: 2, disappointment: 2, evidence: 0 },
           setFlags: { soughtAdultAlly: true },
           toast: '你說出了自己的感受，但缺乏完整佐證時雙方說詞仍各執一詞',
@@ -1727,7 +1727,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '聽到阿凱顛倒是非，氣得當場在走廊上大聲打斷他：「你少在那邊說謊！明明從頭到尾都是你帶頭弄我的！」',
+          text: '聽到阿凱亂講氣得當場打斷他：「少在那邊說謊！明明從頭到尾都是你帶頭弄我的！」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { foughtBack: true },
           toast: '陳老師連忙出聲制止「小宇你先冷靜，不要用吼的」',
@@ -1736,7 +1736,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '低著頭一句辯解都說不出口，只小聲說：「老師我不想鬧大，只要他們以後不要再傳照片就好了。」',
+          text: '低著頭一句話都不敢反駁，只小聲說：「老師我不想鬧大，只要他們以後別再傳就好。」',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '陳老師聽了鬆了一口氣，決定直接讓大家當場口頭道歉結案',
@@ -1780,14 +1780,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '陳老師急著在開學前和平落幕，要阿凱和小美當面唸出敷衍的「對不起行了吧」並握手言和。',
-        '才踏出門外，阿凱立刻冷眼從牙縫擠出「抓耙子」，後方的小美邊走邊低頭急忙滑手機。',
-        '五分鐘後班群跳出「轉移陣地比較安全」的暗諷，接著整個群組徹底死寂。'
+        '陳老師想趕快和好，要阿凱和小美隨便說「對不起行了吧」再握手。',
+        '一走出門口，阿凱立刻冷冷罵「抓耙子」，小美低頭忙著滑手機。',
+        '五分鐘後班群跳出「換地方比較安全」，接著整群安靜下來。'
       ],
       choices: [
         {
           key: 'A',
-          text: '立刻把這兩句報復性暗諷與時間截圖存檔，心裡提醒自己不能把這種表面握手當作真正結束。',
+          text: '立刻把這兩句暗諷和時間截圖存檔，心裡提醒自己表面握手不算真正解決。',
           delta: { helplessness: 2, disappointment: 3, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '你留存了道歉五分鐘後隨即反悔報復的鐵證（證據 +1）',
@@ -1796,7 +1796,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '呆呆望著螢幕上「轉移陣地」四個字，不敢再回頭找陳老師，怕又被覺得小題大作。',
+          text: '呆呆望著螢幕上「換地方」這幾個字，不敢回頭找老師，怕又被覺得小題大作。',
           delta: { helplessness: 4, disappointment: 5, evidence: 0 },
           toast: '你吞下喉嚨裡的苦澀，眼睜睜看著整個班群徹底沉寂',
           feedback: '你以為找到老師就能雨過天晴，沒想到走出那扇門才短短五分鐘，另一場更冷酷的放逐就已經啟動。',
@@ -1804,7 +1804,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '追回辦公室門口敲門告訴陳老師：「老師，阿凱一出來就罵我抓耙子，還在群組叫大家排擠我！」',
+          text: '追回辦公室門口敲門告訴陳老師：「老師，阿凱一出來就罵我抓耙子，還要大家排擠我！」',
           delta: { helplessness: 3, disappointment: 3, evidence: 0 },
           setFlags: { soughtAdultAlly: true },
           toast: '陳老師表情終於一沉，說下午會聯繫家長與輔導室正式追蹤',
@@ -1813,7 +1813,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '苦笑著把手機塞進書包，心想反正再撐一年就畢業了，乾脆徹底放棄跟大家當朋友。',
+          text: '苦笑著把手機塞進書包，心想再撐一年就畢業，乾脆放棄跟大家當朋友了。',
           delta: { helplessness: 5, disappointment: 6, evidence: 0 },
           toast: '你在心裡悄悄拉下了一道冰冷的鐵門',
           feedback: '走廊上的陽光依然耀眼，你卻覺得自己與六年二班之間已經隔開了一整個季節。',
@@ -1848,9 +1848,9 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '返校日後夕陽斜射進椅子倒放的空教室，我試探在舊班群問明天開學要交哪些暑假作業。',
-        '整整二十分鐘過去，灰塵在橘紅光束裡飄浮，訊息左下角依然停在刺眼的「已讀 0」。',
-        '不是大家沒看手機，而是沒有任何一個人願意再點開有我在的群組。'
+        '返校日下午的空教室，我試著在舊班群問明天要交哪些作業。',
+        '二十分鐘過去了，教室一片安靜，訊息旁邊還停在刺眼的「已讀 0」。',
+        '大家不是沒看手機，只是沒有人想再點開有我在的群組。'
       ],
       choices: [
         {
@@ -1863,7 +1863,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '慌張地又補傳一句「不好意思打擾大家，沒關係我自己再查聯絡簿好了」，接著把第一則提問收回。',
+          text: '慌張地補傳一句「不好意思我自己再查聯絡簿就好」，接著把剛才的提問收回。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           setFlags: { isClownRoute: true },
           toast: '就連收回訊息的通知，也沒有引來任何一個已讀',
@@ -1872,7 +1872,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '私訊問阿翔明天開學要帶的作業清單，想知道班上到底發生了什麼事。',
+          text: '私訊問阿翔明天開學要帶的作業清單，想知道班上到底發生什麼事。',
           delta: { helplessness: 2, disappointment: 2, evidence: 0 },
           setFlags: { allySupported: true },
           toast: '阿翔很快把完整的開學清單拍給你，同時語氣沉重地告訴你一件事',
@@ -1881,7 +1881,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '對著一片死寂的螢幕發呆，什麼也不想再問，只覺得明天的開學日像一座翻不過去的高牆。',
+          text: '對著一片安靜的螢幕發呆，覺得明天的開學日好像一座跨不過去的高牆。',
           delta: { helplessness: 5, disappointment: 4, evidence: 0 },
           toast: '夕陽把空椅子的長影拉過你的課桌，整間教室靜得令人發冷',
           feedback: '你知道問題根本不是「作業要帶什麼」，而是明天早上推開這扇門時，再也沒有人會對你說聲早安。',
@@ -1931,14 +1931,14 @@ window.STORY_DATA = (function () {
         ]
       },
       monologueLines: [
-        '背起書包經過前排時，同學遺留的平板剛好亮起，跳出「六二快樂新天地（27）」的通知。',
-        '全班二十八個人唯獨少了我，裡面正熱烈聊著明天開學的暑假作業與早餐。',
-        '沒有髒話、沒有梗圖——這是一場連老師都抓不到把柄的集體冷暴力放逐。'
+        '經過前排時，同學留下的平板突然亮起「六二快樂新天地（27）」通知。',
+        '全班二十八個人只少了我，裡面正開心聊著作業和明天早餐。',
+        '沒有髒話也沒梗圖，卻是一場老師很難抓到把柄的集體排擠。'
       ],
       choices: [
         {
           key: 'A',
-          text: '深吸一口氣強迫自己冷靜，沒動別人的平板，只在心裡記下這個事實，轉身走出空蕩的教室。',
+          text: '深吸一口氣強迫自己冷靜，沒動別人的平板，記下事實後轉身走出空教室。',
           delta: { helplessness: 3, disappointment: 4, evidence: 0 },
           toast: '沒有髒話的排擠，比言語辱罵更難被看見',
           feedback: '你把目光從發亮的平板螢幕移開，背起沉重的書包一步步走下安靜無人的樓梯。',
@@ -1946,7 +1946,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '用自己的手機拍下這個「27 人新群組」亮起的通知畫面，讓大人看見「表面握手言和」背後的真相。',
+          text: '用自己的手機拍下這個「27 人新群組」亮起的通知，讓大人看見假和好的真相。',
           delta: { helplessness: 2, disappointment: 4, evidence: 1 },
           setFlags: { soughtAdultAlly: true },
           toast: '你記錄下了集體冷暴力排擠的關鍵畫面（證據 +1）',
@@ -1955,7 +1955,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '眼淚瞬間掉下來，衝出教室跑向校門口，一刻都不想再多待在這個讓我窒息的地方。',
+          text: '眼淚一下子掉下來，衝出教室跑向校門口，一刻都不想再多待在這裡。',
           delta: { helplessness: 6, disappointment: 5, evidence: 0 },
           toast: '空教室在身後關上，你覺得整個六年級都還沒開學就已經結束了',
           feedback: '你在夕陽的走廊裡一路小跑出校門，微風吹在淚濕的臉頰上涼得發疼。',
@@ -1963,7 +1963,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '停在桌旁深呼吸，拿出手機把今天在辦公室與教室發生的事簡短傳訊給阿翔和媽媽。',
+          text: '停在桌旁深呼吸，拿出手機把今天發生的事簡短傳訊告訴阿翔和媽媽。',
           delta: { helplessness: 1, disappointment: 2, evidence: 0 },
           setFlags: { soughtAdultAlly: true, allySupported: true },
           toast: '你沒有把自己鎖在空教室的絕望裡，選擇把真相傳給信任的人',
@@ -2035,21 +2035,21 @@ window.STORY_DATA = (function () {
           state.flags.allySupported;
         if (canRestore) {
           return [
-            '夏末黃昏橘色街燈亮起，匿名小帳仍傳來最後嘲笑「轉學也會把梗圖寄過去」。',
-            '但緊接著媽媽傳訊說已和陳老師約好拿完整證據正式處理，阿翔也和同學退出了 27 人群組。',
-            '看著阿翔寫的「明天開學我們校門口等你」，我冰冷的掌心終於慢慢暖了起來。'
+            '黃昏路燈亮了，匿名帳號又傳嘲笑：「轉學也會把梗圖寄過去」。',
+            '但媽媽說已和陳老師約好拿證據正式處理，阿翔也退出了 27 人群組。',
+            '看著阿翔寫「明天校門口等你」，我冰冷的手心終於慢慢暖起來。'
           ];
         }
         return [
-          '蟬鳴漸歇、街燈在黃昏車流中亮起，我獨自坐在公車站木長椅上等待天黑。',
-          '手機同時跳出媽媽催回家吃飯的訊息，與匿名小帳「轉學也會寄梗圖過去」的最後嘲笑。',
-          '熬過這五天一百多小時，明天就是開學日了，我低頭盯著發亮的螢幕。'
+          '傍晚路燈亮起，我一個人坐在公車站長椅上等天黑。',
+          '手機跳出媽媽催吃飯的訊息，還有匿名帳號說「轉學也會寄梗圖」。',
+          '熬過這五天，明天就要開學了，我低頭盯著發亮的螢幕。'
         ];
       },
       choices: [
         {
           key: 'A',
-          text: '長按電源鍵強制關機，把變黑的手機塞進深藍書包最底層。',
+          text: '長按電源鍵把手機強制關機，塞進深藍書包的最底層。',
           delta: { helplessness: 4, disappointment: 4, evidence: 0 },
           toast: '螢幕陷入漆黑，街頭的車聲顯得無比遙遠',
           feedback: '關機微弱的震動在掌心消失，螢幕暗了下來，心裡卻仍回盪著這五天所有的已讀與沉默。',
@@ -2057,7 +2057,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '看著匿名帳號的威脅與眼前的車水馬龍，在街邊木長椅上把頭埋低無聲落淚。',
+          text: '看著匿名威脅訊息和眼前的車流，坐在街邊長椅上低頭安靜掉眼淚。',
           delta: { helplessness: 6, disappointment: 6, evidence: 0 },
           toast: '晚風吹過樹梢，沒有路人停下腳步注意到長椅上的眼淚',
           feedback: '忍了整整五天的疲憊在黃昏裡傾瀉而出，淚珠滴在運動短褲膝蓋上，街上的機車依舊呼嘯而過。',
@@ -2065,7 +2065,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '最後一次滑開相簿裡這五天留下的每一張截圖，靜靜檢視自己走過的痕跡。',
+          text: '最後一次打開相簿滑看這五天留下的每張截圖，安靜檢視自己走過的每一步。',
           delta: { helplessness: 2, disappointment: 2, evidence: 0 },
           toast: '每一張截圖都誠實記錄了這五天發生的真實經過',
           feedback: '你一張一張往回滑，從週五下午兩點二十分的操場看台一直看到今天的空教室，手心不再像第一天那樣劇烈發抖。',
@@ -2073,7 +2073,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '把最後那則匿名恐嚇也截圖存檔，望著亮起的橘色街燈，思考明天開學前該做出什麼決定。',
+          text: '把最後那則匿名恐嚇也截圖存檔，望著亮起的路燈思考開學前該怎麼做。',
           delta: { helplessness: -2, disappointment: 0, evidence: 1 },
           toast: '連最後一則匿名威脅也納入了完整證據紀錄（證據 +1）',
           feedback: '你沒有讓恐懼替你關掉螢幕，而是穩穩按下最後一次截圖，準備做出這五天來的最後一個選擇。',
@@ -2094,14 +2094,14 @@ window.STORY_DATA = (function () {
       sfx: 'ambient-tense',
       phone: null,
       monologueLines: [
-        '公車緩緩停靠站牌，電子鐘跳到五點三十五分，夏末最後一個黃昏沉入深藍。',
-        '這五天裡我試過忍耐、退讓、反擊與留證，終於明白網路霸凌考驗的不只是自己，還有旁觀者與大人。',
-        '面對明天一早即將響起的開學鐘聲，我深吸一口晚風，做出了最後的決定……'
+        '公車慢慢停下，時鐘跳到五點三十五分，天色漸漸暗了下來。',
+        '這五天我試過忍耐、反擊和留證，明白這不只是我的事，還有同學與大人。',
+        '面對明天的開學鐘聲，我深吸一口氣，做出了最後決定……'
       ],
       choices: [
         {
           key: 'A',
-          text: '背起書包走回家，決定今晚徹底放棄溝通，明天開始把自己鎖在房間裡拒絕再去學校。',
+          text: '背起書包走回家，決定放棄溝通，明天把自己鎖在房間裡不去學校了。',
           delta: { helplessness: 0, disappointment: 0, evidence: 0 },
           toast: '你決定關上房門，切斷與外界的一切聯繫……',
           feedback: '公車關門駛離站牌，你沿著騎樓慢慢走回家，心裡想著只要再也不踏進那間教室，就不會再聽見那些笑聲了。',
@@ -2109,7 +2109,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '把手機 SIM 卡拔出來塞進錢包最底層，決定從此在網路與班級群組裡徹底消失。',
+          text: '把手機 SIM 卡拔出來藏進錢包，決定從此在網路和群組裡徹底消失。',
           delta: { helplessness: 0, disappointment: 0, evidence: 0 },
           toast: '你切斷了與網路世界的最後一條連線……',
           feedback: '右上角的訊號格瞬間變成「沒有服務」。你把小小的晶片藏進錢包夾層，替自己築起一道不再讓人靠近的高牆。',
@@ -2117,7 +2117,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'C',
-          text: '抹乾臉上的痕跡站起身，默默練習明天開學戴上毫無破綻的微笑面具走進教室。',
+          text: '擦乾眼淚站起身來，默默練習明天開學戴上笑容假裝沒事走進教室。',
           delta: { helplessness: 0, disappointment: 0, evidence: 0 },
           toast: '你決定把所有委屈藏進微笑背後……',
           feedback: '你對著公車站玻璃微弱的反光試著牽動嘴角，告訴自己只要裝作沒事、跟著大家笑，撐完六年級就會過去。',
@@ -2125,7 +2125,7 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'D',
-          text: '深吸一口氣，把這五天留下的紀錄整理傳給媽媽與陳老師請求正式處理，並點開阿翔的對話框回他：「好，明天開學一起走。」',
+          text: '把這五天的紀錄整理傳給媽媽和陳老師請求正式處理，並回阿翔：「好，明天開學一起走。」',
           delta: { helplessness: 0, disappointment: 0, evidence: 0 },
           toast: '你選擇把真相交到願意接住你的人手中……',
           dynamicFeedback: function (state) {
