@@ -135,7 +135,7 @@ window.STORY_DATA = (function () {
     },
     AK_S12: {
       id: 'AK_S12',
-      image: './assets/scenes/ak_s12.jpg',
+      image: './assets/scenes/ak_s12.jpg?v=2',
       label: '週一 15:10｜安親班外騎樓休息時間・投票與錄影挑釁',
       camera: 'subtle-drift',
       atmosphere: 'cold-haze',
@@ -216,8 +216,8 @@ window.STORY_DATA = (function () {
     },
     AK_S24: {
       id: 'AK_S24',
-      image: './assets/scenes/ak_s24.jpg',
-      label: '週一 12:30｜安親班午休趴睡・望見小宇埋臉落淚',
+      image: './assets/scenes/ak_s24.jpg?v=2',
+      label: '週一 12:30｜安親班午休偷拍・望見小宇埋臉落淚',
       camera: 'subtle-drift',
       atmosphere: 'classroom-dust',
       focusX: 48,

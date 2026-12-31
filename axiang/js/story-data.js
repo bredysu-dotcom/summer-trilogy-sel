@@ -11,10 +11,10 @@ window.STORY_DATA = (function () {
     AX_S01: { id: 'AX_S01', image: './assets/scenes/ax_s01.jpg', label: '週五 14:20｜暑假開放國小操場・看台與跑道之間', camera: 'pan-right', atmosphere: 'sun-dust', focusX: 46, focusY: 28 },
     AX_S16: { id: 'AX_S16', image: './assets/scenes/ax_s16.jpg', label: '週五 14:28｜操場邊緣・被嗆正義魔人', camera: 'push-in', atmosphere: 'sun-dust', focusX: 46, focusY: 28 },
     AX_S23: { id: 'AX_S23', image: './assets/scenes/ax_s23.jpg', label: '週五 14:28｜操場邊緣・低頭迴避視線', camera: 'pan-left', atmosphere: 'sun-dust', focusX: 46, focusY: 28 },
-    AX_S02: { id: 'AX_S02', image: './assets/scenes/ax_s02.jpg', label: '週五 15:15｜暑期安親班教室・中間座位', camera: 'push-in', atmosphere: 'classroom-dust', focusX: 50, focusY: 34 },
+    AX_S02: { id: 'AX_S02', image: './assets/scenes/ax_s02.jpg?v=2', label: '週五 15:15｜暑期安親班教室・中間座位', camera: 'push-in', atmosphere: 'classroom-dust', focusX: 50, focusY: 34 },
     AX_S17: { id: 'AX_S17', image: './assets/scenes/ax_s17.jpg', label: '週五 15:50｜暑期安親班教室・檢核表與警告眼神', camera: 'subtle-drift', atmosphere: 'classroom-dust', focusX: 52, focusY: 36 },
     AX_S03: { id: 'AX_S03', image: './assets/scenes/ax_s03.jpg', label: '週五 16:05｜安親班下課走道・搭肩與回頭', camera: 'pan-left', atmosphere: 'dusk-dust', focusX: 48, focusY: 28 },
-    AX_S04: { id: 'AX_S04', image: './assets/scenes/ax_s04.jpg', label: '週五 16:25｜補習班外騎樓與巷口超商', camera: 'push-in', atmosphere: 'dusk-dust', focusX: 44, focusY: 28 },
+    AX_S04: { id: 'AX_S04', image: './assets/scenes/ax_s04.jpg?v=2', label: '週五 16:25｜補習班外騎樓與巷口超商', camera: 'push-in', atmosphere: 'dusk-dust', focusX: 44, focusY: 28 },
     AX_S05: { id: 'AX_S05', image: './assets/scenes/ax_s05.jpg', label: '週五 21:30｜家中書桌檯燈下・夏夜電扇', camera: 'tight-close', atmosphere: 'lamp-motes', focusX: 48, focusY: 32 },
     AX_S18: { id: 'AX_S18', image: './assets/scenes/ax_s18.jpg', label: '週五 22:15｜家中書桌・驚覺小美設局套話', camera: 'tight-close', atmosphere: 'lamp-motes', focusX: 48, focusY: 32 },
     AX_S06: { id: 'AX_S06', image: './assets/scenes/ax_s06.jpg', label: '週六 01:35｜夏夜黑暗臥室・涼被藍光', camera: 'tight-close', atmosphere: 'midnight-blue', focusX: 48, focusY: 32 },
@@ -523,11 +523,11 @@ window.STORY_DATA = (function () {
         messages: [
           { sender: '四班陳同學', avatar: '陳', color: '#8b5cf6', text: '欸阿翔，你們班那個跌倒梗圖已經被傳到四五年級暑期群，還上了匿名靠北版破五十讚了喔！', time: '16:24' }
         ],
-        systemNote: '超商門口兩個不認識的別班女生正指著手機大笑「就是二班那個地板王！」'
+        systemNote: '超商門口兩個不認識的別班男生正指著手機大笑「就是二班那個地板王！」'
       },
       monologueLines: [
         '剛買完飲料踏出超商騎樓，就收到別班同學私訊，說梗圖已傳到別班還上了匿名靠北版。',
-        '門外兩個別班女生指著手機笑喊「就是二班地板王」，遠處的小宇臉都漲紅了，我握飲料的手瞬間僵住。'
+        '門外兩個別班男生指著手機笑喊「就是二班地板王」，遠處的小宇臉都漲紅了，我握飲料的手瞬間僵住。'
       ],
       choices: [
         {
@@ -541,10 +541,10 @@ window.STORY_DATA = (function () {
         },
         {
           key: 'B',
-          text: '走上前對那兩個別班女生說：「那是惡意偷拍的假梗圖，請你們別再轉傳了！」',
+          text: '走上前對那兩個別班男生說：「那是惡意偷拍的假梗圖，請你們別再轉傳了！」',
           delta: { conscience: -1, risk: 5, courage: 1 },
           setFlags: { stoodUpPublicly: true, becameTarget: true },
-          toast: '兩個女生嚇了一跳收起手機快步離開，旁邊路過的同班同學都在看你',
+          toast: '兩個男生嚇了一跳收起手機快步離開，旁邊路過的同班同學都在看你',
           feedback: '你成功止住了現場的嘲笑，但也聽到有同學竊竊私語說「眼鏡仔好兇」。',
           next: 'node_07'
         },

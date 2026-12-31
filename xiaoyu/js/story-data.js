@@ -159,7 +159,7 @@ window.STORY_DATA = (function () {
     },
     S_16: {
       id: 'S_16',
-      image: './assets/scenes/xy_s16.jpg',
+      image: './assets/scenes/xy_s16.jpg?v=2',
       label: '週五 14:28｜操場邊緣・已讀 24 圍笑孤立',
       camera: 'pan-left',
       atmosphere: 'sun-dust',
