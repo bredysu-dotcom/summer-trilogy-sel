@@ -1,0 +1,164 @@
+/* ==========================================================================
+   防誤觸離開保護（防線一：上一頁提醒 / 防線二：關閉重整提示 / 防線四：強化續玩按鈕）
+   ========================================================================== */
+
+#eg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 9, 18, 0.72);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+
+#eg-modal-backdrop.eg-hidden {
+  display: none !important;
+}
+
+.eg-modal {
+  width: min(420px, 100%);
+  background: rgba(13, 20, 34, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
+  padding: 24px 24px 20px;
+  color: #f1f5f9;
+  text-align: center;
+  animation: egPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes egPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.eg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.eg-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+}
+
+.eg-body {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.eg-body strong {
+  color: #f8fafc;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.eg-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.eg-btn-stay {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.eg-btn-stay:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.eg-btn-leave {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.eg-btn-leave:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+/* 防線四：強化主畫面「繼續上次進度」按鈕 */
+#btn-resume-save.eg-resume-featured {
+  order: -1;
+  background: linear-gradient(135deg, #38bdf8, #0284c7) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(186, 230, 253, 0.55) !important;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.35) !important;
+  font-weight: 800 !important;
+  transform: translateY(-1px);
+}
+
+#btn-resume-save.eg-resume-featured:hover {
+  filter: brightness(1.08);
+}
+
+#btn-start-new.eg-start-secondary {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+#btn-start-new.eg-start-secondary:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+#eg-resume-note {
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #e0f2fe;
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+#eg-resume-note.eg-hidden {
+  display: none !important;
+}

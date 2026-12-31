@@ -984,6 +984,7 @@ window.LearningAnalytics = (function () {
 
       // 若在三章節體驗中切換為不同學生，自動重新載入章節頁以徹底清空前一位學生的記憶體劇情狀態
       if (detectCurrentChapterFromPath() && prevBeforeSubmit && prevBeforeSubmit.uid && res.student && prevBeforeSubmit.uid !== res.student.uid) {
+        if (window.ExitGuard) window.ExitGuard.allowNextUnload();
         window.location.reload();
         return;
       }
@@ -1003,6 +1004,7 @@ window.LearningAnalytics = (function () {
         loginTeacherPreview();
         backdrop.classList.add('hidden');
         if (detectCurrentChapterFromPath() && prevBeforeSwitch && prevBeforeSwitch.uid && prevBeforeSwitch.uid !== '__teacher__') {
+          if (window.ExitGuard) window.ExitGuard.allowNextUnload();
           window.location.reload();
           return;
         }

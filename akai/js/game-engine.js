@@ -546,6 +546,7 @@
     const rOpts = renderOpts || {};
     mode = 'playing';
     if (window.PrevChoiceHistory) window.PrevChoiceHistory.update(state.history);
+    if (window.ExitGuard) window.ExitGuard.setPlaying(true, node.code);
     pendingNext = null;
     pendingFinalChoiceKey = null;
     VOICE.stop();
@@ -843,6 +844,7 @@
   function showEndingScreen(ending, initialTab) {
     mode = 'ending';
     if (window.PrevChoiceHistory) window.PrevChoiceHistory.hide();
+    if (window.ExitGuard) window.ExitGuard.setPlaying(false);
     if (window.EmpathyFX) window.EmpathyFX.onExitGameplay(AUDIO);
     if (window.SelEngine) window.SelEngine.clearNodeWidgets();
     el.topBar.classList.add('hidden');
@@ -1211,12 +1213,14 @@
 
   function updateTitleMeta() {
     const saved = loadSavedProgress();
-    if (saved && saved.currentNodeId !== 'node_01') {
+    if (saved && saved.currentNodeId !== 'node_01' && DATA.NODES[saved.currentNodeId]) {
       const n = DATA.NODES[saved.currentNodeId];
       el.btnResumeSave.textContent = '繼續上次進度（' + n.code + '）';
       el.btnResumeSave.classList.remove('hidden');
+      if (window.ExitGuard) window.ExitGuard.applyResumeEnhancement(true, n.code);
     } else {
       el.btnResumeSave.classList.add('hidden');
+      if (window.ExitGuard) window.ExitGuard.applyResumeEnhancement(false, '');
     }
 
     const unlocked = getUnlockedEndings();
@@ -1247,6 +1251,7 @@
   function returnToTitle() {
     if (window.IntroPrologue) window.IntroPrologue.stop(false);
     if (window.PrevChoiceHistory) window.PrevChoiceHistory.hide();
+    if (window.ExitGuard) window.ExitGuard.setPlaying(false);
     VOICE.stop();
     if (window.EmpathyFX) window.EmpathyFX.onExitGameplay(AUDIO);
     if (window.SelEngine) window.SelEngine.clearNodeWidgets();
@@ -1272,6 +1277,7 @@
 
     if (!skipPrologue && window.IntroPrologue && typeof window.IntroPrologue.play === 'function') {
       mode = 'prologue';
+      if (window.ExitGuard) window.ExitGuard.setPlaying(true, '');
       preloadScene('AK_S01');
       window.IntroPrologue.play('akai', {
         muted: AUDIO.isMuted(),
@@ -1490,6 +1496,10 @@
         return;
       }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable)) {
+        return;
+      }
+      if (window.ExitGuard && window.ExitGuard.isModalOpen()) {
+        if (e.key === 'Escape') window.ExitGuard.closeModalIfOpen();
         return;
       }
       if (e.key === 'Escape' && window.PrevChoiceHistory && window.PrevChoiceHistory.closeIfOpen()) {
