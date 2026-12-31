@@ -1,0 +1,280 @@
+/* ==========================================================================
+   PhoneReplyFX：按下選項後於右側手機畫面同步連動送出訊息／貼圖／系統動作
+   ========================================================================== */
+
+@keyframes prfxSlideUp {
+  0%   { opacity: 0; transform: translateY(12px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes prfxFlash {
+  0%   { opacity: 0; }
+  18%  { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@keyframes prfxPulseBorder {
+  0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); }
+}
+
+#phone-stage-panel.prfx-active-pulse {
+  animation: prfxPulseBorder 0.7s ease-out;
+}
+
+.prfx-pop {
+  animation: prfxSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* 新發出的我方氣泡微亮強調 */
+.prfx-self-bubble {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.92), rgba(37, 99, 235, 0.92)) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(186, 230, 253, 0.45) !important;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.22);
+}
+
+.prfx-sticker-bubble {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  text-align: center;
+  padding: 8px 12px !important;
+  border-radius: 14px !important;
+}
+
+.prfx-sticker-emoji {
+  font-size: 28px;
+  line-height: 1.15;
+  display: block;
+}
+
+.prfx-sticker-caption {
+  font-size: 11.5px;
+  color: #e2e8f0;
+  margin-top: 3px;
+}
+
+.prfx-note-card {
+  background: linear-gradient(135deg, rgba(254, 240, 138, 0.95), rgba(253, 224, 71, 0.92));
+  color: #1e293b;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12.2px;
+  font-weight: 700;
+  line-height: 1.45;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  align-self: flex-end;
+  max-width: 88%;
+}
+
+.prfx-note-card.prfx-note-calm {
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.96), rgba(186, 230, 253, 0.94));
+  color: #0f172a;
+}
+
+.prfx-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #bae6fd;
+  margin-top: 2px;
+}
+
+.prfx-status-unread {
+  color: #94a3b8;
+}
+
+/* 跨對象私訊／轉發通知卡 */
+.prfx-dm-card {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-left: 3px solid #38bdf8;
+  color: #e2e8f0;
+  font-size: 11.8px;
+  line-height: 1.5;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.prfx-dm-card.prfx-dm-warn {
+  border-left-color: #fbbf24;
+}
+
+.prfx-dm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7dd3fc;
+  margin-bottom: 3px;
+}
+
+.prfx-dm-card.prfx-dm-warn .prfx-dm-head {
+  color: #fde68a;
+}
+
+.prfx-dm-body {
+  color: #f1f5f9;
+}
+
+.prfx-dm-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* 打了又刪草稿演出（如阿凱 Node 09 D） */
+.prfx-draft-box {
+  align-self: flex-end;
+  max-width: 90%;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px dashed rgba(148, 163, 184, 0.55);
+  font-size: 12px;
+  color: #e2e8f0;
+  line-height: 1.45;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.prfx-draft-label {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.prfx-draft-text.is-deleted {
+  text-decoration: line-through;
+  color: #94a3b8;
+  opacity: 0.7;
+}
+
+/* 系統條強化 */
+.prfx-sys-pill {
+  align-self: center;
+  background: rgba(15, 23, 42, 0.86) !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  color: #e2e8f0 !important;
+  font-size: 11px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  text-align: center;
+  max-width: 94%;
+}
+
+.prfx-sys-pill.prfx-sys-evidence {
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  background: rgba(12, 74, 110, 0.65) !important;
+  color: #e0f2fe !important;
+}
+
+.prfx-sys-pill.prfx-sys-danger {
+  border-color: rgba(248, 113, 113, 0.5) !important;
+  background: rgba(127, 29, 29, 0.58) !important;
+  color: #fee2e2 !important;
+}
+
+/* 截圖白閃／關機／飛航覆蓋層（僅限手機框架內） */
+.prfx-phone-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  pointer-events: none;
+  z-index: 40;
+  border-radius: inherit;
+  animation: prfxFlash 0.38s ease-out forwards;
+}
+
+.prfx-phone-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: inherit;
+  text-align: center;
+  padding: 20px;
+  animation: prfxSlideUp 0.25s ease both;
+}
+
+.prfx-overlay-poweroff {
+  background: rgba(2, 6, 12, 0.96);
+  color: #64748b;
+}
+
+.prfx-overlay-airplane {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  color: #e2e8f0;
+}
+
+.prfx-overlay-mute {
+  inset: auto 10px 10px 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.prfx-overlay-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.prfx-overlay-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.prfx-overlay-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+/* 收回後的訊息外觀 */
+.prfx-recalled {
+  opacity: 0.65;
+  font-style: italic;
+}
+
+/* 同步打字提示列 */
+.prfx-typing-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-size: 11px;
+  align-self: flex-end;
+}
+
+/* 手機內暫時顯示標題（用於原本無手機的 node_12_hub / node_22） */
+.prfx-temp-mode-banner {
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 11px;
+  color: #bae6fd;
+  text-align: center;
+}

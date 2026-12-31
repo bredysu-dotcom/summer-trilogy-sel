@@ -546,6 +546,7 @@
     const rOpts = renderOpts || {};
     mode = 'playing';
     if (window.PrevChoiceHistory) window.PrevChoiceHistory.update(state.history);
+    if (window.PhoneReplyFX) window.PhoneReplyFX.clear();
     if (window.ExitGuard) window.ExitGuard.setPlaying(true, node.code);
     pendingNext = null;
     pendingFinalChoiceKey = null;
@@ -803,6 +804,7 @@
       el.deltaPills.appendChild(makeDeltaPill('數位足跡 +' + d.footprint, 'wiped'));
     }
 
+    if (window.PhoneReplyFX) window.PhoneReplyFX.trigger('akai', node.id, choice.key);
     el.choiceSection.classList.add('hidden');
     el.feedbackPanel.classList.remove('hidden');
 
@@ -844,6 +846,7 @@
   function showEndingScreen(ending, initialTab) {
     mode = 'ending';
     if (window.PrevChoiceHistory) window.PrevChoiceHistory.hide();
+    if (window.PhoneReplyFX) window.PhoneReplyFX.clear();
     if (window.ExitGuard) window.ExitGuard.setPlaying(false);
     if (window.EmpathyFX) window.EmpathyFX.onExitGameplay(AUDIO);
     if (window.SelEngine) window.SelEngine.clearNodeWidgets();
@@ -1251,6 +1254,7 @@
   function returnToTitle() {
     if (window.IntroPrologue) window.IntroPrologue.stop(false);
     if (window.PrevChoiceHistory) window.PrevChoiceHistory.hide();
+    if (window.PhoneReplyFX) window.PhoneReplyFX.clear();
     if (window.ExitGuard) window.ExitGuard.setPlaying(false);
     VOICE.stop();
     if (window.EmpathyFX) window.EmpathyFX.onExitGameplay(AUDIO);
