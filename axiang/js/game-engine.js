@@ -554,6 +554,7 @@
   function renderNodeContent(node, renderOpts) {
     const rOpts = renderOpts || {};
     mode = 'playing';
+    if (window.PrevChoiceHistory) window.PrevChoiceHistory.update(state.history);
     pendingNext = null;
     pendingFinalChoiceKey = null;
     VOICE.stop();
@@ -862,6 +863,7 @@
 
   function showEndingScreen(ending, initialTab) {
     mode = 'ending';
+    if (window.PrevChoiceHistory) window.PrevChoiceHistory.hide();
     if (window.EmpathyFX) window.EmpathyFX.onExitGameplay(AUDIO);
     if (window.SelEngine) window.SelEngine.clearNodeWidgets();
     el.topBar.classList.add('hidden');
@@ -1265,6 +1267,7 @@
 
   function returnToTitle() {
     if (window.IntroPrologue) window.IntroPrologue.stop(false);
+    if (window.PrevChoiceHistory) window.PrevChoiceHistory.hide();
     VOICE.stop();
     if (window.EmpathyFX) window.EmpathyFX.onExitGameplay(AUDIO);
     if (window.SelEngine) window.SelEngine.clearNodeWidgets();
@@ -1387,6 +1390,7 @@
     el.btnImmersion.addEventListener('click', function () {
       const active = document.body.classList.toggle('immersion-mode');
       el.btnImmersion.classList.toggle('active', active);
+      if (active && window.PrevChoiceHistory) window.PrevChoiceHistory.closeIfOpen();
     });
 
     el.btnMute.addEventListener('click', function () {
@@ -1507,6 +1511,9 @@
         return;
       }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable)) {
+        return;
+      }
+      if (e.key === 'Escape' && window.PrevChoiceHistory && window.PrevChoiceHistory.closeIfOpen()) {
         return;
       }
       if (!el.drawerBackdrop.classList.contains('hidden')) {
