@@ -319,39 +319,12 @@ window.SelEngine = (function () {
   }
 
   /**
-   * 狀態分流：決定高 SEL 累積下，該節點是否切換為「正向分流新劇照」與「正向語音」
+   * 狀態分流：停用劇情中段強制覆蓋背景劇照（避免高 SEL 時將 Node 10/12/18/20 的無助/偷拍/冷暴力獨白
+   * 誤替換成歡樂或跨視角不吻合的圖片）。各視角一律顯示與該節點獨白、情緒及機位嚴格吻合的基礎劇照。
+   * （assets/sel_scenes/ 內 4 張圖片仍保留於專案供後續結局展示使用。）
    */
   function getDynamicSceneOverride(perspective, nodeId, state) {
-    const sel = ensureSelState(state);
-    const f = sel.flags;
-    const highRel = sel.scores.relationshipSkills >= 58 || sel.scores.socialAwareness >= 58 || f.allyXiaowen;
-    const highAll = (sel.scores.selfManagement + sel.scores.responsibleDecision) >= 115;
-
-    if (nodeId === 'node_10' && (f.allyXiaowen || highRel || (state.flags && (state.flags.axiangAllied || state.flags.toldAdult || state.flags.allyJoined)))) {
-      return {
-        image: '../assets/sel_scenes/sel_corridor_allies.jpg',
-        note: '【高 SEL 狀態分流】因為先前的連結與盟友支持，今天走進安親班走廊時，阿翔與小雯並肩走在身旁，偷拍與竊笑明顯退縮。'
-      };
-    }
-    if (nodeId === 'node_12' && (f.allyXiaowen || highRel || (state.flags && (state.flags.axiangAllied || state.flags.allyJoined)))) {
-      return {
-        image: '../assets/sel_scenes/sel_lunch_allies.jpg',
-        note: '【高 SEL 狀態分流】阿翔和小雯端著便當坐到小宇對面聊起暑假動畫，透明孤島的牆裂開了一道縫。'
-      };
-    }
-    if (nodeId === 'node_18' && (f.sincereApology || f.usedIMessage || (perspective === 'akai' && (sel.scores.socialAwareness >= 62 || (state.flags && state.flags.admittedTruth))))) {
-      return {
-        image: '../assets/sel_scenes/sel_sincere_apology.jpg',
-        note: '【高 SEL 狀態分流】因為誠實承擔與真誠同理，這場對話從敷衍的「假和解」轉向面對面的「真修復」。'
-      };
-    }
-    if (nodeId === 'node_20' && (f.brokeIceGroup || highAll || f.allyXiaowen || (state.flags && (state.flags.courageBreakIce || state.flags.keptAllEvidence)))) {
-      return {
-        image: '../assets/sel_scenes/sel_dusk_breakice.jpg',
-        note: '【高 SEL 狀態分流】夕陽空教室裡不再只剩「已讀 0」——理性盟友在群組公開破冰回覆，冷暴力開始失效。',
-        bonusAudio: perspective === 'xiaoyu' ? './assets/voices/xy_sel_n20.mp3' : (perspective === 'axiang' ? './assets/voices/ax_sel_n20.mp3' : null)
-      };
-    }
+    ensureSelState(state);
     return null;
   }
 
