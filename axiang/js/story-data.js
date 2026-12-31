@@ -18,7 +18,7 @@ window.STORY_DATA = (function () {
     AX_S05: { id: 'AX_S05', image: './assets/scenes/ax_s05.jpg', label: '週五 21:30｜家中書桌檯燈下・夏夜電扇', camera: 'tight-close', atmosphere: 'lamp-motes', focusX: 48, focusY: 32 },
     AX_S18: { id: 'AX_S18', image: './assets/scenes/ax_s18.jpg', label: '週五 22:15｜家中書桌・驚覺小美設局套話', camera: 'tight-close', atmosphere: 'lamp-motes', focusX: 48, focusY: 32 },
     AX_S06: { id: 'AX_S06', image: './assets/scenes/ax_s06.jpg', label: '週六 01:35｜夏夜黑暗臥室・涼被藍光', camera: 'tight-close', atmosphere: 'midnight-blue', focusX: 48, focusY: 32 },
-    AX_S07: { id: 'AX_S07', image: './assets/scenes/ax_s07.jpg', label: '週一 08:30｜安親班大樓入口與騎樓走廊', camera: 'push-in', atmosphere: 'cold-haze', focusX: 46, focusY: 28 },
+    AX_S07: { id: 'AX_S07', image: './assets/scenes/ax_s07.jpg?v=2', label: '週一 08:30｜安親班大樓入口與騎樓走廊', camera: 'push-in', atmosphere: 'cold-haze', focusX: 46, focusY: 28 },
     AX_S08: { id: 'AX_S08', image: './assets/scenes/ax_s08.jpg', label: '週一 10:25｜安親班電腦區・線上專題彈幕', camera: 'subtle-drift', atmosphere: 'cold-haze', focusX: 48, focusY: 34 },
     AX_S09: { id: 'AX_S09', image: './assets/scenes/ax_s09.jpg', label: '週一 12:10｜安親班午休・併桌與角落之間', camera: 'pan-right', atmosphere: 'classroom-dust', focusX: 48, focusY: 34 },
     AX_S24: { id: 'AX_S24', image: './assets/scenes/ax_s24.jpg', label: '週一 12:15｜安親班午休・目睹鄰座偷拍小宇', camera: 'push-in', atmosphere: 'classroom-dust', focusX: 46, focusY: 34 },
