@@ -1,0 +1,358 @@
+/* ==========================================================================
+   《六年二班・暑假最後五天》個人化五日反思（「回望這五天」）、句型開頭按鈕與教師題綱樣式
+   ========================================================================== */
+
+.pr-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pr-intro {
+  font-size: 13.6px;
+  line-height: 1.72;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.pr-hesitant-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14) 0%, rgba(15, 23, 42, 0.88) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pr-hesitant-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fde68a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pr-hesitant-time {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fef3c7;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.pr-hesitant-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.pr-hesitant-choice {
+  font-size: 12.6px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.45);
+  border-left: 3px solid #fbbf24;
+}
+
+.pr-hesitant-prompt {
+  font-size: 12.2px;
+  color: #fde68a;
+  line-height: 1.55;
+}
+
+.pr-q-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.2s ease;
+}
+
+.pr-q-card:focus-within {
+  border-color: rgba(56, 189, 248, 0.58);
+}
+
+.pr-q-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pr-layer-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #bae6fd;
+  letter-spacing: 0.04em;
+}
+
+.pr-q-text {
+  font-size: 13.8px;
+  line-height: 1.7;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.pr-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.pr-starters-label {
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.pr-starter-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  background: rgba(14, 116, 144, 0.18);
+  color: #e0f2fe;
+  font-size: 11.8px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pr-starter-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38bdf8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pr-textarea {
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(2, 6, 23, 0.65);
+  color: #f8fafc;
+  font-size: 13.4px;
+  line-height: 1.65;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pr-textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.pr-textarea::placeholder {
+  color: #64748b;
+}
+
+.pr-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pr-status {
+  font-size: 12.2px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.pr-status.saved {
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+.pr-status.warn {
+  color: #fde68a;
+}
+
+.pr-submit-btn {
+  padding: 10px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #ffffff;
+  font-size: 13.2px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pr-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+}
+
+.pr-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 教師總覽內：收合式教師版課後引導討論題綱 */
+.pr-teacher-guide {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pr-guide-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pr-guide-tab {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.pr-guide-tab.active {
+  border-color: rgba(167, 139, 250, 0.65);
+  background: rgba(139, 92, 246, 0.24);
+  color: #ffffff;
+}
+
+.pr-guide-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pr-guide-item-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ddd6fe;
+}
+
+.pr-guide-item-q {
+  font-size: 12.6px;
+  line-height: 1.65;
+  color: #f1f5f9;
+}
+
+.pr-guide-item-focus {
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+
+/* 教師總覽內：匿名投影學生反思牆 */
+.pr-wall-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pr-wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.pr-wall-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.pr-wall-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.8px;
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+/* 章節內教師密碼解鎖後：教師版題綱獨立彈窗 */
+.pr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  background: rgba(3, 6, 15, 0.86);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pr-modal-backdrop.hidden {
+  display: none !important;
+}
+
+.pr-modal-card {
+  width: min(780px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 22px 24px;
+  background: linear-gradient(160deg, rgba(14, 22, 40, 0.98) 0%, rgba(8, 13, 25, 0.98) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #f8fafc;
+}

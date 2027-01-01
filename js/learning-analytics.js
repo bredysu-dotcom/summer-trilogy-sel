@@ -1681,12 +1681,17 @@ window.LearningAnalytics = (function () {
           '</table>' +
         '</div>' +
         dilemmaHtml +
+        '<div id="pr-wall-host"></div>' +
         '<div class="la-export-row" style="margin-top:8px;">' +
           '<button type="button" id="btn-la-cloud-csv-sum" class="la-export-btn">⬇ 匯出雲端學生總覽 CSV（Excel）</button>' +
           '<button type="button" id="btn-la-cloud-csv-dec" class="la-export-btn">⬇ 匯出雲端逐題決策 CSV</button>' +
           '<button type="button" id="btn-la-cloud-csv-int" class="la-export-btn secondary">⬇ 匯出 SEL 互動與反思 CSV</button>' +
           '<button type="button" id="btn-la-cloud-json" class="la-export-btn secondary">⬇ 匯出雲端完整 JSON</button>' +
         '</div>';
+
+      if (window.PersonalReflection && typeof window.PersonalReflection.renderAnonymousReflectionWall === 'function') {
+        window.PersonalReflection.renderAnonymousReflectionWall(contentEl.querySelector('#pr-wall-host'), interactions);
+      }
 
       contentEl.querySelector('#btn-la-cloud-csv-sum').addEventListener('click', function () {
         triggerDownload('Supabase雲端_SEL學生總覽報表.csv', buildCloudSummaryCsv(students), 'text/csv;charset=utf-8');
