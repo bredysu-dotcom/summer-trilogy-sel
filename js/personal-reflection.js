@@ -242,11 +242,13 @@ window.PersonalReflection = (function () {
   /**
    * 渲染學生結局頁的「回望這五天（我的反思）」面板
    */
-  function renderStudentReflectionTab(container, perspective) {
+  function renderStudentReflectionTab(container, perspective, opts) {
     if (!container) return;
     const qs = QUESTIONS[perspective] || QUESTIONS.xiaoyu;
     const draft = loadDraft(perspective);
     const hesitant = findMostHesitantDecision(perspective);
+    const charName = perspective === 'akai' ? '阿凱' : (perspective === 'axiang' ? '阿翔' : '小宇');
+    const hasPledgeWidget = !!(window.EmpathyFX && typeof window.EmpathyFX.renderPledgeTab === 'function');
 
     const hesitantHtml = hesitant
       ? '<div class="pr-hesitant-card">' +
@@ -295,7 +297,29 @@ window.PersonalReflection = (function () {
           '<div id="pr-status" class="pr-status">' + (draft._submittedAt ? '✓ 你已於 ' + escapeHtml(new Date(draft._submittedAt).toLocaleTimeString('zh-TW')) + ' 送出過反思，修改後可再次送出更新。' : '草稿會自動儲存在這台裝置，不用怕不小心關掉。') + '</div>' +
           '<button type="button" id="btn-pr-submit" class="pr-submit-btn">' + (isTeacher ? '💾 教師預覽暫存（不寫入雲端）' : '☁️ 送出我的反思給老師') + '</button>' +
         '</div>' +
+        (hasPledgeWidget
+          ? '<div class="pr-pledge-divider">' +
+              '<div class="pr-pledge-section-head">' +
+                '<div class="pr-pledge-section-title">💌 寫給' + charName + '的一句話</div>' +
+                '<div class="pr-pledge-section-sub">把你剛剛的想法化成一句短短的話，做一張可以留存下來的微光行動卡。</div>' +
+              '</div>' +
+              '<div id="pr-pledge-embed"></div>' +
+            '</div>'
+          : '') +
       '</div>';
+
+    if (hasPledgeWidget) {
+      const pledgeHost = container.querySelector('#pr-pledge-embed');
+      if (pledgeHost) {
+        window.EmpathyFX.renderPledgeTab(pledgeHost, {
+          perspective: perspective,
+          endingTitle: (opts && opts.endingTitle) ? opts.endingTitle : ''
+        });
+        if (window.SelEngine && typeof window.SelEngine.enhancePledgeTab === 'function') {
+          window.SelEngine.enhancePledgeTab(pledgeHost);
+        }
+      }
+    }
 
     const statusEl = container.querySelector('#pr-status');
     const submitBtn = container.querySelector('#btn-pr-submit');

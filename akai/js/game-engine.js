@@ -894,10 +894,10 @@
       currentEndingVoicePayload = null;
       el.endingHero.classList.remove('hidden');
       el.endingHero.style.setProperty('--ending-accent', '#f59e0b');
-      el.endingKicker.textContent = '數位素養與網路霸凌防治教育・阿凱視角課後引導（暑假版）';
-      el.endingTitle.textContent = '《玩笑的重量：阿凱的暑假最後五天》課後教學復盤';
+      el.endingKicker.textContent = '阿凱的暑假最後五天・個人回望與沉澱';
+      el.endingTitle.textContent = '《玩笑的重量》回望這五天';
       el.endingBody.textContent =
-        '本版本從暑假校園打球拍照起鬨的「阿凱」第一人稱切入，讓學生親身感受一張自以為好笑的梗圖，如何在面子、安親班同儕起鬨與數位擴散的推力下徹底失控，並可與《無聲的已讀（小宇暑假篇）》進行雙視角對照復盤。';
+        '你剛剛走完了阿凱開學前的最後五天。從操場上覺得很好笑的那一秒，到訊息傳開後怎麼收都收不回來的感覺——現在停下來，回想當時是什麼推著你一步一步往前走。';
       el.endingEpilogue.classList.add('hidden');
       el.btnEndingVoiceReplay.classList.add('hidden');
     }
@@ -917,14 +917,7 @@
       });
     }
     renderFlowchartTab(ending ? ending.id : null);
-    if (el.tabPledge && window.EmpathyFX) {
-      window.EmpathyFX.renderPledgeTab(el.tabPledge, {
-        perspective: 'akai',
-        endingTitle: ending ? ending.title : ''
-      });
-      if (window.SelEngine) window.SelEngine.enhancePledgeTab(el.tabPledge);
-    }
-    renderDebriefTab();
+    renderDebriefTab(ending);
     renderGalleryTab(ending ? ending.id : null);
     switchEndingTab(initialTab || 'trajectory');
   }
@@ -1031,9 +1024,11 @@
       '</div>';
   }
 
-  function renderDebriefTab() {
+  function renderDebriefTab(ending) {
     if (window.PersonalReflection && typeof window.PersonalReflection.renderStudentReflectionTab === 'function') {
-      window.PersonalReflection.renderStudentReflectionTab(el.tabDebrief, 'akai');
+      window.PersonalReflection.renderStudentReflectionTab(el.tabDebrief, 'akai', {
+        endingTitle: ending ? ending.title : ''
+      });
       return;
     }
     const cardsHtml = DATA.TEACHER_DISCUSSION.map(function (item) {

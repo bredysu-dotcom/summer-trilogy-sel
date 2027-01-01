@@ -922,7 +922,7 @@
       el.endingHero.classList.remove('hidden');
       el.endingHero.style.setProperty('--ending-accent', ending.accent);
       el.endingKicker.textContent =
-        ending.number + '・' + ending.subtitle + (ending.isPositive ? '（小宇視角・暑假篇）' : '（寫實悲觀結局）');
+        ending.number + '・' + ending.subtitle + '（小宇的暑假五日旅程）';
       el.endingTitle.textContent = ending.title;
       el.endingBody.textContent = ending.body;
 
@@ -948,15 +948,15 @@
         }, 480);
       }
     } else {
-      // 從主畫面或抽屜直接開啟課後討論題綱時
+      // 從主畫面或連結進入個人回望頁時，以學習者視角呈現
       VOICE.stop();
       currentEndingVoicePayload = null;
       el.endingHero.classList.remove('hidden');
-      el.endingHero.style.setProperty('--ending-accent', '#f59e0b');
-      el.endingKicker.textContent = '數位素養與網路霸凌防治教育・暑假版教師課後引導模式';
-      el.endingTitle.textContent = '《無聲的已讀：小宇的暑假最後五天》課後教學復盤';
+      el.endingHero.style.setProperty('--ending-accent', '#38bdf8');
+      el.endingKicker.textContent = '小宇的暑假最後五天・個人回望與沉澱';
+      el.endingTitle.textContent = '《無聲的已讀》回望這五天';
       el.endingBody.textContent =
-        '本教材採用「5 種寫實悲觀結局 ＋ 1 種需完整走完五天並結合冷靜蒐證、同儕聲援與大人實質介入方能達成的正向修復結局」架構，幫助學生體會被害者孤軍奮戰的艱難，並看見理性留證、打破沉默與家庭師長真正接住孩子的重要性。';
+        '你剛剛走完了小宇開學前的最後五天。回想每一個螢幕亮起又暗下的瞬間——哪些話讓人最孤單，哪些選擇又讓你停下來猶豫了很久？現在換你停一下，把真實的感覺留在這裡。';
       el.endingEpilogue.classList.add('hidden');
       el.btnEndingVoiceReplay.classList.add('hidden');
     }
@@ -976,14 +976,7 @@
       });
     }
     renderFlowchartTab(ending ? ending.id : null);
-    if (el.tabPledge && window.EmpathyFX) {
-      window.EmpathyFX.renderPledgeTab(el.tabPledge, {
-        perspective: 'xiaoyu',
-        endingTitle: ending ? ending.title : ''
-      });
-      if (window.SelEngine) window.SelEngine.enhancePledgeTab(el.tabPledge);
-    }
-    renderDebriefTab();
+    renderDebriefTab(ending);
     renderGalleryTab(ending ? ending.id : null);
     switchEndingTab(initialTab || 'trajectory');
   }
@@ -1090,9 +1083,11 @@
       '</div>';
   }
 
-  function renderDebriefTab() {
+  function renderDebriefTab(ending) {
     if (window.PersonalReflection && typeof window.PersonalReflection.renderStudentReflectionTab === 'function') {
-      window.PersonalReflection.renderStudentReflectionTab(el.tabDebrief, 'xiaoyu');
+      window.PersonalReflection.renderStudentReflectionTab(el.tabDebrief, 'xiaoyu', {
+        endingTitle: ending ? ending.title : ''
+      });
       return;
     }
     const cardsHtml = DATA.TEACHER_DISCUSSION.map(function (item) {

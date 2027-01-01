@@ -915,10 +915,10 @@
       currentEndingVoicePayload = null;
       el.endingHero.classList.remove('hidden');
       el.endingHero.style.setProperty('--ending-accent', '#2dd4bf');
-      el.endingKicker.textContent = '數位素養與網路霸凌防治教育・阿翔視角課後引導（暑假版）';
-      el.endingTitle.textContent = '《已讀的距離：阿翔的暑假最後五天》課後教學復盤';
+      el.endingKicker.textContent = '阿翔的暑假最後五天・個人回望與沉澱';
+      el.endingTitle.textContent = '《已讀的距離》回望這五天';
       el.endingBody.textContent =
-        '本版本從「阿翔」第一人稱切入，讓學生身歷其境地在「挺身幫助、沉默無視、跟風助長、害怕波及」之間做出直覺選擇，理解沉默多數如何改變網路霸凌的走向，並可與小宇篇、阿凱篇進行三視角對照復盤。';
+        '你剛剛走完了阿翔開學前的最後五天。站在朋友與群組正中間、手機不停震動的那幾天——停下來回想一下，哪些時刻你其實很想說點什麼，最後卻選擇了不同的做法。';
       el.endingEpilogue.classList.add('hidden');
       el.btnEndingVoiceReplay.classList.add('hidden');
     }
@@ -938,14 +938,7 @@
       });
     }
     renderFlowchartTab(ending ? ending.id : null);
-    if (el.tabPledge && window.EmpathyFX) {
-      window.EmpathyFX.renderPledgeTab(el.tabPledge, {
-        perspective: 'axiang',
-        endingTitle: ending ? ending.title : ''
-      });
-      if (window.SelEngine) window.SelEngine.enhancePledgeTab(el.tabPledge);
-    }
-    renderDebriefTab();
+    renderDebriefTab(ending);
     renderGalleryTab(ending ? ending.id : null);
     switchEndingTab(initialTab || 'trajectory');
   }
@@ -1052,9 +1045,11 @@
       '</div>';
   }
 
-  function renderDebriefTab() {
+  function renderDebriefTab(ending) {
     if (window.PersonalReflection && typeof window.PersonalReflection.renderStudentReflectionTab === 'function') {
-      window.PersonalReflection.renderStudentReflectionTab(el.tabDebrief, 'axiang');
+      window.PersonalReflection.renderStudentReflectionTab(el.tabDebrief, 'axiang', {
+        endingTitle: ending ? ending.title : ''
+      });
       return;
     }
     const cardsHtml = DATA.TEACHER_DISCUSSION.map(function (item) {
