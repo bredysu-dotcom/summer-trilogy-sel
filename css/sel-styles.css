@@ -668,3 +668,177 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   主動預測拉桿與認知落差翻牌（我以為 vs. 對方其實）
+   ========================================================================== */
+.sel-predict-card {
+  border-color: rgba(251, 191, 36, 0.44);
+  background: linear-gradient(145deg, rgba(17, 25, 45, 0.92) 0%, rgba(12, 18, 32, 0.9) 100%);
+}
+
+.sel-predict-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sel-predict-slider-wrap {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sel-predict-slider {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+  height: 6px;
+}
+
+.sel-predict-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.sel-predict-val {
+  min-width: 58px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sel-predict-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fef3c7;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.sel-predict-btn:hover {
+  background: rgba(245, 158, 11, 0.34);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.sel-predict-reveal {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.56);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  animation: selPredictFade 0.36s ease;
+}
+
+.sel-predict-reveal.hidden {
+  display: none !important;
+}
+
+@keyframes selPredictFade {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sel-predict-thumb {
+  width: 96px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.sel-predict-bars {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sel-pbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.4px;
+}
+
+.sel-pbar-lbl {
+  width: 78px;
+  color: #cbd5e1;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sel-pbar-track {
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.sel-pbar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sel-pbar-fill.guess {
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+}
+
+.sel-pbar-fill.actual {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.sel-pbar-fill.actual-calm {
+  background: linear-gradient(90deg, #059669, #34d399);
+}
+
+.sel-pbar-num {
+  width: 38px;
+  text-align: right;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.sel-predict-insight {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #fde68a;
+  margin-top: 2px;
+}
+
+.sel-predict-insight.accurate {
+  color: #6ee7b7;
+}
+
+.sel-predict-caption {
+  font-size: 11.6px;
+  line-height: 1.5;
+  color: #e2e8f0;
+  margin-top: 2px;
+}

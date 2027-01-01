@@ -101,6 +101,24 @@ window.SelEngine = (function () {
         angryDraft: '你們全部都是雙面人！小美你最誇張，套我話還截圖丟群組，明天開學我就跟全校講你們有多過分！！',
         calmNote: '已停頓 3 秒刪掉暴怒長文——避免再被截圖斷章取義，先喝口水、開啟勿擾並完整備份截圖。'
       },
+      node_11: {
+        type: 'predict_only',
+        empathyPredict: {
+          title: '🔮 先猜猜看：我以為 vs. 班上其實',
+          sub: '留言板一直刷「清潔工」——你猜全班 28 人裡，有多少％「真的覺得笑你很好笑」？',
+          lowLabel: '很少人',
+          midLabel: '一半',
+          highLabel: '幾乎全班',
+          unit: '%',
+          actual: 25,
+          isReverse: true,
+          metricLabel: '小宇預測班上真的在笑的比例',
+          guessBarLabel: '我以為',
+          actualBarLabel: '班上其實',
+          caption: '真正起鬨的往往只有少數 2～3 人＋少數跟風者；多數同學只是嚇到沒說話，並不是全班都討厭你。',
+          img: '../xiaoyu/assets/scenes/xy_s08.jpg'
+        }
+      },
       node_15: {
         type: 'breath_brake',
         title: '🌬️ 鏡頭正對著你的臉錄影：5 秒衝動煞車',
@@ -125,7 +143,22 @@ window.SelEngine = (function () {
         title: '🌬️ 按下傳送與起鬨前：5 秒停頓呼吸條',
         sub: '看見小宇膝蓋擦傷、臉色發白，先停 5 秒再決定怎麼做',
         doneNote: '停頓了 5 秒——起鬨的笑聲暫時退後，你開始注意到小宇低下去的眼神。',
-        faceBehind: { img: '../xiaoyu/assets/scenes/xy_s01.jpg', caption: '同一秒螢幕另一端的小宇：手心發涼、盯著已讀 19 發抖。文字沒有表情，但收訊息的人有心。' }
+        faceBehind: { img: '../xiaoyu/assets/scenes/xy_s01.jpg', caption: '同一秒螢幕另一端的小宇：手心發涼、盯著已讀 19 發抖。文字沒有表情，但收訊息的人有心。' },
+        empathyPredict: {
+          title: '🔮 主動預測：你覺得小宇此刻有多難過？',
+          sub: '拖動拉桿先憑直覺猜猜看，再翻開另一端真正的重量',
+          lowLabel: '還好',
+          midLabel: '有點悶',
+          highLabel: '超受傷',
+          unit: ' 分',
+          actual: 88,
+          isReverse: false,
+          metricLabel: '阿凱預測小宇難過程度(N01)',
+          guessBarLabel: '我以為',
+          actualBarLabel: '小宇其實',
+          caption: '同一秒螢幕另一端的小宇手心全是冷汗、盯著「已讀 19」發抖——我們覺得只是鬧一下，對對方卻是沉甸甸的羞辱。',
+          img: '../xiaoyu/assets/scenes/xy_s01.jpg'
+        }
       },
       node_03: {
         type: 'impulsive_send_brake',
@@ -144,7 +177,22 @@ window.SelEngine = (function () {
       },
       node_14: {
         type: 'face_only',
-        faceBehind: { img: '../xiaoyu/assets/scenes/xy_s11.jpg', caption: '樓梯間半層之下：原來那些被說成「只是開玩笑」的梗圖，真的把一個人壓垮到躲起來哭。' }
+        faceBehind: { img: '../xiaoyu/assets/scenes/xy_s11.jpg', caption: '樓梯間半層之下：原來那些被說成「只是開玩笑」的梗圖，真的把一個人壓垮到躲起來哭。' },
+        empathyPredict: {
+          title: '🔮 主動預測：躲在樓梯間的小宇有多無助？',
+          sub: '拖動拉桿猜猜看，再翻開真實狀況對照',
+          lowLabel: '生氣而已',
+          midLabel: '很委屈',
+          highLabel: '快撐不住',
+          unit: ' 分',
+          actual: 92,
+          isReverse: false,
+          metricLabel: '阿凱預測小宇無助程度(N14)',
+          guessBarLabel: '我以為',
+          actualBarLabel: '小宇其實',
+          caption: '他不是在演戲，也不是玻璃心——媽媽一句「別逃避」加上滿群嘲笑，已經讓他喘不過氣。',
+          img: '../xiaoyu/assets/scenes/xy_s11.jpg'
+        }
       },
       node_16: {
         type: 'emotion_diary',
@@ -206,6 +254,24 @@ window.SelEngine = (function () {
           ]
         }
       },
+      node_12_hub: {
+        type: 'predict_only',
+        empathyPredict: {
+          title: '🔮 主動預測：十步外那個角落，他此刻有多孤單？',
+          sub: '大家都在併桌笑鬧，先猜猜看小宇心裡的孤單指數',
+          lowLabel: '習慣了',
+          midLabel: '有點悶',
+          highLabel: '像在無人島',
+          unit: ' 分',
+          actual: 90,
+          isReverse: false,
+          metricLabel: '阿翔預測小宇孤單程度(N12)',
+          guessBarLabel: '我以為',
+          actualBarLabel: '小宇其實',
+          caption: '雖然只隔十步，但連便當盒都不敢拆開的他，覺得整個安親班好像只剩下自己一個人。',
+          img: '../xiaoyu/assets/scenes/xy_s09.jpg'
+        }
+      },
       node_16: {
         type: 'emotion_diary',
         title: '📓 返校日前夜：30 秒情緒命名日記',
@@ -255,10 +321,12 @@ window.SelEngine = (function () {
         sawFootprintTree: false,
         masteredEvidence3: false,
         spottedDmTrap: false,
+        predictedEmpathyGap: false,
         sincereApology: false,
         brokeIceGroup: false,
         used4D: { distract: false, delay: false, delegate: false, direct: false }
       },
+      empathyPredictions: {},
       diary: { emotion: '', regret: '' },
       events: []
     };
@@ -270,6 +338,7 @@ window.SelEngine = (function () {
     }
     if (!state.sel.flags) state.sel.flags = createInitialSelState().flags;
     if (!state.sel.flags.used4D) state.sel.flags.used4D = { distract: false, delay: false, delegate: false, direct: false };
+    if (!state.sel.empathyPredictions || typeof state.sel.empathyPredictions !== 'object') state.sel.empathyPredictions = {};
     if (!state.sel.diary) state.sel.diary = { emotion: '', regret: '' };
     if (!Array.isArray(state.sel.events)) state.sel.events = [];
     return state.sel;
@@ -595,6 +664,118 @@ window.SelEngine = (function () {
         });
         gridEl.appendChild(chip);
       });
+    }
+
+    // 0. 主動預測拉桿與認知落差翻牌（我以為 vs. 對方其實）
+    if (spec.empathyPredict) {
+      const ep = spec.empathyPredict;
+      const savedPred = sel.empathyPredictions[opts.node.id];
+      const card = document.createElement('div');
+      card.className = 'sel-card sel-predict-card';
+      const initVal = savedPred ? savedPred.guess : 50;
+      card.innerHTML =
+        '<div class="sel-card-head">' +
+          '<span class="sel-card-title">' + escapeHtml(ep.title) + '</span>' +
+          '<span class="sel-card-sub">' + escapeHtml(ep.sub) + '</span>' +
+        '</div>' +
+        '<div class="sel-predict-row">' +
+          '<div class="sel-predict-slider-wrap">' +
+            '<input type="range" class="sel-predict-slider" id="sel-ep-slider" min="0" max="100" step="5" value="' + initVal + '" />' +
+            '<div class="sel-predict-scale"><span>' + escapeHtml(ep.lowLabel) + ' (0)</span><span>' + escapeHtml(ep.midLabel) + ' (50)</span><span>' + escapeHtml(ep.highLabel) + ' (100)</span></div>' +
+          '</div>' +
+          '<span class="sel-predict-val" id="sel-ep-val">' + initVal + escapeHtml(ep.unit) + '</span>' +
+          '<button type="button" class="sel-predict-btn" id="btn-sel-ep-reveal">' + (savedPred ? '重新對照 ▸' : '翻開真實感受 ▸') + '</button>' +
+        '</div>' +
+        '<div class="sel-predict-reveal hidden" id="sel-ep-reveal">' +
+          (ep.img ? '<img class="sel-predict-thumb" src="' + escapeHtml(ep.img) + '" alt="真實情境對照" />' : '') +
+          '<div class="sel-predict-bars">' +
+            '<div class="sel-pbar-row">' +
+              '<span class="sel-pbar-lbl">' + escapeHtml(ep.guessBarLabel) + '</span>' +
+              '<div class="sel-pbar-track"><div class="sel-pbar-fill guess" id="sel-ep-bar-guess"></div></div>' +
+              '<span class="sel-pbar-num" id="sel-ep-num-guess">0</span>' +
+            '</div>' +
+            '<div class="sel-pbar-row">' +
+              '<span class="sel-pbar-lbl">' + escapeHtml(ep.actualBarLabel) + '</span>' +
+              '<div class="sel-pbar-track"><div class="sel-pbar-fill ' + (ep.isReverse ? 'actual-calm' : 'actual') + '" id="sel-ep-bar-actual"></div></div>' +
+              '<span class="sel-pbar-num" id="sel-ep-num-actual">' + ep.actual + escapeHtml(ep.unit) + '</span>' +
+            '</div>' +
+            '<div class="sel-predict-insight" id="sel-ep-insight"></div>' +
+            '<div class="sel-predict-caption">' + escapeHtml(ep.caption) + '</div>' +
+          '</div>' +
+        '</div>';
+      host.appendChild(card);
+
+      const slider = card.querySelector('#sel-ep-slider');
+      const valEl = card.querySelector('#sel-ep-val');
+      const revealBtn = card.querySelector('#btn-sel-ep-reveal');
+      const revealBox = card.querySelector('#sel-ep-reveal');
+      const barGuess = card.querySelector('#sel-ep-bar-guess');
+      const barActual = card.querySelector('#sel-ep-bar-actual');
+      const numGuess = card.querySelector('#sel-ep-num-guess');
+      const insightEl = card.querySelector('#sel-ep-insight');
+
+      function showReveal(guess, recordToCloud) {
+        const gap = ep.actual - guess;
+        const absDiff = Math.abs(gap);
+        revealBox.classList.remove('hidden');
+        numGuess.textContent = guess + ep.unit;
+        setTimeout(function () {
+          barGuess.style.width = guess + '%';
+          barActual.style.width = ep.actual + '%';
+        }, 30);
+
+        if (ep.isReverse) {
+          if (guess >= ep.actual + 15) {
+            insightEl.className = 'sel-predict-insight';
+            insightEl.textContent = '落差 ' + absDiff + ep.unit + '！你以為幾乎大家都在笑，其實真正起鬨的人少很多。';
+          } else {
+            insightEl.className = 'sel-predict-insight accurate';
+            insightEl.textContent = '你看得很清楚（只差 ' + absDiff + ep.unit + '）！群組裡大聲的少數，不等於全班的想法。';
+          }
+        } else {
+          if (gap >= 15) {
+            insightEl.className = 'sel-predict-insight';
+            insightEl.textContent = '落差 ' + absDiff + ' 分！當我們以為「還好吧」的時候，對方承受的其實比想像中重得多。';
+          } else if (gap <= -15) {
+            insightEl.className = 'sel-predict-insight accurate';
+            insightEl.textContent = '你猜得很敏銳（' + absDiff + ' 分落差）！你甚至比畫面裡更擔心對方承受不住。';
+          } else {
+            insightEl.className = 'sel-predict-insight accurate';
+            insightEl.textContent = '你猜得很接近（只差 ' + absDiff + ' 分）！你很能站在對方的位置感受他的重量。';
+          }
+        }
+
+        if (recordToCloud) {
+          const isFirst = !sel.empathyPredictions[opts.node.id];
+          sel.empathyPredictions[opts.node.id] = { guess: guess, actual: ep.actual, gap: gap, absDiff: absDiff };
+          if (!sel.flags.predictedEmpathyGap) {
+            sel.flags.predictedEmpathyGap = true;
+            addScores(sel, { socialAwareness: 8, selfAwareness: 4 });
+          } else if (isFirst) {
+            addScores(sel, { socialAwareness: 4 });
+          }
+          revealBtn.textContent = '已對照（可調整重看）';
+          if (window.LearningAnalytics) {
+            window.LearningAnalytics.recordInteraction(
+              opts.perspective,
+              opts.node.id,
+              'empathy_prediction_submit',
+              ep.metricLabel + '：預測 ' + guess + ep.unit + '／實際 ' + ep.actual + ep.unit + '（落差 ' + absDiff + '）',
+              { guess: guess, actual: ep.actual, gap: gap, absDiff: absDiff, metricLabel: ep.metricLabel, isReverse: !!ep.isReverse }
+            );
+          }
+        }
+      }
+
+      slider.addEventListener('input', function () {
+        valEl.textContent = slider.value + ep.unit;
+      });
+      revealBtn.addEventListener('click', function () {
+        showReveal(Number(slider.value), true);
+      });
+      if (savedPred) {
+        showReveal(Number(savedPred.guess), false);
+      }
     }
 
     // A. 認知濾鏡翻轉氣泡
@@ -991,6 +1172,7 @@ window.SelEngine = (function () {
     const skillBadges = [];
     if (sel.flags && sel.flags.masteredEvidence3) skillBadges.push('正確圈選「帳號＋時間＋全文」有效截圖三要素');
     if (sel.flags && sel.flags.spottedDmTrap) skillBadges.push('運用風險放大鏡識破私訊假關心套話與斷章取義陷阱');
+    if (sel.flags && sel.flags.predictedEmpathyGap) skillBadges.push('透過「我以為 vs. 對方其實」主動預測練習換位校準');
     const skillNote = skillBadges.length
       ? '特別值得肯定的是，你也在過程中實際演練了「' + skillBadges.join('」與「') + '」。'
       : '';
