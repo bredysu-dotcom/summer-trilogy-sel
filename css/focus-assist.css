@@ -1,98 +1,9 @@
 /* ==========================================================================
-   focus-assist.css — 黃金三件組專注力輔助疊加層（可隨時拔除）
+   focus-assist.css — 精簡版專注力輔助樣式（僅保留字幕逐句柔焦＋客觀關鍵詞底線）
    移除方式：於各章節 index.html 刪除 focus-assist.css 與 focus-assist.js 兩行即可
-   設計原則：零答案暗示、零道德說教、低干擾、不修改既有版面結構
    ========================================================================== */
 
-#fa-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 19;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-#fa-overlay.fa-hidden {
-  display: none;
-}
-
-/* --------------------------------------------------------------------------
-   1. 語音／劇情同步「極簡人物名牌＋微光呼吸圈」（一次最多 1 個，2.6 秒自動淡出）
-   -------------------------------------------------------------------------- */
-.fa-spotlight {
-  position: fixed;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  transition: opacity 0.45s ease, transform 0.45s ease;
-  pointer-events: none;
-  will-change: opacity, transform;
-}
-
-.fa-spotlight.fa-visible {
-  opacity: 1;
-}
-
-.fa-spotlight.fa-leaving {
-  opacity: 0;
-  transform: translate(-50%, calc(-50% - 4px));
-}
-
-.fa-spotlight-ring {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.12),
-    0 0 18px rgba(255, 255, 255, 0.28);
-  animation: faRingPulse 2.2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-.fa-spotlight-tag {
-  padding: 3px 10px 3px 8px;
-  border-radius: 999px;
-  background: rgba(10, 14, 22, 0.62);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: rgba(248, 250, 252, 0.94);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
-  white-space: nowrap;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-}
-
-.fa-spotlight-tag::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  margin-right: 6px;
-  vertical-align: 1px;
-}
-
-@keyframes faRingPulse {
-  0%, 100% {
-    transform: scale(0.96);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   2. 獨白字幕「逐句柔焦」＋ 中性客觀事實詞彙極淡底線
-   -------------------------------------------------------------------------- */
+/* 獨白字幕「逐句柔焦」：僅於朗讀期間（#monologue-box.narrating）生效 */
 body.fa-subtitle-focus #monologue-box.narrating .mono-sentence {
   opacity: 0.44;
   filter: blur(0.2px);
@@ -113,6 +24,7 @@ body.fa-subtitle-focus #monologue-box.narrating .mono-sentence.speaking {
     0 2px 10px rgba(0, 0, 0, 0.96);
 }
 
+/* 純客觀數字／事實詞彙極淡點狀底線（無暗示性、不改寫原句） */
 .fa-fact-kw {
   text-decoration: underline;
   text-decoration-style: dotted;
@@ -121,131 +33,8 @@ body.fa-subtitle-focus #monologue-box.narrating .mono-sentence.speaking {
   text-decoration-color: rgba(226, 232, 240, 0.42);
 }
 
-/* --------------------------------------------------------------------------
-   3. 頂部 HUD「待機自動半透明淡出」（滑鼠移近或點擊立即喚醒）
-   -------------------------------------------------------------------------- */
-#top-letterbox .hud-actions,
-#top-letterbox .metrics-strip {
-  transition: opacity 0.55s ease;
-}
-
-body.fa-hud-dim #top-letterbox .hud-actions {
-  opacity: 0.28;
-}
-
-body.fa-hud-dim #top-letterbox .metrics-strip {
-  opacity: 0.58;
-}
-
-#top-letterbox:hover .hud-actions,
-#top-letterbox:hover .metrics-strip,
-#top-letterbox:focus-within .hud-actions,
-#top-letterbox:focus-within .metrics-strip {
-  opacity: 1;
-}
-
-/* --------------------------------------------------------------------------
-   4. 極簡背景「環境觀察微光點」（每場最多 1 顆，純客觀細節觀察）
-   -------------------------------------------------------------------------- */
-.fa-hotspot {
-  position: fixed;
-  transform: translate(-50%, -50%);
-  width: 24px;
-  height: 24px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.78;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.fa-hotspot:hover,
-.fa-hotspot:focus-visible,
-.fa-hotspot.fa-open {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1.14);
-  outline: none;
-}
-
-.fa-hotspot-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(15, 23, 42, 0.35);
-  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
-  animation: faHotspotPulse 2.8s ease-out infinite;
-}
-
-@keyframes faHotspotPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.52);
-  }
-  70% {
-    box-shadow: 0 0 0 9px rgba(255, 255, 255, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-  }
-}
-
-.fa-hotspot-popover {
-  position: fixed;
-  max-width: min(270px, 74vw);
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: rgba(12, 17, 27, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: rgba(241, 245, 249, 0.94);
-  font-size: 12.5px;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-  pointer-events: auto;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
-  z-index: 20;
-}
-
-.fa-hotspot-popover.fa-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* --------------------------------------------------------------------------
-   無障礙：使用者偏好減少動態效果時停用呼吸動畫
-   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .fa-spotlight-ring,
-  .fa-hotspot-dot {
-    animation: none;
-  }
-  .fa-spotlight,
-  .fa-hotspot,
-  .fa-hotspot-popover,
-  #top-letterbox .hud-actions,
-  #top-letterbox .metrics-strip,
   body.fa-subtitle-focus #monologue-box.narrating .mono-sentence {
     transition: none;
-  }
-}
-
-/* 小螢幕時微調避免擁擠 */
-@media (max-width: 720px) {
-  .fa-spotlight-tag {
-    font-size: 11px;
-    padding: 2px 8px 2px 7px;
-  }
-  .fa-hotspot-popover {
-    font-size: 12px;
-    max-width: 68vw;
   }
 }
