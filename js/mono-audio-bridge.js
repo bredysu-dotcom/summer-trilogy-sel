@@ -72,8 +72,7 @@
     return (hex(h0) + hex(h1) + hex(h2) + hex(h3) + hex(h4)).slice(0, 12);
   }
 
-  function lookupAudio(line) {
-    var map = window.MONO_AUDIO_MAP;
+  function lookupInMap(map, line) {
     if (!map || !line) return null;
     var exact = map[sha1Hex12(line)];
     if (exact) return exact;
@@ -84,6 +83,12 @@
       if (byMask) return byMask;
     }
     return null;
+  }
+
+  function lookupAudio(line) {
+    if (!line) return null;
+    // 先查主角獨白音檔（辰辰／皓軒／軒軒），再查說書人女聲音檔（選項回覆／結局旁白）
+    return lookupInMap(window.MONO_AUDIO_MAP, line) || lookupInMap(window.NARRATOR_AUDIO_MAP, line);
   }
 
   var token = 0;
